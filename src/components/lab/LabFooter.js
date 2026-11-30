@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { useTranslation } from "../../contexts/LanguageContext";
 import { reopenConsent } from "../../analytics/consent";
 import { LanguageSwitch } from "./LabHeader";
+import { BRAND_MARK } from "../../brand";
 import "./LabFooter.css";
 
 const APP_URL = "https://www.allercarte.com/mapa";
@@ -26,6 +27,7 @@ function LabFooter() {
         <div className="lxf__top">
           <Link to="/" className="lxf__logo" aria-label="AllerCarte">
             <img src={`${process.env.PUBLIC_URL || ""}/allercarte-logo.svg`} alt="" width="682" height="189" />
+            <span className="lx-mark" aria-hidden="true">{BRAND_MARK}</span>
           </Link>
           <p className="lxf__tagline">{plain(t("home.heroEyebrow"))}</p>
           <a
@@ -66,7 +68,7 @@ function LabFooter() {
 
         <div className="lxf__bottom">
           <p>{plain(t("home.disclaimer"))}</p>
-          <p>{plain(t("footer.copyright"))}</p>
+          <p>{plain(t("footer.copyright")).replace("AllerCarte", `AllerCarte${BRAND_MARK}`)}</p>
         </div>
       </div>
     </footer>

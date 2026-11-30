@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { useTranslation } from "../../contexts/LanguageContext";
+import { BRAND_MARK } from "../../brand";
 import "./LabHeader.css";
 
 const APP_URL = "https://www.allercarte.com/mapa";
@@ -127,6 +128,7 @@ function LabHeader() {
           }}
         >
           <img src={`${process.env.PUBLIC_URL || ""}/allercarte-logo-horizontal.svg`} alt="" width="659" height="126" />
+          <span className="lx-mark" aria-hidden="true">{BRAND_MARK}</span>
         </Link>
 
         <nav className="lxh__links" aria-label={copy.main}>
