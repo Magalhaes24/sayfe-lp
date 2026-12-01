@@ -9,9 +9,15 @@ import "./LabFooter.css";
 const APP_URL = "https://www.allercarte.com/mapa";
 const RESTAURANTS_URL = "https://www.allercarte.com/restaurantes";
 
+const SOCIALS = [
+  { name: "Instagram", href: "https://www.instagram.com/allercarte.app/" },
+  { name: "LinkedIn", href: "https://www.linkedin.com/company/allercarte/" },
+  { name: "YouTube", href: "https://www.youtube.com/@AllerCarte" }
+];
+
 const COPY = {
-  pt: { product: "Produto", company: "Empresa", language: "Idioma", privacy: "Privacidade", cookies: "Definições de cookies" },
-  en: { product: "Product", company: "Company", language: "Language", privacy: "Privacy", cookies: "Cookie settings" }
+  pt: { product: "Produto", company: "Empresa", social: "Redes sociais", language: "Idioma", privacy: "Privacidade", cookies: "Definições de cookies" },
+  en: { product: "Product", company: "Company", social: "Social", language: "Language", privacy: "Privacy", cookies: "Cookie settings" }
 };
 
 const plain = (html) => String(html || "").replace(/<[^>]+>/g, "");
@@ -59,6 +65,12 @@ function LabFooter() {
             <Link to="/contact">{t("nav.contact")}</Link>
             <Link to="/privacy">{copy.privacy}</Link>
             <button type="button" className="lxf__link" onClick={reopenConsent}>{copy.cookies}</button>
+          </nav>
+          <nav aria-label={copy.social}>
+            <h2>{copy.social}</h2>
+            {SOCIALS.map((s) => (
+              <a key={s.name} href={s.href} target="_blank" rel="noopener noreferrer">{s.name}</a>
+            ))}
           </nav>
           <div>
             <h2>{copy.language}</h2>
