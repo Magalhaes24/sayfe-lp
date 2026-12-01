@@ -119,8 +119,31 @@
 }
 
 @media (min-width: 820px) {
+  /* Logo and tagline on the left, Product Hunt badge on the right. */
+  .lxf__top {
+    grid-template-columns: 1fr auto;
+    column-gap: 2rem;
+    align-items: center;
+  }
+
+  .lxf__top .lxf__ph {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    justify-self: end;
+    margin-top: 0;
+  }
+
+  /* Product and Company on the left, language on the right edge. */
   .lxf__cols {
-    grid-template-columns: repeat(3, minmax(0, 220px));
+    grid-template-columns: repeat(2, minmax(0, 220px)) 1fr;
+  }
+
+  .lxf__cols > div {
+    justify-items: end;
+  }
+
+  .lxf__cols > div h2 {
+    text-align: right;
   }
 
   .lxf__bottom {
