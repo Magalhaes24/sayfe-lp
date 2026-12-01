@@ -11,6 +11,7 @@ const RESTAURANTS_URL = "https://www.allercarte.com/restaurantes";
 
 const SOCIALS = [
   { name: "Instagram", href: "https://www.instagram.com/allercarte.app/" },
+  { name: "TikTok", href: "https://www.tiktok.com/@allercarte" },
   { name: "LinkedIn", href: "https://www.linkedin.com/company/allercarte/" },
   { name: "YouTube", href: "https://www.youtube.com/@AllerCarte" }
 ];
