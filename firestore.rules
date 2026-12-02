@@ -70,6 +70,50 @@ service cloud.firestore {
       allow update: if false;
     }
 
+    // Anonymous customer survey (/form). Create-only for anyone, with
+    // only the answer codes in src/survey/surveyData.js; read for the admin.
+    function isValidSurveyResponse() {
+      let d = request.resource.data;
+      return d.v == 1
+        && d.source is string
+        && d.source.matches('^[a-z0-9-]{1,32}$')
+        && d.lang in ["pt", "en"]
+        && d.createdAt == request.time
+        && (
+          (d.p1 == "nao"
+            && d.keys().hasOnly(["v", "source", "lang", "p1", "createdAt"]))
+          || (d.p1 in ["alergia", "intolerancia", "proximo"]
+            && d.keys().hasOnly([
+              "v", "source", "lang", "p1", "p2", "p3", "p4", "p5", "p6", "p7", "createdAt"
+            ])
+            && d.p2 in ["nunca", "1", "2-3", "4-8", "9+"]
+            && d.p3 is list
+            && d.p3.size() >= 1
+            && d.p3.size() <= 2
+            && d.p3.toSet().size() == d.p3.size()
+            && d.p3.toSet().difference([
+              "lisboa", "lisboa-arredores", "porto", "porto-arredores", "norte-centro", "sul", "ilhas"
+            ].toSet()).size() == 0
+            && d.p4 is list
+            && d.p4.size() >= 1
+            && d.p4.size() <= 5
+            && d.p4.toSet().size() == d.p4.size()
+            && d.p4.toSet().difference([
+              "desistiu", "ninguem-soube", "prato-claro", "saiu", "alergenio-servido", "nenhuma"
+            ].toSet()).size() == 0
+            && (!("nenhuma" in d.p4) || d.p4.size() == 1)
+            && d.p5 in ["decidir", "perguntar", "nao-usaria"]
+            && d.p6 in [10, 25, 50, 75, 90]
+            && d.p7 in ["sempre", "rapido", "recompensa", "nao"])
+        );
+    }
+
+    match /survey_responses/{docId} {
+      allow create: if isValidSurveyResponse();
+      allow get, list, delete: if isAdmin();
+      allow update: if false;
+    }
+
     match /secure/adminPrivateKey {
       allow get: if isAdmin();
       allow list: if false;

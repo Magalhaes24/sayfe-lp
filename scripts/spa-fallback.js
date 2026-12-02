@@ -11,7 +11,16 @@ const fs = require("fs");
 const path = require("path");
 
 // Keep in sync with the public routes in src/App.js.
-const ROUTES = ["about", "contact", "privacy"];
+const ROUTES = ["about", "contact", "privacy", "form"];
+
+// Routes shared as links need their own preview in chats and social networks,
+// which read the static HTML and never run the app.
+const PREVIEWS = {
+  form: {
+    title: "AllerCarte | Questionário: comer fora com alergias",
+    description: "7 perguntas sobre comer fora com alergias ou intolerâncias. Respostas anónimas."
+  }
+};
 
 const buildDir = path.join(__dirname, "..", "build");
 const indexFile = path.join(buildDir, "index.html");
@@ -36,8 +45,25 @@ for (const route of ROUTES) {
     console.error(`spa-fallback: canonical tag not found for /${route}/, check public/index.html.`);
     process.exit(1);
   }
+  let pageHtml = routeHtml;
+  const preview = PREVIEWS[route];
+  if (preview) {
+    const setContent = (attr, value) => {
+      pageHtml = pageHtml.replace(
+        new RegExp(`(<meta\\s+(?:name|property)="${attr}"\\s+content=")[^"]*(")`),
+        (match, open, close) => `${open}${value}${close}`
+      );
+    };
+    pageHtml = pageHtml.replace(/<title>[^<]*<\/title>/, `<title>${preview.title}</title>`);
+    ["og:title", "twitter:title"].forEach((attr) => setContent(attr, preview.title));
+    ["description", "og:description", "twitter:description"].forEach((attr) =>
+      setContent(attr, preview.description)
+    );
+    // Reached through shared links only, not through search.
+    setContent("robots", "noindex, nofollow");
+  }
   const dir = path.join(buildDir, route);
   fs.mkdirSync(dir, { recursive: true });
-  fs.writeFileSync(path.join(dir, "index.html"), routeHtml);
+  fs.writeFileSync(path.join(dir, "index.html"), pageHtml);
   console.log(`spa-fallback: wrote build/${route}/index.html`);
 }

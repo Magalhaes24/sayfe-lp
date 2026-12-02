@@ -15,6 +15,7 @@ import "./App.css";
 const About = lazy(() => import("./pages/AboutLab"));
 const Contact = lazy(() => import("./pages/ContactLab"));
 const Privacy = lazy(() => import("./pages/Privacy"));
+const Survey = lazy(() => import("./pages/Survey"));
 // Everything under /admin (login, dashboard, analytics) only exists in `npm start`.
 // In a production build these are null: the pages are not bundled and the
 // addresses fall back to the home page, so nothing of the admin is live.
@@ -26,6 +27,8 @@ const AdminLogin =
   process.env.NODE_ENV === "development" ? lazy(() => import("./pages/AdminLogin")) : null;
 const AdminDashboard =
   process.env.NODE_ENV === "development" ? lazy(() => import("./pages/AdminDashboard")) : null;
+const AdminSurvey =
+  process.env.NODE_ENV === "development" ? lazy(() => import("./pages/AdminSurvey")) : null;
 
 // Pages render straight away and fade in briefly; nothing waits for images.
 const PAGE_FADE = { duration: 0.18, ease: [0.25, 0.46, 0.45, 0.94] };
@@ -33,6 +36,8 @@ const PAGE_FADE = { duration: 0.18, ease: [0.25, 0.46, 0.45, 0.94] };
 function App() {
   const location = useLocation();
   const reduceMotion = useReducedMotion();
+  // The survey has its own slim header and nothing around it to wander off to.
+  const isSurvey = /^\/form(\/|$)/.test(location.pathname);
 
   return (
     <LanguageProvider>
@@ -44,9 +49,9 @@ function App() {
         duration={380}
       >
         <div data-page-root>
-          <Header />
+          {!isSurvey && <Header />}
           <Analytics />
-          <ConsentBanner />
+          {!isSurvey && <ConsentBanner />}
           <ScrollToTop /> {/* Ensures scroll resets on route change */}
           <AnimatePresence mode="wait">
             <motion.div
@@ -82,6 +87,24 @@ function App() {
                     </Suspense>
                   }
                 />
+                <Route
+                  path="/form"
+                  element={
+                    <Suspense fallback={null}>
+                      <Survey />
+                    </Suspense>
+                  }
+                />
+                {AdminSurvey && (
+                  <Route
+                    path="/admin/questionario"
+                    element={
+                      <Suspense fallback={null}>
+                        <AdminSurvey />
+                      </Suspense>
+                    }
+                  />
+                )}
                 {AdminAnalytics && (
                   <Route
                     path="/admin/analytics"
@@ -117,7 +140,7 @@ function App() {
               </Routes>
             </motion.div>
           </AnimatePresence>
-          <Footer />
+          {!isSurvey && <Footer />}
         </div>
       </ClickSpark>
     </LanguageProvider>

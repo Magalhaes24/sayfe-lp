@@ -338,9 +338,14 @@ function AdminDashboard() {
             {loading ? "Refreshing..." : "Refresh"}
           </button>
           {process.env.NODE_ENV === "development" && (
-            <button onClick={() => navigate("/admin/analytics")} className="admin-refresh">
-              Analytics
-            </button>
+            <>
+              <button onClick={() => navigate("/admin/questionario")} className="admin-refresh">
+                Questionário
+              </button>
+              <button onClick={() => navigate("/admin/analytics")} className="admin-refresh">
+                Analytics
+              </button>
+            </>
           )}
           <button onClick={handleLogout} className="logout-btn">
             Logout

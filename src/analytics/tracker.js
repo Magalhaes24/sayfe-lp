@@ -35,6 +35,7 @@ const CLICK_CAP = 250;
 
 const state = {
   on: false,
+  muted: false,
   appCheck: "",
   queue: [],
   sent: 0,
@@ -330,7 +331,7 @@ function flush({ unloading = false } = {}) {
 }
 
 function push(event) {
-  if (!state.on) return;
+  if (!state.on || state.muted) return;
   if (state.sent >= SESSION_EVENT_CAP) return;
   state.sent += 1;
   const item = { ...event, o: Math.max(0, Math.round(now() - state.t0)) };
@@ -744,6 +745,13 @@ function stop({ wipe }) {
 export function trackPage(path) {
   if (!state.on) return;
   if (path.startsWith("/admin")) return;
+  // The survey is anonymous and about allergies: nothing on it is measured.
+  if (/^\/form(\/|$)/.test(path)) {
+    endPage("route");
+    state.muted = true;
+    return;
+  }
+  state.muted = false;
   if (state.page && state.page.path === path.slice(0, 80)) return; // already counted
   endPage("route");
   state.page = newPageState(path);

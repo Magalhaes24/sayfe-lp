@@ -8,7 +8,7 @@ import "./Privacy.css";
 const COPY = {
   pt: {
     title: "Privacidade e cookies",
-    updated: "Atualizado em novembro de 2026",
+    updated: "Atualizado em dezembro de 2026",
     intro:
       "Este site mede a forma como é usado para melhorarmos o AllerCarte. Só o faz se aceitar, e fazemo-lo sem recolher dados que o identifiquem.",
     sections: [
@@ -49,6 +49,12 @@ const COPY = {
         ]
       },
       {
+        h: "Questionário",
+        p: [
+          "As respostas ao questionário são anónimas. Guardamos as opções escolhidas, a língua, a origem da ligação por onde chegou (por exemplo, a comunidade que a divulgou) e a data e hora do envio. Não pedimos nome nem contacto, não guardamos o IP com a resposta e, nessa página, a nossa medição de cliques e de scroll fica desligada. No envio, o Google reCAPTCHA (Firebase App Check) protege contra abusos. Como não sabemos de quem é cada resposta, não conseguimos localizar uma em particular para a apagar."
+        ]
+      },
+      {
         h: "Base legal e conservação",
         p: [
           "Consentimento (RGPD, artigo 6.º, n.º 1, alínea a). Os registos são apagados automaticamente ao fim de 13 meses."
@@ -77,7 +83,7 @@ const COPY = {
   },
   en: {
     title: "Privacy and cookies",
-    updated: "Updated November 2026",
+    updated: "Updated December 2026",
     intro:
       "This site measures how it is used so we can improve AllerCarte. It only does so if you accept, and it does so without collecting data that identifies you.",
     sections: [
@@ -115,6 +121,12 @@ const COPY = {
         h: "Contact form",
         p: [
           "What you write in the form (name, e-mail and message) is encrypted in your browser before it is sent and stored on Google Cloud (Firebase). Only we can read it. We keep the message only as long as needed to reply, then delete it. The contact address is contact@allercarte.com."
+        ]
+      },
+      {
+        h: "Survey",
+        p: [
+          "Survey answers are anonymous. We store the options chosen, the language, where your link came from (for example, the community that shared it) and the date and time sent. We ask for no name or contact details, we keep no IP address with the answers, and our click and scroll measurement is off on that page. When you send them, Google reCAPTCHA (Firebase App Check) protects against abuse. Since we can't tell whose answers are whose, we can't find a particular response to delete it."
         ]
       },
       {

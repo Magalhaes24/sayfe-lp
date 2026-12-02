@@ -1,0 +1,423 @@
+/* Customer survey (/form): one question per screen, thumb-sized
+   answers. Builds on the .lx base in HomeLab.css. */
+
+.lx.sv {
+  --sv-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--surface-muted);
+}
+
+.sv-shell {
+  width: min(600px, 100% - 2.5rem);
+  margin-inline: auto;
+}
+
+/* ---------- Top bar ---------- */
+
+.sv-top {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: var(--surface-muted);
+}
+
+.sv-top__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 64px;
+  padding-top: env(safe-area-inset-top);
+}
+
+.sv-logo {
+  display: inline-flex;
+  align-items: flex-start;
+  min-height: 44px;
+  padding-top: 9px;
+  text-decoration: none;
+  color: var(--lx-ink);
+}
+
+.sv-logo img {
+  width: auto;
+  height: 26px;
+}
+
+.sv-logo .lx-mark {
+  margin-left: 2px;
+  font-size: 0.55rem;
+  line-height: 1;
+}
+
+.sv .lxh-lang button {
+  min-width: 44px;
+  min-height: 40px;
+}
+
+.sv-progress {
+  height: 3px;
+  overflow: hidden;
+  background: rgba(31, 42, 34, 0.08);
+}
+
+.sv-progress span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  transform-origin: 0 50%;
+  transition: transform 0.35s var(--lx-ease);
+}
+
+/* ---------- Question ---------- */
+
+.sv-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 1.25rem 0 max(1.5rem, env(safe-area-inset-bottom));
+}
+
+.sv-step {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.sv-intro {
+  margin-bottom: 1.25rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--lx-line);
+}
+
+.sv-intro p {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: var(--text-secondary);
+  text-wrap: pretty;
+}
+
+.sv-intro .sv-intro__kicker {
+  margin-bottom: 0.25rem;
+  font-weight: 700;
+  color: var(--accent-ink);
+}
+
+.sv .sv-intro a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.sv-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 44px;
+}
+
+.sv-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.15rem;
+  min-height: 44px;
+  margin-left: -0.35rem;
+  padding: 0 0.75rem 0 0.15rem;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--lx-ink);
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.sv-count {
+  margin-left: auto;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.sv-question {
+  margin: 0.25rem 0 0;
+  font-size: clamp(1.4rem, 4.6vw, 1.9rem);
+  line-height: 1.22;
+  letter-spacing: -0.025em;
+  font-weight: 700;
+  color: var(--lx-ink);
+  text-wrap: balance;
+}
+
+.sv-question:focus,
+.sv-thanks h1:focus {
+  outline: none;
+}
+
+.sv-hint {
+  margin: 0.6rem 0 0;
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+}
+
+/* ---------- Answers ---------- */
+
+.sv-options {
+  display: grid;
+  gap: 0.6rem;
+  margin-top: 1.25rem;
+}
+
+.sv-option {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  width: 100%;
+  min-height: 60px;
+  padding: 0.8rem 1rem;
+  border: 1.5px solid var(--lx-line);
+  border-radius: var(--sv-radius);
+  background: #fff;
+  color: var(--lx-ink);
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.35;
+  text-align: left;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: border-color 0.15s, background-color 0.15s, opacity 0.2s, transform 0.15s var(--lx-ease);
+}
+
+@media (hover: hover) {
+  .sv-option:not([aria-disabled]):hover {
+    border-color: rgba(61, 122, 82, 0.45);
+  }
+}
+
+.sv-option:active:not([aria-disabled]) {
+  transform: scale(0.985);
+}
+
+.sv-option.is-selected {
+  border-color: var(--accent-ink);
+  background: var(--surface-tinted);
+}
+
+.sv-option[aria-disabled] {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.sv-option__mark {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border: 1.5px solid rgba(31, 42, 34, 0.45);
+  border-radius: 50%;
+  color: transparent;
+}
+
+.sv-option--multi .sv-option__mark {
+  border-radius: 7px;
+}
+
+.sv-option.is-selected .sv-option__mark {
+  border-color: var(--accent-ink);
+  background: var(--accent-ink);
+  color: #fff;
+}
+
+.sv-option__text {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+}
+
+.sv-option__text small {
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: var(--text-secondary);
+}
+
+.sv-meter {
+  display: grid;
+  flex: none;
+  grid-template-columns: repeat(5, 6px);
+  gap: 3px;
+}
+
+.sv-meter span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(31, 42, 34, 0.12);
+}
+
+.sv-meter span.is-on {
+  background: var(--accent);
+}
+
+/* ---------- Buttons ---------- */
+
+.sv .sv-btn {
+  gap: 0.6rem;
+  width: 100%;
+  border: 0;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.sv .sv-btn:disabled {
+  background: #d5ded8;
+  color: #4d6155;
+  cursor: default;
+  transform: none;
+}
+
+.sv .sv-btn--quiet {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  border: 1.5px solid rgba(31, 42, 34, 0.22);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--lx-ink);
+  font-size: 1.02rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.sv-btn--quiet:focus-visible,
+.sv-option:focus-visible,
+.sv-back:focus-visible {
+  outline: 2px solid var(--accent-ink);
+  outline-offset: 3px;
+}
+
+/* Stays within thumb reach when the list is longer than the screen. */
+.sv-actions {
+  position: sticky;
+  bottom: 0;
+  margin-top: auto;
+  padding: 1rem 0 max(0.25rem, env(safe-area-inset-bottom));
+  background: linear-gradient(rgba(246, 249, 247, 0), var(--surface-muted) 1rem);
+}
+
+.sv-actions__note,
+.sv-actions__error {
+  margin: 0 0 0.75rem;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  text-align: center;
+  color: var(--text-secondary);
+}
+
+.sv-actions__error {
+  color: #a32121;
+}
+
+.sv-spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: sv-spin 0.7s linear infinite;
+}
+
+@keyframes sv-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* On tall wide screens the button sits right under the answers. */
+@media (min-width: 700px) {
+  .sv-main {
+    padding-top: 3rem;
+  }
+
+  .sv-step {
+    flex: none;
+  }
+
+  .sv-actions {
+    margin-top: 0.5rem;
+  }
+}
+
+/* ---------- End screens ---------- */
+
+.sv-thanks {
+  padding-top: 1.5rem;
+}
+
+.sv-thanks__icon {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.sv-thanks__icon svg {
+  width: 28px;
+  height: 28px;
+}
+
+.sv-thanks h1 {
+  margin: 1.25rem 0 0;
+  font-size: clamp(1.9rem, 6vw, 2.6rem);
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+  color: var(--lx-ink);
+  text-wrap: balance;
+}
+
+.sv-thanks > p {
+  margin: 1rem 0 0;
+  font-size: 1.05rem;
+  line-height: 1.55;
+  color: var(--text-secondary);
+  text-wrap: pretty;
+}
+
+.sv-thanks__actions {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+
+.sv-share {
+  margin: -0.35rem 0 0;
+  font-size: 0.9rem;
+  text-align: center;
+  color: var(--text-secondary);
+}
+
+.sv-share:empty {
+  display: none;
+}
+
+.sv-share__url {
+  display: block;
+  user-select: all;
+  overflow-wrap: anywhere;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sv-progress span,
+  .sv-option {
+    transition: none;
+  }
+}
