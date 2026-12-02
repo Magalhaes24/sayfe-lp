@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { useTranslation } from "../../contexts/LanguageContext";
 import { BRAND_MARK } from "../../brand";
-import { SITE_LINK } from "../../survey/surveyData";
+import { SITE_LINK, SURVEY_PUBLIC } from "../../survey/surveyData";
 import "./LabHeader.css";
 
 const APP_URL = "https://www.allercarte.com/mapa";
@@ -53,7 +53,7 @@ function LabHeader() {
     { to: "/", label: t("nav.home"), end: true },
     { to: "/about", label: t("nav.about") },
     { to: "/contact", label: t("nav.contact") },
-    { to: SITE_LINK, label: copy.survey, recommended: true }
+    ...(SURVEY_PUBLIC ? [{ to: SITE_LINK, label: copy.survey, recommended: true }] : [])
   ];
 
   // Close the sheet whenever the page changes.

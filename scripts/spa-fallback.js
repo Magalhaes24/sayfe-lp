@@ -22,6 +22,11 @@ const PREVIEWS = {
   }
 };
 
+// The survey's visibility switch lives with the survey itself.
+const SURVEY_PUBLIC = /export const SURVEY_PUBLIC = true;/.test(
+  fs.readFileSync(path.join(__dirname, "..", "src", "survey", "surveyData.js"), "utf8")
+);
+
 const buildDir = path.join(__dirname, "..", "build");
 const indexFile = path.join(buildDir, "index.html");
 
@@ -59,9 +64,17 @@ for (const route of ROUTES) {
     ["description", "og:description", "twitter:description"].forEach((attr) =>
       setContent(attr, preview.description)
     );
+    if (route === "form" && !SURVEY_PUBLIC) setContent("robots", "noindex, nofollow");
   }
   const dir = path.join(buildDir, route);
   fs.mkdirSync(dir, { recursive: true });
   fs.writeFileSync(path.join(dir, "index.html"), pageHtml);
   console.log(`spa-fallback: wrote build/${route}/index.html`);
 }
+
+if (SURVEY_PUBLIC) {
+  const sitemap = path.join(buildDir, "sitemap.xml");
+  const entry = `  <url>\n    <loc>${SITE}form/</loc>\n  </url>\n</urlset>`;
+  fs.writeFileSync(sitemap, fs.readFileSync(sitemap, "utf8").replace("</urlset>", entry));
+}
+console.log(`spa-fallback: survey ${SURVEY_PUBLIC ? "public" : "hidden"}`);

@@ -5,6 +5,7 @@ import { useTranslation } from "../contexts/LanguageContext";
 import Seo from "../components/Seo";
 import LiveDemo from "../components/lab/LiveDemo";
 import SurveyInvite from "../components/lab/SurveyInvite";
+import { SURVEY_PUBLIC } from "../survey/surveyData";
 import shotAllergens from "../assets/app/app-allergens.jpg";
 import shotMap from "../assets/app/app-map.jpg";
 import shotMenu from "../assets/app/app-menu.jpg";
@@ -124,7 +125,7 @@ function HomeMix() {
       </section>
 
       {/* === Survey invitation === */}
-      <SurveyInvite />
+      {SURVEY_PUBLIC && <SurveyInvite />}
 
       {/* === Steps stack in depth === */}
       <section className="st-section mx-section d3-stack" id="st-how">

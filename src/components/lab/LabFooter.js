@@ -4,7 +4,7 @@ import { useTranslation } from "../../contexts/LanguageContext";
 import { reopenConsent } from "../../analytics/consent";
 import { LanguageSwitch } from "./LabHeader";
 import { BRAND_MARK } from "../../brand";
-import { SITE_LINK } from "../../survey/surveyData";
+import { SITE_LINK, SURVEY_PUBLIC } from "../../survey/surveyData";
 import "./LabFooter.css";
 
 const APP_URL = "https://www.allercarte.com/mapa";
@@ -58,7 +58,7 @@ function LabFooter() {
           <nav aria-label={copy.product}>
             <h2>{copy.product}</h2>
             <a href={APP_URL}>{plain(t("home.heroCta"))}</a>
-            <Link to={SITE_LINK}>{copy.survey}</Link>
+            {SURVEY_PUBLIC && <Link to={SITE_LINK}>{copy.survey}</Link>}
             <a href={RESTAURANTS_URL}>{t("home.citiesCta")}</a>
             <Link to="/#st-how">{plain(t("home.heroSecondaryCta"))}</Link>
           </nav>

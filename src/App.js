@@ -36,7 +36,7 @@ const PAGE_FADE = { duration: 0.18, ease: [0.25, 0.46, 0.45, 0.94] };
 function App() {
   const location = useLocation();
   const reduceMotion = useReducedMotion();
-  // The survey has its own slim header and nothing around it to wander off to.
+  // The survey keeps the navigation bar but has no footer under the questions.
   const isSurvey = /^\/form(\/|$)/.test(location.pathname);
 
   return (
@@ -49,7 +49,7 @@ function App() {
         duration={380}
       >
         <div data-page-root>
-          {!isSurvey && <Header />}
+          <Header />
           <Analytics />
           <ConsentBanner />
           <ScrollToTop /> {/* Ensures scroll resets on route change */}

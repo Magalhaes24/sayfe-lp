@@ -2,6 +2,16 @@
 
 Página: `https://landing.allercarte.com/form/`
 
+## Escondido ou publicado
+
+Em `src/survey/surveyData.js`, `SURVEY_PUBLIC` decide:
+
+- `false` (fase de testes, valor atual): `/form` só abre com a ligação direta, não é
+  indexado e não aparece no menu, no rodapé, na página inicial nem no sitemap.
+- `true`: aparece em todos esses sítios.
+
+Depois de mudar, é preciso publicar o site (push para a `main`).
+
 ## Ligações
 
 Cada comunidade recebe a sua ligação, com `?c=` seguido de um nome curto

@@ -3,10 +3,8 @@ import { Link, useLocation, useNavigate } from "react-router-dom";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { trackEvent } from "../analytics/tracker";
 import { useTranslation } from "../contexts/LanguageContext";
-import { BRAND_MARK } from "../brand";
 import Seo from "../components/Seo";
-import { LanguageSwitch } from "../components/lab/LabHeader";
-import { COPY, MAP_URL, QUESTIONS, SHARE_URL, STORE_KEY } from "../survey/surveyData";
+import { COPY, MAP_URL, QUESTIONS, SHARE_URL, STORE_KEY, SURVEY_PUBLIC } from "../survey/surveyData";
 import { newResponseId, submitSurvey } from "../survey/submitSurvey";
 import "./HomeLab.css";
 import "./Survey.css";
@@ -301,16 +299,10 @@ export default function Survey() {
         description={copy.seoDescription}
         canonicalPath="/form/"
         siteName="AllerCarte"
+        noindex={!SURVEY_PUBLIC}
       />
 
-      <header className="sv-top">
-        <div className="sv-shell sv-top__row">
-          <Link to="/" className="sv-logo" aria-label="AllerCarte">
-            <img src={`${process.env.PUBLIC_URL || ""}/allercarte-logo-horizontal.svg`} alt="" width="659" height="126" />
-            <span className="lx-mark" aria-hidden="true">{BRAND_MARK}</span>
-          </Link>
-          <LanguageSwitch />
-        </div>
+      <div className="sv-shell">
         <div
           className="sv-progress"
           role="progressbar"
@@ -321,7 +313,7 @@ export default function Survey() {
         >
           <span style={{ transform: `scaleX(${done})` }} />
         </div>
-      </header>
+      </div>
 
       {/* data-private: no tap or pointer position over the answers is recorded. */}
       <main className="sv-shell sv-main" data-private>
