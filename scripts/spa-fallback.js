@@ -11,12 +11,12 @@ const fs = require("fs");
 const path = require("path");
 
 // Keep in sync with the public routes in src/App.js.
-const ROUTES = ["about", "contact", "privacy", "form"];
+const ROUTES = ["about", "contact", "privacy", "survey"];
 
 // Routes shared as links need their own preview in chats and social networks,
 // which read the static HTML and never run the app.
 const PREVIEWS = {
-  form: {
+  survey: {
     title: "AllerCarte | Questionário: comer fora com alergias",
     description: "7 perguntas sobre comer fora com alergias ou intolerâncias. Respostas anónimas."
   }
@@ -64,7 +64,7 @@ for (const route of ROUTES) {
     ["description", "og:description", "twitter:description"].forEach((attr) =>
       setContent(attr, preview.description)
     );
-    if (route === "form" && !SURVEY_PUBLIC) setContent("robots", "noindex, nofollow");
+    if (route === "survey" && !SURVEY_PUBLIC) setContent("robots", "noindex, nofollow");
   }
   const dir = path.join(buildDir, route);
   fs.mkdirSync(dir, { recursive: true });
@@ -74,7 +74,7 @@ for (const route of ROUTES) {
 
 if (SURVEY_PUBLIC) {
   const sitemap = path.join(buildDir, "sitemap.xml");
-  const entry = `  <url>\n    <loc>${SITE}form/</loc>\n  </url>\n</urlset>`;
+  const entry = `  <url>\n    <loc>${SITE}survey/</loc>\n  </url>\n</urlset>`;
   fs.writeFileSync(sitemap, fs.readFileSync(sitemap, "utf8").replace("</urlset>", entry));
 }
 console.log(`spa-fallback: survey ${SURVEY_PUBLIC ? "public" : "hidden"}`);

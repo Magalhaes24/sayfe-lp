@@ -1,12 +1,12 @@
 # Questionário de clientes
 
-Página: `https://landing.allercarte.com/form/`
+Página: `https://landing.allercarte.com/survey/`
 
 ## Escondido ou publicado
 
 Em `src/survey/surveyData.js`, `SURVEY_PUBLIC` decide:
 
-- `false` (fase de testes, valor atual): `/form` só abre com a ligação direta, não é
+- `false` (fase de testes, valor atual): `/survey` só abre com a ligação direta, não é
   indexado e não aparece no menu, no rodapé, na página inicial nem no sitemap.
 - `true`: aparece em todos esses sítios.
 
@@ -17,7 +17,7 @@ Depois de mudar, é preciso publicar o site (push para a `main`).
 Cada comunidade recebe a sua ligação, com `?c=` seguido de um nome curto
 (letras minúsculas, números e hífenes, até 32 caracteres):
 
-    https://landing.allercarte.com/form/?c=nome-da-comunidade
+    https://landing.allercarte.com/survey/?c=nome-da-comunidade
 
 O botão de partilha no fim usa `?c=partilha`. A secção da página inicial, o menu e o
 rodapé usam `?c=site`. Sem `?c=`, a resposta fica como `direto`.

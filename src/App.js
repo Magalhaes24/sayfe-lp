@@ -37,7 +37,7 @@ function App() {
   const location = useLocation();
   const reduceMotion = useReducedMotion();
   // The survey keeps the navigation bar but has no footer under the questions.
-  const isSurvey = /^\/form(\/|$)/.test(location.pathname);
+  const isSurvey = /^\/survey(\/|$)/.test(location.pathname);
 
   return (
     <LanguageProvider>
@@ -88,7 +88,7 @@ function App() {
                   }
                 />
                 <Route
-                  path="/form"
+                  path="/survey"
                   element={
                     <Suspense fallback={null}>
                       <Survey />

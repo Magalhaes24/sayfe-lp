@@ -232,7 +232,7 @@ export default function Survey() {
   const choose = (option) => {
     if (sending) return;
     // Statistics only learn that someone began, never what they answered.
-    if (!Object.keys(answers).length) trackEvent("survey_start", { from: "form" });
+    if (!Object.keys(answers).length) trackEvent("survey_start", { from: "survey" });
     if (question.type === "multi") {
       const current = value || [];
       let list;
@@ -297,7 +297,7 @@ export default function Survey() {
       <Seo
         title={copy.seoTitle}
         description={copy.seoDescription}
-        canonicalPath="/form/"
+        canonicalPath="/survey/"
         siteName="AllerCarte"
         noindex={!SURVEY_PUBLIC}
       />

@@ -2,14 +2,14 @@
 // The codes are what gets stored and what firestore.rules accepts, in both
 // languages. Change them here and in firestore.rules together.
 
-// The one switch for the survey while it is being tested. false: /form only opens
+// The one switch for the survey while it is being tested. false: /survey only opens
 // with the direct link, stays out of search and nothing on the site points to it.
 // true: menu, footer, home page section, search engines and sitemap.
 // scripts/spa-fallback.js reads this line at build time.
 export const SURVEY_PUBLIC = false;
 
-export const SURVEY_PATH = "/form";
-export const SURVEY_URL = "https://landing.allercarte.com/form/";
+export const SURVEY_PATH = "/survey";
+export const SURVEY_URL = "https://landing.allercarte.com/survey/";
 export const SHARE_SOURCE = "partilha";
 // Links from the site itself, so those answers are counted apart.
 export const SITE_LINK = `${SURVEY_PATH}?c=site`;

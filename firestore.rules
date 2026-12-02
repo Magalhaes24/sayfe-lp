@@ -70,7 +70,7 @@ service cloud.firestore {
       allow update: if false;
     }
 
-    // Anonymous customer survey (/form). Create-only for anyone, with
+    // Anonymous customer survey (/survey). Create-only for anyone, with
     // only the answer codes in src/survey/surveyData.js; read for the admin.
     function isValidSurveyResponse() {
       let d = request.resource.data;
