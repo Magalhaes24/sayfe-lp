@@ -1,16 +1,16 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { trackEvent } from "../analytics/tracker";
 import { useTranslation } from "../contexts/LanguageContext";
 import { BRAND_MARK } from "../brand";
 import Seo from "../components/Seo";
 import { LanguageSwitch } from "../components/lab/LabHeader";
-import { COPY, MAP_URL, QUESTIONS, SHARE_URL } from "../survey/surveyData";
+import { COPY, MAP_URL, QUESTIONS, SHARE_URL, STORE_KEY } from "../survey/surveyData";
 import { newResponseId, submitSurvey } from "../survey/submitSurvey";
 import "./HomeLab.css";
 import "./Survey.css";
 
-const STORE_KEY = "ac_survey";
 const ADVANCE_MS = 200;
 
 // ?c=<community> says which link brought the person here.
@@ -157,6 +157,7 @@ function Thanks({ copy, screened, headingRef }) {
       <div className="sv-thanks__actions">
         {screened ? [share, map] : [map, share]}
       </div>
+      <Link to="/" className="sv-home">{copy.site}</Link>
     </div>
   );
 }
@@ -198,6 +199,16 @@ export default function Survey() {
     [navigate, location.pathname, location.search]
   );
 
+  // Someone who answered question 1 on the home page has no earlier entry of
+  // the survey in their history, so "back" shows that question instead.
+  const goBack = () => {
+    if (location.state && location.state.fromHome) {
+      navigate(`${location.pathname}${location.search}`, { replace: true, state: { surveyStep: step - 1 } });
+    } else {
+      navigate(-1);
+    }
+  };
+
   useEffect(() => () => window.clearTimeout(timer.current), []);
 
   // A new question starts at the top, with focus on it for keyboards and readers.
@@ -222,6 +233,8 @@ export default function Survey() {
 
   const choose = (option) => {
     if (sending) return;
+    // Statistics only learn that someone began, never what they answered.
+    if (!Object.keys(answers).length) trackEvent("survey_start", { from: "form" });
     if (question.type === "multi") {
       const current = value || [];
       let list;
@@ -288,7 +301,6 @@ export default function Survey() {
         description={copy.seoDescription}
         canonicalPath="/form/"
         siteName="AllerCarte"
-        noindex
       />
 
       <header className="sv-top">
@@ -311,7 +323,8 @@ export default function Survey() {
         </div>
       </header>
 
-      <main className="sv-shell sv-main">
+      {/* data-private: no tap or pointer position over the answers is recorded. */}
+      <main className="sv-shell sv-main" data-private>
         <AnimatePresence mode="wait" initial={false}>
           <motion.div
             key={result || question.id}
@@ -324,70 +337,75 @@ export default function Survey() {
             {result ? (
               <Thanks copy={copy} screened={result === "out"} headingRef={headingRef} />
             ) : (
-              <>
-                {step === 0 && (
-                  <div className="sv-intro">
-                    <p className="sv-intro__kicker">{copy.kicker}</p>
-                    <p>
-                      {copy.lead} <Link to="/privacy">{copy.privacy}</Link>
-                    </p>
-                  </div>
-                )}
-
-                <div className="sv-meta">
-                  {step > 0 && (
-                    <button type="button" className="sv-back" onClick={() => navigate(-1)} disabled={sending}>
-                      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                        <path d="m15 6-6 6 6 6" />
-                      </svg>
-                      {copy.back}
-                    </button>
+              <div className="sv-q">
+                <div className="sv-head">
+                  {step === 0 && (
+                    <div className="sv-intro">
+                      <p className="sv-intro__kicker">{copy.kicker}</p>
+                      <p>
+                        {copy.lead} <Link to="/privacy">{copy.privacy}</Link>
+                      </p>
+                    </div>
                   )}
-                  <span className="sv-count">{copy.progress(step + 1, QUESTIONS.length)}</span>
+
+                  <div className="sv-meta">
+                    {step > 0 && (
+                      <button type="button" className="sv-back" onClick={goBack} disabled={sending}>
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                          <path d="m15 6-6 6 6 6" />
+                        </svg>
+                        {copy.back}
+                      </button>
+                    )}
+                    <span className="sv-count">{copy.progress(step + 1, QUESTIONS.length)}</span>
+                  </div>
+
+                  <h1 id="sv-question" ref={headingRef} tabIndex={-1} className="sv-question">
+                    {text.q}
+                  </h1>
+                  {text.hint && (
+                    <p className="sv-hint" aria-live="polite">{full ? text.full : text.hint}</p>
+                  )}
+
                 </div>
 
-                <h1 id="sv-question" ref={headingRef} tabIndex={-1} className="sv-question">
-                  {text.q}
-                </h1>
-                {text.hint && (
-                  <p className="sv-hint" aria-live="polite">{full ? text.full : text.hint}</p>
-                )}
-
-                <div className="sv-options" role="group" aria-labelledby="sv-question">
-                  {question.options.map((option) => {
-                    const selected = question.type === "multi"
+                <div className="sv-body">
+                  <div className="sv-options" role="group" aria-labelledby="sv-question">
+                    {question.options.map((option) => {
+                      const selected = question.type === "multi"
                       ? Boolean(value && value.includes(option))
                       : value === option;
-                    return (
-                      <Option
-                        key={option}
-                        multi={question.type === "multi"}
-                        selected={selected}
-                        disabled={Boolean(full) && !selected}
-                        label={text.o[option]}
-                        meter={question.meter ? option : undefined}
-                        onClick={() => choose(option)}
-                      />
-                    );
-                  })}
-                </div>
-
-                {needsButton && (
-                  <div className="sv-actions">
-                    {screening && <p className="sv-actions__note">{copy.endsHere}</p>}
-                    {failed && <p className="sv-actions__error" role="alert">{copy.error}</p>}
-                    <button
-                      type="button"
-                      className="lx-btn sv-btn"
-                      onClick={onContinue}
-                      disabled={sending || !isAnswered(question, answers)}
-                    >
-                      {sending && <span className="sv-spinner" aria-hidden="true" />}
-                      {sending ? copy.sending : screening ? copy.finish : isLast ? copy.send : copy.next}
-                    </button>
+                      return (
+                        <Option
+                          key={option}
+                          multi={question.type === "multi"}
+                          selected={selected}
+                          disabled={Boolean(full) && !selected}
+                          label={text.o[option]}
+                          meter={question.meter ? option : undefined}
+                          onClick={() => choose(option)}
+                        />
+                      );
+                    })}
                   </div>
-                )}
-              </>
+
+                  {needsButton && (
+                    <div className="sv-actions">
+                      {screening && <p className="sv-actions__note">{copy.endsHere}</p>}
+                      {failed && <p className="sv-actions__error" role="alert">{copy.error}</p>}
+                      <button
+                        type="button"
+                        className="lx-btn sv-btn"
+                        onClick={onContinue}
+                        disabled={sending || !isAnswered(question, answers)}
+                        >
+                        {sending && <span className="sv-spinner" aria-hidden="true" />}
+                        {sending ? copy.sending : screening ? copy.finish : isLast ? copy.send : copy.next}
+                      </button>
+                    </div>
+                  )}
+                </div>
+              </div>
             )}
           </motion.div>
         </AnimatePresence>

@@ -59,8 +59,6 @@ for (const route of ROUTES) {
     ["description", "og:description", "twitter:description"].forEach((attr) =>
       setContent(attr, preview.description)
     );
-    // Reached through shared links only, not through search.
-    setContent("robots", "noindex, nofollow");
   }
   const dir = path.join(buildDir, route);
   fs.mkdirSync(dir, { recursive: true });

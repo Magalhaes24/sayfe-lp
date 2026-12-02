@@ -51,7 +51,7 @@ const COPY = {
       {
         h: "Questionário",
         p: [
-          "As respostas ao questionário são anónimas. Guardamos as opções escolhidas, a língua, a origem da ligação por onde chegou (por exemplo, a comunidade que a divulgou) e a data e hora do envio. Não pedimos nome nem contacto, não guardamos o IP com a resposta e, nessa página, a nossa medição de cliques e de scroll fica desligada. No envio, o Google reCAPTCHA (Firebase App Check) protege contra abusos. Como não sabemos de quem é cada resposta, não conseguimos localizar uma em particular para a apagar."
+          "As respostas ao questionário são anónimas. Guardamos as opções escolhidas, a língua, a origem da ligação por onde chegou (por exemplo, a comunidade que a divulgou) e a data e hora do envio. Não pedimos nome nem contacto, e não guardamos o IP com a resposta. Se aceitar a medição do site, a visita a essa página é medida como as outras (por exemplo, tempo e scroll) e registamos que o questionário foi começado. As opções escolhidas e os toques sobre elas nunca entram nessas estatísticas, e não cruzamos as estatísticas com as respostas enviadas. No envio, o Google reCAPTCHA (Firebase App Check) protege contra abusos. Como não sabemos de quem é cada resposta, não conseguimos localizar uma em particular para a apagar."
         ]
       },
       {
@@ -126,7 +126,7 @@ const COPY = {
       {
         h: "Survey",
         p: [
-          "Survey answers are anonymous. We store the options chosen, the language, where your link came from (for example, the community that shared it) and the date and time sent. We ask for no name or contact details, we keep no IP address with the answers, and our click and scroll measurement is off on that page. When you send them, Google reCAPTCHA (Firebase App Check) protects against abuse. Since we can't tell whose answers are whose, we can't find a particular response to delete it."
+          "Survey answers are anonymous. We store the options chosen, the language, where your link came from (for example, the community that shared it) and the date and time sent. We ask for no name or contact details, and we keep no IP address with the answers. If you accept site measurement, your visit to that page is measured like any other (for example, time and scrolling) and we record that the survey was started. The options you pick, and your taps on them, never go into those statistics, and we do not match statistics with submitted answers. When you send them, Google reCAPTCHA (Firebase App Check) protects against abuse. Since we can't tell whose answers are whose, we can't find a particular response to delete it."
         ]
       },
       {

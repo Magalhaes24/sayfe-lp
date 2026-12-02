@@ -121,6 +121,23 @@
   transform: none;
 }
 
+/* The recommended page carries a small green dot. */
+.lxh__dot {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  margin-left: 0.4rem;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-glow);
+}
+
+.lxh__sheet nav a .lxh__dot {
+  width: 10px;
+  height: 10px;
+  margin-left: 0.75rem;
+}
+
 .lxh__actions {
   display: flex;
   align-items: center;
@@ -489,3 +506,32 @@
     padding: 0 0.9rem;
   }
 }
+
+/* Four links need a tighter bar on small tablets. */
+@media (min-width: 820px) and (max-width: 999px) {
+  .lxh--pill .lxh__bar {
+    gap: 0.5rem;
+    padding-left: 0.9rem;
+  }
+
+  .lxh--pill .lxh__logo img {
+    height: 25px;
+  }
+
+  .lxh--pill .lxh__links a {
+    padding: 0 0.5rem;
+    font-size: 0.8rem;
+    white-space: nowrap;
+  }
+
+  .lxh--pill .lxh__cta {
+    padding: 0 0.75rem;
+    font-size: 0.8rem;
+  }
+
+  .lxh--pill .lxh-lang button {
+    min-width: 30px;
+    padding: 0 0.3rem;
+  }
+}
+

@@ -142,6 +142,7 @@ export default function AdminAnalytics() {
             {loading ? "A carregar…" : "Atualizar"}
           </button>
           <button className="admin-refresh" onClick={exportJson} disabled={!rows.length}>Exportar JSON</button>
+          <button className="logout-btn" onClick={() => navigate("/admin/questionario")}>Questionário</button>
           <button className="logout-btn" onClick={() => navigate("/admin/dashboard")}>Voltar</button>
         </div>
       </div>

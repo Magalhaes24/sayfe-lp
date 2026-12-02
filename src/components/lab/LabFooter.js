@@ -4,6 +4,7 @@ import { useTranslation } from "../../contexts/LanguageContext";
 import { reopenConsent } from "../../analytics/consent";
 import { LanguageSwitch } from "./LabHeader";
 import { BRAND_MARK } from "../../brand";
+import { SITE_LINK } from "../../survey/surveyData";
 import "./LabFooter.css";
 
 const APP_URL = "https://www.allercarte.com/mapa";
@@ -17,8 +18,8 @@ const SOCIALS = [
 ];
 
 const COPY = {
-  pt: { product: "Produto", company: "Empresa", social: "Redes sociais", language: "Idioma", privacy: "Privacidade", cookies: "Definições de cookies" },
-  en: { product: "Product", company: "Company", social: "Social", language: "Language", privacy: "Privacy", cookies: "Cookie settings" }
+  pt: { product: "Produto", company: "Empresa", social: "Redes sociais", language: "Idioma", privacy: "Privacidade", cookies: "Definições de cookies", survey: "Responder ao questionário" },
+  en: { product: "Product", company: "Company", social: "Social", language: "Language", privacy: "Privacy", cookies: "Cookie settings", survey: "Answer the survey" }
 };
 
 const plain = (html) => String(html || "").replace(/<[^>]+>/g, "");
@@ -57,6 +58,7 @@ function LabFooter() {
           <nav aria-label={copy.product}>
             <h2>{copy.product}</h2>
             <a href={APP_URL}>{plain(t("home.heroCta"))}</a>
+            <Link to={SITE_LINK}>{copy.survey}</Link>
             <a href={RESTAURANTS_URL}>{t("home.citiesCta")}</a>
             <Link to="/#st-how">{plain(t("home.heroSecondaryCta"))}</Link>
           </nav>

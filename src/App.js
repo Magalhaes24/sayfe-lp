@@ -51,7 +51,7 @@ function App() {
         <div data-page-root>
           {!isSurvey && <Header />}
           <Analytics />
-          {!isSurvey && <ConsentBanner />}
+          <ConsentBanner />
           <ScrollToTop /> {/* Ensures scroll resets on route change */}
           <AnimatePresence mode="wait">
             <motion.div

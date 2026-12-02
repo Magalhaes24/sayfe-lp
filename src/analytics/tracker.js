@@ -35,7 +35,6 @@ const CLICK_CAP = 250;
 
 const state = {
   on: false,
-  muted: false,
   appCheck: "",
   queue: [],
   sent: 0,
@@ -331,7 +330,7 @@ function flush({ unloading = false } = {}) {
 }
 
 function push(event) {
-  if (!state.on || state.muted) return;
+  if (!state.on) return;
   if (state.sent >= SESSION_EVENT_CAP) return;
   state.sent += 1;
   const item = { ...event, o: Math.max(0, Math.round(now() - state.t0)) };
@@ -555,6 +554,8 @@ function onScroll() {
 function onClick(event) {
   const page = state.page;
   if (!page || page.clicks >= CLICK_CAP) return;
+  // Choices that say something about health (survey answers) are never recorded.
+  if (event.target.closest && event.target.closest("[data-private]")) return;
   page.clicks += 1;
   const { w, h } = pageSize();
   const x = Math.round((event.pageX / w) * 1000);
@@ -574,6 +575,7 @@ function onClick(event) {
 function onMove(event) {
   const page = state.page;
   if (!page || event.pointerType !== "mouse") return;
+  if (event.target.closest && event.target.closest("[data-private]")) return;
   const t = now();
   if (t - moveAt < 120) return;
   moveAt = t;
@@ -745,13 +747,6 @@ function stop({ wipe }) {
 export function trackPage(path) {
   if (!state.on) return;
   if (path.startsWith("/admin")) return;
-  // The survey is anonymous and about allergies: nothing on it is measured.
-  if (/^\/form(\/|$)/.test(path)) {
-    endPage("route");
-    state.muted = true;
-    return;
-  }
-  state.muted = false;
   if (state.page && state.page.path === path.slice(0, 80)) return; // already counted
   endPage("route");
   state.page = newPageState(path);

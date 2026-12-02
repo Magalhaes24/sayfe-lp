@@ -5,6 +5,10 @@
 export const SURVEY_PATH = "/form";
 export const SURVEY_URL = "https://landing.allercarte.com/form/";
 export const SHARE_SOURCE = "partilha";
+// Links from the site itself, so those answers are counted apart.
+export const SITE_LINK = `${SURVEY_PATH}?c=site`;
+// sessionStorage key for the answers in progress.
+export const STORE_KEY = "ac_survey";
 export const SHARE_URL = `${SURVEY_URL}?c=${SHARE_SOURCE}`;
 export const MAP_URL = "https://www.allercarte.com/mapa";
 
@@ -128,6 +132,7 @@ export const COPY = {
       share: "Partilhar o questionário"
     },
     shareText: "7 perguntas sobre comer fora com alergias ou intolerâncias.",
+    site: "Voltar ao site",
     copied: "Ligação copiada.",
     copyFailed: "Copie a ligação:"
   },
@@ -228,6 +233,7 @@ export const COPY = {
       share: "Share the survey"
     },
     shareText: "7 questions about eating out with food allergies or intolerances.",
+    site: "Back to the site",
     copied: "Link copied.",
     copyFailed: "Copy the link:"
   }

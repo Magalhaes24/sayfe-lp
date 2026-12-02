@@ -1,10 +1,11 @@
 .asv {
-  max-width: 900px;
+  max-width: 1040px;
   margin: 0 auto;
   padding: 7rem 1.25rem 3rem;
 }
 
-.asv-head {
+.asv-head,
+.asv-bar-row {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -13,6 +14,77 @@
 
 .asv-head h1 {
   margin: 0 auto 0 0;
+}
+
+.asv-spacer {
+  margin-left: auto;
+}
+
+.asv button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.asv-filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0.75rem;
+  margin: 1.25rem 0;
+}
+
+.asv-field {
+  display: grid;
+  gap: 0.25rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.asv-field input,
+.asv-field select {
+  width: 100%;
+  min-height: 40px;
+  padding: 0 0.6rem;
+  border: 1px solid #ccd7cf;
+  border-radius: 8px;
+  background: #fff;
+  font: inherit;
+  font-size: 0.9rem;
+}
+
+.asv-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin-top: 1.5rem;
+  border-bottom: 1px solid rgba(31, 42, 34, 0.12);
+}
+
+.asv-tabs button {
+  min-height: 44px;
+  padding: 0 1rem;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  font: inherit;
+  font-weight: 600;
+  color: #4d6155;
+  cursor: pointer;
+}
+
+.asv-tabs button[aria-pressed="true"] {
+  border-bottom-color: #3d7a52;
+  color: #142017;
+}
+
+.asv-link {
+  min-height: 32px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: #3d7a52;
+  text-decoration: underline;
+  cursor: pointer;
 }
 
 .asv code {
@@ -28,21 +100,76 @@
   font-size: 1.05rem;
 }
 
+.asv-note {
+  font-size: 0.85rem;
+  color: #4d6155;
+}
+
+.asv-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0 0;
+}
+
+.asv-stats dt {
+  font-size: 0.8rem;
+  color: #4d6155;
+}
+
+.asv-stats dd {
+  margin: 0;
+  font-size: 1.8rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
 .asv table {
   width: 100%;
   border-collapse: collapse;
+  font-size: 0.9rem;
   font-variant-numeric: tabular-nums;
 }
 
 .asv th,
 .asv td {
-  padding: 0.5rem 0.75rem 0.5rem 0;
+  padding: 0.55rem 0.75rem 0.55rem 0;
   border-bottom: 1px solid rgba(31, 42, 34, 0.1);
   text-align: left;
   vertical-align: top;
 }
 
-.asv td:not(:first-child),
-.asv th:not(:first-child) {
-  text-align: right;
+.asv-bar {
+  display: block;
+  height: 5px;
+  margin-top: 0.3rem;
+  border-radius: 999px;
+  background: rgba(31, 42, 34, 0.07);
+}
+
+.asv-bar span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: #73ac84;
+}
+
+.asv-detail {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0;
+}
+
+.asv-detail dt {
+  font-size: 0.8rem;
+  color: #4d6155;
+}
+
+.asv-detail dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+.asv-card .asv-bar-row {
+  margin: 0.75rem 0;
 }

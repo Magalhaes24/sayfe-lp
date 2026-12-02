@@ -9,7 +9,8 @@ Cada comunidade recebe a sua ligação, com `?c=` seguido de um nome curto
 
     https://landing.allercarte.com/form/?c=nome-da-comunidade
 
-O botão de partilha no fim usa `?c=partilha`. Sem `?c=`, a resposta fica como `direto`.
+O botão de partilha no fim usa `?c=partilha`. A secção da página inicial, o menu e o
+rodapé usam `?c=site`. Sem `?c=`, a resposta fica como `direto`.
 
 ## Antes de divulgar
 
@@ -21,8 +22,21 @@ Ou colar `firestore.rules` na consola do Firebase, em Firestore > Rules.
 
 ## Resultados
 
-Com `npm start`, entrar em `/admin` e abrir `/admin/questionario`: respostas por
-origem, contagens por pergunta, curva F(C) por zona e exportação CSV.
+Com `npm start`, entrar em `/admin` e abrir `/admin/questionario`:
+
+- filtros por data, origem, perfil, zona e língua, aplicados a tudo, exportações incluídas
+- resumo por pergunta, curva F(C) e respostas por dia
+- lista das respostas, com detalhe e apagamento (definitivo)
+- calculadora da massa crítica (M, N_pot, S, k)
+- criação de ligações por comunidade
+- exportação em CSV para Excel (textos), CSV com códigos e JSON
+
+## Estatísticas do site
+
+A página entra em `/admin/analytics` para quem aceita a medição, com o evento
+`survey_start`. Tudo o que estiver dentro de `data-private` fica sem cliques nem
+posição do rato: é onde estão as respostas. Não acrescentar eventos que digam o que
+alguém respondeu.
 
 ## Alterar perguntas
 

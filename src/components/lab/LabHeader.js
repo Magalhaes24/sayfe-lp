@@ -2,13 +2,14 @@ import React, { useEffect, useRef, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { useTranslation } from "../../contexts/LanguageContext";
 import { BRAND_MARK } from "../../brand";
+import { SITE_LINK } from "../../survey/surveyData";
 import "./LabHeader.css";
 
 const APP_URL = "https://www.allercarte.com/mapa";
 
 const COPY = {
-  pt: { announce: "🎉 O besayfe agora chama-se AllerCarte. A mesma app, com nome novo.", announceShort: "🎉 O besayfe agora é AllerCarte", closeNotice: "Fechar aviso", main: "Principal", menu: "Menu", close: "Fechar menu", open: "Abrir menu" },
-  en: { announce: "🎉 besayfe is now called AllerCarte. Same app, new name.", announceShort: "🎉 besayfe is now AllerCarte", closeNotice: "Close notice", main: "Main", menu: "Menu", close: "Close menu", open: "Open menu" }
+  pt: { announce: "🎉 O besayfe agora chama-se AllerCarte. A mesma app, com nome novo.", announceShort: "🎉 O besayfe agora é AllerCarte", closeNotice: "Fechar aviso", survey: "Questionário", main: "Principal", menu: "Menu", close: "Fechar menu", open: "Abrir menu" },
+  en: { announce: "🎉 besayfe is now called AllerCarte. Same app, new name.", announceShort: "🎉 besayfe is now AllerCarte", closeNotice: "Close notice", survey: "Survey", main: "Main", menu: "Menu", close: "Close menu", open: "Open menu" }
 };
 
 // Two-letter switch; the active language sits on a white pill.
@@ -51,7 +52,8 @@ function LabHeader() {
   const links = [
     { to: "/", label: t("nav.home"), end: true },
     { to: "/about", label: t("nav.about") },
-    { to: "/contact", label: t("nav.contact") }
+    { to: "/contact", label: t("nav.contact") },
+    { to: SITE_LINK, label: copy.survey, recommended: true }
   ];
 
   // Close the sheet whenever the page changes.
@@ -135,6 +137,7 @@ function LabHeader() {
           {links.map((l) => (
             <NavLink key={l.to} to={l.to} end={l.end}>
               {l.label}
+              {l.recommended && <span className="lxh__dot" aria-hidden="true" />}
             </NavLink>
           ))}
         </nav>
@@ -164,6 +167,7 @@ function LabHeader() {
           {links.map((l, i) => (
             <NavLink key={l.to} to={l.to} end={l.end} style={{ "--i": i }}>
               {l.label}
+              {l.recommended && <span className="lxh__dot" aria-hidden="true" />}
             </NavLink>
           ))}
         </nav>
