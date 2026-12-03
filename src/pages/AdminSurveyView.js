@@ -4,8 +4,9 @@ import React, { useMemo, useState } from "react";
 import { QUESTIONS, COPY, SITE_LINK, SURVEY_URL } from "../survey/surveyData";
 import {
   EMPTY_FILTERS, GROUPS, baseFor, byDay, bySource, countAnswer, eligible, filterRows,
-  labelOf, percent, reached, share, simulate, toCsv, toJson
+  fitThresholds, labelOf, percent, reached, share, simulate, thresholds, toCsv, toJson
 } from "../survey/surveyStats";
+import { CumulativeChart, MassChart, ThresholdHistogram, count } from "./SurveyCharts";
 import ConfirmDialog from "../components/ConfirmDialog";
 import "./AdminSurvey.css";
 
@@ -211,13 +212,23 @@ function Responses({ rows, onDelete }) {
   );
 }
 
+const OUTCOMES = [
+  ["start", "Utilizadores no arranque", ""],
+  ["stable", "Base onde estabiliza", ""],
+  ["critical", "Massa crítica seguinte", "não há"],
+  ["upper", "Base depois de a passar", "não há"],
+  ["seeds", "Menus a semear para subir", "não sobe"]
+];
+
 function Mass({ rows }) {
   const [group, setGroup] = useState("decidir");
   const [form, setForm] = useState({ m: "", npot: "", s: "", k: "" });
   const people = eligible(rows).filter(GROUPS.find((g) => g.id === group).test);
   const complete = Object.values(form).every((v) => v !== "");
   const values = Object.fromEntries(Object.entries(form).map(([key, v]) => [key, Number(String(v).replace(",", "."))]));
+  const fit = fitThresholds(people);
   const result = complete ? simulate(people, values) : null;
+  const fitted = result && fit ? simulate(people, values, fit.f) : null;
   const field = (key, label) => (
     <label className="asv-field">
       <span>{label}</span>
@@ -228,11 +239,32 @@ function Mass({ rows }) {
   return (
     <section className="asv-card">
       <p>
-        Escolha uma zona nos filtros e preencha os dados dela. A curva F usa as {people.length} respostas
-        do grupo escolhido. Para «só confia em confirmados», ponha em S os restaurantes verificados e k = 0.
+        Escolha uma zona nos filtros e um grupo. Os dois primeiros gráficos usam as {people.length} respostas
+        do grupo; para os pontos de massa crítica, preencha os dados da zona. Para «só confia em
+        confirmados», ponha em S os restaurantes verificados e k = 0.
       </p>
       <div className="asv-filters">
         <Select label="Grupo (P5)" value={group} onChange={setGroup} options={GROUPS.map((g) => [g.id, g.label])} />
+      </div>
+
+      {!people.length && <p role="status">Este grupo ainda não tem respostas com estes filtros.</p>}
+      {people.length > 0 && (
+        <>
+          <div className="asv-charts">
+            <ThresholdHistogram data={thresholds(people)} />
+            <CumulativeChart observed={(c) => reached(people, c)} fit={fit} />
+          </div>
+          <p className="asv-note">
+            {fit
+              ? `Curva ajustada: regressão cumulativa log-logística. Metade do grupo tem o limiar atingido com ${percent(fit.median)} de cobertura.`
+              : "A curva ajustada precisa de respostas em pelo menos 3 dos 5 limiares."}
+            {people.length < 30 && " Com menos de 30 respostas, leia os dois gráficos com muita reserva."}
+          </p>
+        </>
+      )}
+
+      <h2>Pontos de massa crítica</h2>
+      <div className="asv-filters">
         {field("m", "M, restaurantes na zona")}
         {field("npot", "N_pot, pessoas")}
         {field("s", "S, menus semeados")}
@@ -242,12 +274,20 @@ function Mass({ rows }) {
       {complete && !result && <p role="status">Sem resultado: confirme que M e N_pot são maiores que zero e que há respostas.</p>}
       {result && (
         <>
-          <dl className="asv-stats">
-            <div><dt>Utilizadores no arranque</dt><dd>{result.start}</dd></div>
-            <div><dt>Base onde estabiliza</dt><dd>{result.stable}</dd></div>
-            <div><dt>Massa crítica seguinte</dt><dd>{result.critical ?? "não há"}</dd></div>
-            <div><dt>Menus a semear para subir</dt><dd>{result.seeds ?? "não sobe"}</dd></div>
-          </dl>
+          <MassChart npot={values.npot} observed={result} fitted={fitted} />
+          <table>
+            <thead><tr><th /><th>Observado</th>{fitted && <th>Curva ajustada</th>}</tr></thead>
+            <tbody>
+              {OUTCOMES.map(([key, label, none]) => (
+                <tr key={key}>
+                  <td>{label}</td>
+                  <td>{result[key] === null ? none : count(result[key])}</td>
+                  {fitted && <td>{fitted[key] === null ? none : count(fitted[key])}</td>}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <h2>Passo a passo (observado)</h2>
           <table>
             <thead><tr><th>N</th><th>Cobertura</th><th>N seguinte</th><th>Leitura</th></tr></thead>
             <tbody>

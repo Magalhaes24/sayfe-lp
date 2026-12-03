@@ -1,4 +1,4 @@
-import { filterRows, EMPTY_FILTERS, reached, simulate, toCsv } from "./surveyStats";
+import { filterRows, EMPTY_FILTERS, fitThresholds, reached, simulate, thresholds, toCsv } from "./surveyStats";
 
 // The worked example of the study: 10% / 20% / 30% / 25% / 15% across the P6 steps.
 const rows = [[10, 2], [25, 4], [50, 6], [75, 5], [90, 3]].flatMap(([p6, n]) =>
@@ -29,6 +29,21 @@ test("finds a tipping point when users bring many menus", () => {
   const result = simulate(rows, { m: 100, npot: 1000, s: 0, k: 0.2 });
   expect(result.stable).toBe(0);
   expect(result.critical).toBe(50);
+});
+
+test("fits a cumulative curve close to the observed shares", () => {
+  expect(thresholds(rows).map((t) => t.n)).toEqual([2, 4, 6, 5, 3]);
+  const fit = fitThresholds(rows);
+  expect(fit.f(0)).toBe(0);
+  [0.1, 0.25, 0.5, 0.75].forEach((c) => expect(Math.abs(fit.f(c) - reached(rows, c))).toBeLessThan(0.08));
+  expect(fit.f(fit.median)).toBeCloseTo(0.5);
+  expect(fitThresholds(rows.filter((r) => r.p6 <= 25))).toBeNull();
+});
+
+test("reports where the base rests after the tipping point", () => {
+  const result = simulate(rows, { m: 100, npot: 1000, s: 0, k: 0.2 });
+  expect(result.upper).toBeGreaterThan(result.critical);
+  expect(result.next(result.upper)).toBe(result.upper);
 });
 
 test("filters and exports", () => {

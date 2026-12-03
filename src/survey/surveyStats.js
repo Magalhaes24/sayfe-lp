@@ -74,16 +74,60 @@ export function reached(rows, coverage) {
   return share(people.filter((r) => r.p6 / 100 <= coverage + 1e-9).length, people.length);
 }
 
+// How many people chose each P6 threshold.
+export function thresholds(rows) {
+  const people = eligible(rows);
+  return QUESTIONS.find((q) => q.id === "p6").options.map((c) => ({ c, n: people.filter((r) => r.p6 === c).length }));
+}
+
+const DIRECTIONS = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [-1, -1], [1, -1], [-1, 1]];
+
+// Cumulative regression: a log-logistic F(C), so nobody joins at zero coverage,
+// fitted by maximum likelihood to the five answer bands. The last band ("90% or
+// more") stays open, so only the 10, 25, 50 and 75% cuts shape the curve.
+export function fitThresholds(rows) {
+  const counts = thresholds(rows).map((t) => t.n);
+  // Two parameters need answers in at least three bands.
+  if (counts.filter(Boolean).length < 3) return null;
+  const cuts = [0.1, 0.25, 0.5, 0.75];
+  const curve = (mu, scale) => (c) => (c > 0 ? 1 / (1 + Math.exp(-(Math.log(c) - mu) / scale)) : 0);
+  const loss = (mu, logScale) => {
+    const f = curve(mu, Math.exp(logScale));
+    const edges = [0, ...cuts.map(f), 1];
+    return counts.reduce((sum, n, i) => sum - n * Math.log(Math.max(edges[i + 1] - edges[i], 1e-12)), 0);
+  };
+
+  // Pattern search: two parameters and a smooth, single-peaked likelihood.
+  let best = [Math.log(0.4), Math.log(0.5)];
+  let low = loss(...best);
+  for (let step = 1, i = 0; step > 1e-7 && i < 5000; i += 1) {
+    let moved = null;
+    for (const [x, y] of DIRECTIONS) {
+      const next = [best[0] + x * step, Math.max(-5, Math.min(3, best[1] + y * step))];
+      const value = loss(...next);
+      if (value < low - 1e-12) {
+        low = value;
+        moved = next;
+      }
+    }
+    if (moved) best = moved;
+    else step /= 2;
+  }
+  const [mu, logScale] = best;
+  return { mu, scale: Math.exp(logScale), median: Math.exp(mu), f: curve(mu, Math.exp(logScale)) };
+}
+
 // The critical mass model of the study: N = Npot × F((S + k·N) / M).
-export function simulate(rows, { m, npot, s, k }) {
+// F is the observed share unless a fitted curve is passed.
+export function simulate(rows, { m, npot, s, k }, f = (c) => reached(rows, c)) {
   if (!(m > 0) || !(npot > 0) || s < 0 || k < 0 || !eligible(rows).length) return null;
   const coverage = (n, seeds) => Math.min((seeds + k * n) / m, 1);
-  const next = (n, seeds) => Math.floor(npot * reached(rows, coverage(n, seeds)) + 1e-9);
+  const next = (n, seeds) => Math.floor(npot * f(coverage(n, seeds)) + 1e-9);
 
-  // Starting from nobody, users bring menus until the base stops growing.
-  const settle = (seeds) => {
-    let n = 0;
-    for (let i = 0; i < 1000; i += 1) {
+  // From a starting base, users bring menus until it stops growing.
+  const settle = (seeds, from = 0) => {
+    let n = from;
+    for (let i = 0; i < 10000; i += 1) {
       const after = next(n, seeds);
       if (after <= n) break;
       n = after;
@@ -103,6 +147,9 @@ export function simulate(rows, { m, npot, s, k }) {
     }
   }
 
+  // Where the base comes to rest once past the tipping point.
+  const upper = critical === null ? null : settle(s, critical);
+
   // Fewest seeded menus that lift the resting point.
   let seeds = null;
   for (let more = Math.floor(s) + 1; more <= m; more += 1) {
@@ -117,7 +164,7 @@ export function simulate(rows, { m, npot, s, k }) {
     return { n, coverage: coverage(n, s), next: next(n, s) };
   });
 
-  return { start, stable, critical, seeds, coverage: coverage(stable, s), steps };
+  return { start, stable, critical, upper, seeds, coverage: coverage(stable, s), steps, next: (n) => next(n, s) };
 }
 
 const COLUMNS = ["createdAt", "source", "lang", ...QUESTIONS.map((q) => q.id)];
