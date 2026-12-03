@@ -358,9 +358,9 @@ const translations = {
         "items": [
           {
             "icon": "01",
-            "title": "1 in 10 European adults",
-            "text": "Has a food allergy or intolerance and picks a restaurant by how far they can trust the answer.",
-            "meta": "Allergy and intolerance prevalence"
+            "title": "More than 1 in 10 Europeans",
+            "text": "Say they have a food allergy. With a food allergy, choosing a restaurant comes down to how much you can trust the answer.",
+            "meta": "<a href=\"https://europepmc.org/articles/PMC10099188\" target=\"_blank\" rel=\"noreferrer\">Spolidoro et al., Allergy, 2023</a>"
           },
           {
             "icon": "02",
@@ -1089,9 +1089,9 @@ const translations = {
         "items": [
           {
             "icon": "01",
-            "title": "1 em cada 10 adultos europeus",
-            "text": "Tem uma alergia ou intolerância alimentar e escolhe o restaurante pela confiança que a resposta lhe dá.",
-            "meta": "Prevalência de alergias e intolerâncias"
+            "title": "Mais de 1 em cada 10 europeus",
+            "text": "Dizem ter uma alergia alimentar. Para quem tem alergias, escolher um restaurante passa por poder confiar na resposta.",
+            "meta": "<a href=\"https://europepmc.org/articles/PMC10099188\" target=\"_blank\" rel=\"noreferrer\">Spolidoro et al., Allergy, 2023</a>"
           },
           {
             "icon": "02",
