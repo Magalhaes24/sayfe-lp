@@ -9,6 +9,10 @@
 // scripts/spa-fallback.js reads this line at build time.
 export const SURVEY_PUBLIC = false;
 
+// One answer per browser (see answered.js). Off for the time being, for testing:
+// set back to true before exposing the survey.
+export const LIMIT_ONE_ANSWER = false;
+
 export const SURVEY_PATH = "/survey";
 export const SURVEY_URL = "https://landing.allercarte.com/survey/";
 export const SHARE_SOURCE = "partilha";
@@ -106,7 +110,6 @@ export const COPY = {
       }
     },
     endsHere: "Com esta resposta, o questionário termina aqui.",
-    again: "Já respondeu a este questionário neste navegador.",
     done: {
       title: "Obrigado pelas suas respostas!",
       body: "Elas ajudam-nos a tornar o AllerCarte mais útil para quem vive com alergias e intolerâncias.",
@@ -196,7 +199,6 @@ export const COPY = {
       }
     },
     endsHere: "With this answer, the survey ends here.",
-    again: "You've already answered this survey in this browser.",
     done: {
       title: "Thank you for your answers!",
       body: "They help us make AllerCarte more useful for people living with allergies and intolerances.",

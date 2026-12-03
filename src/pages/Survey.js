@@ -152,7 +152,6 @@ function Thanks({ copy, result, headingRef }) {
         <Check />
       </span>
       <h1 ref={headingRef} tabIndex={-1}>{text.title}</h1>
-      {result === "again" && <p className="sv-thanks__again">{copy.again}</p>}
       <p>{text.body}</p>
       <p>{text.about}</p>
       <div className="sv-thanks__actions">
@@ -172,8 +171,8 @@ export default function Survey() {
 
   const [source] = useState(() => readSource(location.search));
   const [answers, setAnswers] = useState(loadAnswers);
-  // "", "done", "out" or "again" (this browser had already sent an answer).
-  const [result, setResult] = useState(() => (hasAnswered() ? "again" : ""));
+  // "", "done" or "out". Someone who comes back after answering just sees the thanks.
+  const [result, setResult] = useState(() => (hasAnswered() ? "done" : ""));
   const [sending, setSending] = useState(false);
   const [failed, setFailed] = useState(false);
   const attempt = useRef(null);
@@ -254,7 +253,7 @@ export default function Survey() {
     // Another tab may have sent an answer while this one was still open.
     if (hasAnswered()) {
       saveAnswers(null);
-      setResult("again");
+      setResult("done");
       return;
     }
     setSending(true);

@@ -32,6 +32,10 @@ Ou colar `firestore.rules` na consola do Firebase, em Firestore > Rules.
 
 ## Uma resposta por navegador
 
+**Desligado temporariamente, para testes** (`LIMIT_ONE_ANSWER = false` em
+`src/survey/surveyData.js`). Voltar a `true` antes de expor o questionário. Com o limite
+ligado:
+
 Depois de um envio, o navegador fica com a marca `ac_survey_done` (localStorage): quem
 volta vê o agradecimento em vez das perguntas, e o convite da página inicial deixa de
 aparecer. A marca só diz que houve envio, não o que foi respondido.
@@ -50,7 +54,8 @@ Com `npm start`, entrar em `/admin` e abrir `/admin/questionario`:
 - filtros por data, origem, perfil, zona e língua, aplicados a tudo, exportações incluídas
 - resumo por pergunta, curva F(C) e respostas por dia
 - lista das respostas, com detalhe e apagamento (definitivo)
-- calculadora da massa crítica (M, N_pot, S, k)
+- massa crítica: histograma do limiar (P6), curva F(C) observada com regressão cumulativa
+  log-logística e, com M, N_pot, S e k, o gráfico dos pontos onde a base estabiliza ou arranca
 - criação de ligações por comunidade
 - exportação em CSV para Excel (textos), CSV com códigos e JSON
 
