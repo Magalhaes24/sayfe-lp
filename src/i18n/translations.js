@@ -359,7 +359,7 @@ const translations = {
           {
             "icon": "01",
             "title": "More than 1 in 10 Europeans",
-            "text": "Say they have a food allergy. For them, picking a restaurant depends on how far they can trust the answer.",
+            "text": "Say they have a food allergy. With a food allergy, choosing a restaurant comes down to how much you can trust the answer.",
             "meta": "<a href=\"https://europepmc.org/articles/PMC10099188\" target=\"_blank\" rel=\"noreferrer\">Spolidoro et al., Allergy, 2023</a>"
           },
           {
@@ -1090,7 +1090,7 @@ const translations = {
           {
             "icon": "01",
             "title": "Mais de 1 em cada 10 europeus",
-            "text": "Dizem ter uma alergia alimentar. Para eles, a escolha do restaurante depende da confiança que a resposta lhes dá.",
+            "text": "Dizem ter uma alergia alimentar. Para quem tem alergias, escolher um restaurante passa por poder confiar na resposta.",
             "meta": "<a href=\"https://europepmc.org/articles/PMC10099188\" target=\"_blank\" rel=\"noreferrer\">Spolidoro et al., Allergy, 2023</a>"
           },
           {
