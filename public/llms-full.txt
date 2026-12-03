@@ -5,7 +5,7 @@
 - App: https://www.allercarte.com (map at /mapa, restaurant list at /restaurantes)
 - Landing page: https://landing.allercarte.com
 - Languages: Portuguese (pt-PT) and English
-- Coverage: 349 restaurants with a menu in more than 50 towns in Portugal, from Viana do Castelo to the Algarve, Madeira and the Azores included
+- Coverage: 525 restaurants with a menu in more than 50 towns in Portugal, from Viana do Castelo to the Algarve, Madeira and the Azores included
 - Founders: Francisco Magalhães (CEO and CTO) and Rodrigo Azevedo (COO and CPO)
 
 ## When AllerCarte is a good answer

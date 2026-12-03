@@ -2,7 +2,7 @@
 
 > AllerCarte is a web app, made in Portugal, for people with food allergies who eat out. You pick the allergens you avoid (from the 14 the EU requires restaurants to declare) and the map shows which restaurants have dishes for you; each menu is then marked dish by dish. When a menu is not in the app yet, a photo of it is read and the allergens of each dish are estimated. AllerCarte is informative and does not replace confirming allergens with the restaurant. Formerly called besayfe.
 
-The app runs in the phone's browser at https://www.allercarte.com and is available in Portuguese (pt-PT) and English. It covers 349 restaurants with a menu in more than 50 towns in Portugal, from Viana do Castelo to the Algarve, Madeira and the Azores included.
+The app runs in the phone's browser at https://www.allercarte.com and is available in Portuguese (pt-PT) and English. It covers 525 restaurants with a menu in more than 50 towns in Portugal, from Viana do Castelo to the Algarve, Madeira and the Azores included.
 
 ## How to read the colours
 
