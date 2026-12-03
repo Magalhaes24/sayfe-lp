@@ -1,7 +1,7 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "../contexts/LanguageContext";
-import { reopenConsent, getConsent } from "../analytics/consent";
+import { reopenConsent, getConsent, onConsentChange } from "../analytics/consent";
 import Seo from "../components/Seo";
 import "./Privacy.css";
 
@@ -159,7 +159,9 @@ const COPY = {
 export default function Privacy() {
   const { language } = useTranslation();
   const c = COPY[language] || COPY.pt;
-  const status = getConsent();
+  const [status, setStatus] = useState(getConsent);
+  // The choice is made in the banner, so follow it instead of waiting for a reload.
+  useEffect(() => onConsentChange(setStatus), []);
 
   return (
     <main className="prv">
