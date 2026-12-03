@@ -13,7 +13,6 @@
     "@zxing/library": "^0.21.3",
     "crypto-js": "^4.2.0",
     "firebase": "^12.3.0",
-    "firebase-admin": "^13.6.0",
     "framer-motion": "^12.23.22",
     "gsap": "^3.13.0",
     "leaflet": "^1.9.4",

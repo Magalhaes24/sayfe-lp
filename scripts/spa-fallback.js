@@ -9,6 +9,7 @@
  */
 const fs = require("fs");
 const path = require("path");
+const { withCsp } = require("./csp");
 
 // Keep in sync with the public routes in src/App.js.
 const ROUTES = ["about", "contact", "privacy", "survey"];
@@ -36,7 +37,11 @@ if (!fs.existsSync(indexFile)) {
 }
 
 const SITE = "https://landing.allercarte.com/";
-const html = fs.readFileSync(indexFile, "utf8");
+// The security policy goes in first, so every route copy below carries it.
+const html = withCsp(fs.readFileSync(indexFile, "utf8"));
+fs.writeFileSync(indexFile, html);
+const notFoundFile = path.join(buildDir, "404.html");
+fs.writeFileSync(notFoundFile, withCsp(fs.readFileSync(notFoundFile, "utf8")));
 
 for (const route of ROUTES) {
   // The template's canonical points at the home page. Left as is, Google reads
