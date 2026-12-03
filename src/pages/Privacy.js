@@ -39,7 +39,7 @@ const COPY = {
       {
         h: "Cookies e armazenamento local",
         p: [
-          "Sem consentimento, só guardamos a sua escolha e a língua. Com consentimento, guardamos no navegador um identificador aleatório (válido por 12 meses, depois muda) e um identificador de visita (termina com o separador). O Google Analytics (cookies _ga) só é carregado depois de aceitar, com o endereço IP anonimizado. Para proteger o formulário de contacto e a recolha de dados contra abusos, usamos o Google reCAPTCHA (através do Firebase App Check): carrega no formulário de contacto e, para a medição, só depois de aceitar. Não usamos publicidade nem cookies de redes sociais."
+          "Sem consentimento, só guardamos a sua escolha, a língua e, se enviar o questionário, a indicação de que já respondeu. Com consentimento, guardamos no navegador um identificador aleatório (válido por 12 meses, depois muda) e um identificador de visita (termina com o separador). O Google Analytics (cookies _ga) só é carregado depois de aceitar, com o endereço IP anonimizado. Para proteger o formulário de contacto e a recolha de dados contra abusos, usamos o Google reCAPTCHA (através do Firebase App Check): carrega no formulário de contacto e, para a medição, só depois de aceitar. Não usamos publicidade nem cookies de redes sociais."
         ]
       },
       {
@@ -51,7 +51,7 @@ const COPY = {
       {
         h: "Questionário",
         p: [
-          "As respostas ao questionário são anónimas. Guardamos as opções escolhidas, a língua, a origem da ligação por onde chegou (por exemplo, a comunidade que a divulgou) e a data e hora do envio. Não pedimos nome nem contacto, e não guardamos o IP com a resposta. Se aceitar a medição do site, a visita a essa página é medida como as outras (por exemplo, tempo e scroll) e registamos que o questionário foi começado. As opções escolhidas e os toques sobre elas nunca entram nessas estatísticas, e não cruzamos as estatísticas com as respostas enviadas. No envio, o Google reCAPTCHA (Firebase App Check) protege contra abusos. Como não sabemos de quem é cada resposta, não conseguimos localizar uma em particular para a apagar."
+          "As respostas ao questionário são anónimas. Guardamos as opções escolhidas, a língua, a origem da ligação por onde chegou (por exemplo, a comunidade que a divulgou) e a data e hora do envio. Não pedimos nome nem contacto, e não guardamos o IP com a resposta. Se aceitar a medição do site, a visita a essa página é medida como as outras (por exemplo, tempo e scroll) e registamos que o questionário foi começado. As opções escolhidas e os toques sobre elas nunca entram nessas estatísticas, e não cruzamos as estatísticas com as respostas enviadas. No envio, o Google reCAPTCHA (Firebase App Check) protege contra abusos. Depois do envio, o seu navegador guarda apenas a indicação de que já respondeu, para não mostrarmos as perguntas outra vez. Essa indicação não diz o que respondeu, não nos é enviada e desaparece se limpar os dados do site. Como não sabemos de quem é cada resposta, não conseguimos localizar uma em particular para a apagar."
         ]
       },
       {
@@ -114,7 +114,7 @@ const COPY = {
       {
         h: "Cookies and local storage",
         p: [
-          "Without consent we only store your choice and your language. With consent we store a random identifier in your browser (valid for 12 months, then replaced) and a visit identifier (it ends with the tab). Google Analytics (_ga cookies) only loads after you accept, with IP anonymisation on. To protect the contact form and data collection from abuse we use Google reCAPTCHA (through Firebase App Check): it loads on the contact form and, for measurement, only after you accept. We use no advertising and no social-network cookies."
+          "Without consent we only store your choice, your language and, if you send the survey, a note that you've answered it. With consent we store a random identifier in your browser (valid for 12 months, then replaced) and a visit identifier (it ends with the tab). Google Analytics (_ga cookies) only loads after you accept, with IP anonymisation on. To protect the contact form and data collection from abuse we use Google reCAPTCHA (through Firebase App Check): it loads on the contact form and, for measurement, only after you accept. We use no advertising and no social-network cookies."
         ]
       },
       {
@@ -126,7 +126,7 @@ const COPY = {
       {
         h: "Survey",
         p: [
-          "Survey answers are anonymous. We store the options chosen, the language, where your link came from (for example, the community that shared it) and the date and time sent. We ask for no name or contact details, and we keep no IP address with the answers. If you accept site measurement, your visit to that page is measured like any other (for example, time and scrolling) and we record that the survey was started. The options you pick, and your taps on them, never go into those statistics, and we do not match statistics with submitted answers. When you send them, Google reCAPTCHA (Firebase App Check) protects against abuse. Since we can't tell whose answers are whose, we can't find a particular response to delete it."
+          "Survey answers are anonymous. We store the options chosen, the language, where your link came from (for example, the community that shared it) and the date and time sent. We ask for no name or contact details, and we keep no IP address with the answers. If you accept site measurement, your visit to that page is measured like any other (for example, time and scrolling) and we record that the survey was started. The options you pick, and your taps on them, never go into those statistics, and we do not match statistics with submitted answers. When you send them, Google reCAPTCHA (Firebase App Check) protects against abuse. After sending, your browser keeps only a note that you've answered, so we don't show you the questions again. That note doesn't say what you answered, isn't sent to us and goes away if you clear the site's data. Since we can't tell whose answers are whose, we can't find a particular response to delete it."
         ]
       },
       {

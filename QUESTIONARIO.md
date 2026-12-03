@@ -30,6 +30,19 @@ Publicar as regras do Firestore (coleção `survey_responses`). Sem isso, o envi
 
 Ou colar `firestore.rules` na consola do Firebase, em Firestore > Rules.
 
+## Uma resposta por navegador
+
+Depois de um envio, o navegador fica com a marca `ac_survey_done` (localStorage): quem
+volta vê o agradecimento em vez das perguntas, e o convite da página inicial deixa de
+aparecer. A marca só diz que houve envio, não o que foi respondido.
+
+Isto evita repetições por engano ou por distração. Não impede quem abrir uma janela
+privada, mudar de navegador ou limpar os dados do site: como as respostas são anónimas,
+não há forma de o garantir.
+
+Para voltar a responder no mesmo navegador, na consola:
+`localStorage.removeItem("ac_survey_done")`.
+
 ## Resultados
 
 Com `npm start`, entrar em `/admin` e abrir `/admin/questionario`:
@@ -56,3 +69,5 @@ novo ou alterado tem de ser acrescentado também em `firestore.rules`.
 ## Testar sem gravar
 
 Em desenvolvimento, na consola do navegador: `sessionStorage.setItem("ac_dry", "1")`.
+O envio fica só no navegador, mas a marca de «já respondeu» é guardada como num envio
+verdadeiro.

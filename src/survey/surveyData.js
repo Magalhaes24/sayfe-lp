@@ -51,7 +51,7 @@ export const COPY = {
     error: "Não foi possível enviar. Verifique a ligação e tente outra vez. As suas respostas continuam aqui.",
     questions: {
       p1: {
-        q: "Tem alguma alergia ou intolerância alimentar, ou come habitualmente com alguém que tenha?",
+        q: "Tem alguma alergia, intolerância alimentar, ou come habitualmente com alguém que tenha?",
         o: {
           alergia: "Sim, alergia",
           intolerancia: "Sim, intolerância",
@@ -106,6 +106,7 @@ export const COPY = {
       }
     },
     endsHere: "Com esta resposta, o questionário termina aqui.",
+    again: "Já respondeu a este questionário neste navegador.",
     done: {
       title: "Obrigado pelas suas respostas!",
       body: "Elas ajudam-nos a tornar o AllerCarte mais útil para quem vive com alergias e intolerâncias.",
@@ -195,6 +196,7 @@ export const COPY = {
       }
     },
     endsHere: "With this answer, the survey ends here.",
+    again: "You've already answered this survey in this browser.",
     done: {
       title: "Thank you for your answers!",
       body: "They help us make AllerCarte more useful for people living with allergies and intolerances.",

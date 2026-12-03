@@ -6,6 +6,7 @@ import { useTranslation } from "../contexts/LanguageContext";
 import Seo from "../components/Seo";
 import { COPY, MAP_URL, QUESTIONS, SHARE_URL, STORE_KEY, SURVEY_PUBLIC } from "../survey/surveyData";
 import { newResponseId, submitSurvey } from "../survey/submitSurvey";
+import { hasAnswered, markAnswered } from "../survey/answered";
 import "./HomeLab.css";
 import "./Survey.css";
 
@@ -128,7 +129,8 @@ function ShareButton({ copy, label, className }) {
   );
 }
 
-function Thanks({ copy, screened, headingRef }) {
+function Thanks({ copy, result, headingRef }) {
+  const screened = result === "out";
   const text = screened ? copy.out : copy.done;
   const map = (
     <a key="map" href={MAP_URL} className={screened ? "sv-btn sv-btn--quiet" : "lx-btn sv-btn"}>
@@ -150,6 +152,7 @@ function Thanks({ copy, screened, headingRef }) {
         <Check />
       </span>
       <h1 ref={headingRef} tabIndex={-1}>{text.title}</h1>
+      {result === "again" && <p className="sv-thanks__again">{copy.again}</p>}
       <p>{text.body}</p>
       <p>{text.about}</p>
       <div className="sv-thanks__actions">
@@ -169,7 +172,8 @@ export default function Survey() {
 
   const [source] = useState(() => readSource(location.search));
   const [answers, setAnswers] = useState(loadAnswers);
-  const [result, setResult] = useState(""); // "", "done" or "out"
+  // "", "done", "out" or "again" (this browser had already sent an answer).
+  const [result, setResult] = useState(() => (hasAnswered() ? "again" : ""));
   const [sending, setSending] = useState(false);
   const [failed, setFailed] = useState(false);
   const attempt = useRef(null);
@@ -247,11 +251,18 @@ export default function Survey() {
 
   const send = async () => {
     if (sending) return;
+    // Another tab may have sent an answer while this one was still open.
+    if (hasAnswered()) {
+      saveAnswers(null);
+      setResult("again");
+      return;
+    }
     setSending(true);
     setFailed(false);
     if (!attempt.current) attempt.current = { id: newResponseId() };
     try {
       await submitSurvey(buildResponse(answers, source, language), attempt.current);
+      markAnswered();
       saveAnswers(null);
       setResult(screening ? "out" : "done");
     } catch (error) {
@@ -324,7 +335,7 @@ export default function Survey() {
             transition={{ duration: reduceMotion ? 0 : 0.18, ease: [0.22, 1, 0.36, 1] }}
           >
             {result ? (
-              <Thanks copy={copy} screened={result === "out"} headingRef={headingRef} />
+              <Thanks copy={copy} result={result} headingRef={headingRef} />
             ) : (
               <div className="sv-q">
                 <div className="sv-head">

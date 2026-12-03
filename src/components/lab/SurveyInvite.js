@@ -1,8 +1,9 @@
-import React from "react";
+import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { trackEvent } from "../../analytics/tracker";
 import { useTranslation } from "../../contexts/LanguageContext";
 import { COPY as SURVEY, QUESTIONS, SITE_LINK, STORE_KEY } from "../../survey/surveyData";
+import { hasAnswered } from "../../survey/answered";
 import "./SurveyInvite.css";
 
 const COPY = {
@@ -32,6 +33,10 @@ export default function SurveyInvite() {
   const survey = SURVEY[language] || SURVEY.pt;
   const first = QUESTIONS[0];
   const text = survey.questions[first.id];
+  const [answered] = useState(hasAnswered);
+
+  // Nothing to invite someone to who has already answered.
+  if (answered) return null;
 
   const begin = (option) => {
     if (!option) {
