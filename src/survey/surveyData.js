@@ -33,7 +33,7 @@ export const QUESTIONS = [
     options: ["lisboa", "lisboa-arredores", "porto", "porto-arredores", "norte-centro", "sul", "ilhas"]
   },
   { id: "p5", type: "single", options: ["decidir", "perguntar", "nao-usaria"] },
-  { id: "p6", type: "single", meter: true, options: [10, 25, 50, 75, 90] },
+  { id: "p6", type: "single", meter: true, options: [0, 10, 25, 50, 75, 90] },
   // The last question waits for the send button, so a stray tap never submits.
   { id: "p7", type: "single", manual: true, options: ["sempre", "rapido", "recompensa", "nao"] }
 ];
@@ -65,10 +65,10 @@ export const COPY = {
       },
       p2: {
         q: "Em média, quantas vezes por mês costuma comer fora?",
-        o: { nunca: "Nunca ou quase nunca", 1: "1", "2-3": "2 a 3", "4-8": "4 a 8", "9+": "9 ou mais" }
+        o: { nunca: "Nunca ou quase nunca", 1: "1 vez", "2-3": "2 a 3 vezes", "4-8": "4 a 8 vezes", "9+": "9 vezes ou mais" }
       },
       p3: {
-        q: "Em que zonas costuma comer fora?",
+        q: "Onde costuma comer fora?",
         hint: "Escolha até 2.",
         full: "Já escolheu 2. Para trocar, retire uma.",
         o: {
@@ -82,16 +82,17 @@ export const COPY = {
         }
       },
       p5: {
-        q: "Se a app estimasse os alergénios a partir da ementa, marcados como «não confirmado pelo restaurante», como usaria essa informação?",
+        q: "Se a app estimasse os alergénios a partir da ementa e os marcasse como «não confirmado pelo restaurante», como usaria essa informação?",
         o: {
           decidir: "Para decidir onde comer",
           perguntar: "Só para escolher onde ir perguntar",
-          "nao-usaria": "Não usaria, porque só confio em informação confirmada"
+          "nao-usaria": "Não usaria, porque só confio em informação confirmada pelo restaurante"
         }
       },
       p6: {
         q: "Para começar a usar a app, que parte dos restaurantes onde costuma comer teria de lá estar com informação prato a prato?",
         o: {
+          0: ["Nenhum", "Experimentaria na mesma usar o scanner"],
           10: ["Poucos", "cerca de 10%"],
           25: ["Alguns", "25%"],
           50: ["Metade", "50%"],
@@ -144,7 +145,7 @@ export const COPY = {
     error: "We couldn't send your answers. Check your connection and try again. They're still here.",
     questions: {
       p1: {
-        q: "Do you have a food allergy or intolerance, or regularly eat with someone who does?",
+        q: "Do you have a food allergy, an intolerance, or regularly eat with someone who does?",
         o: {
           alergia: "Yes, an allergy",
           intolerancia: "Yes, an intolerance",
@@ -154,33 +155,34 @@ export const COPY = {
       },
       p2: {
         q: "On average, how many times a month do you eat out?",
-        o: { nunca: "Never or hardly ever", 1: "Once", "2-3": "2 to 3 times", "4-8": "4 to 8 times", "9+": "9 or more" }
+        o: { nunca: "Never or hardly ever", 1: "Once", "2-3": "2 to 3 times", "4-8": "4 to 8 times", "9+": "9 times or more" }
       },
       p3: {
-        q: "Which areas do you usually eat out in?",
+        q: "Where do you usually eat out?",
         hint: "Choose up to 2.",
         full: "You've chosen 2. Remove one to swap.",
         o: {
           lisboa: "Lisbon city",
-          "lisboa-arredores": ["Around Lisbon", "Sintra, Cascais, Oeiras, Almada, Setúbal"],
+          "lisboa-arredores": ["Lisbon outskirts", "Sintra, Cascais, Oeiras, Almada, Setúbal"],
           porto: "Porto city",
-          "porto-arredores": ["Around Porto", "Gaia, Matosinhos, Maia, Gondomar"],
+          "porto-arredores": ["Porto outskirts", "Gaia, Matosinhos, Maia, Gondomar"],
           "norte-centro": ["Other northern and central cities", "Braga, Guimarães, Coimbra, Aveiro, Leiria"],
           sul: ["South", "Algarve, Évora, Beja"],
           ilhas: ["Islands", "Madeira and the Azores"]
         }
       },
       p5: {
-        q: "If the app estimated allergens from the menu, marked as “not confirmed by the restaurant”, how would you use that information?",
+        q: "If the app estimated allergens from the menu and tagged them with “not confirmed by the restaurant”, how would you use that information?",
         o: {
           decidir: "To decide where to eat",
           perguntar: "Only to choose where to go and ask",
-          "nao-usaria": "I wouldn't use it, I only trust confirmed information"
+          "nao-usaria": "I wouldn't use it, I only trust information confirmed by the restaurant"
         }
       },
       p6: {
         q: "To start using the app, how many of the restaurants you go to would need to be on it with dish-by-dish information?",
         o: {
+          0: ["None", "I'd try the scanner anyway"],
           10: ["A few", "about 10%"],
           25: ["Some", "25%"],
           50: ["Half", "50%"],

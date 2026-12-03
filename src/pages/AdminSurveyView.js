@@ -164,7 +164,7 @@ function Responses({ rows, onDelete }) {
                 <td>{r.source}</td>
                 <td>{labelOf("p1", r.p1)}</td>
                 <td>{(r.p3 || []).map((z) => [].concat(text.p3.o[z])[0]).join(", ")}</td>
-                <td>{r.p6 ? `${r.p6}%` : ""}</td>
+                <td>{r.p6 !== undefined ? `${r.p6}%` : ""}</td>
                 <td>
                   <button className="asv-link" aria-expanded={open === r.id} onClick={() => setOpen(open === r.id ? "" : r.id)}>
                     {open === r.id ? "Fechar" : "Ver"}

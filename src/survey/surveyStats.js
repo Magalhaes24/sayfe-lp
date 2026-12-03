@@ -82,11 +82,12 @@ export function thresholds(rows) {
 
 const DIRECTIONS = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [-1, -1], [1, -1], [-1, 1]];
 
-// Cumulative regression: a log-logistic F(C), so nobody joins at zero coverage,
-// fitted by maximum likelihood to the five answer bands. The last band ("90% or
-// more") stays open, so only the 10, 25, 50 and 75% cuts shape the curve.
+// Cumulative regression. Those who answered "none" join at zero coverage, so F(0)
+// is their share; a log-logistic curve, fitted by maximum likelihood to the other
+// five bands, covers the rest. The last band ("90% or more") stays open, so only
+// the 10, 25, 50 and 75% cuts shape the curve.
 export function fitThresholds(rows) {
-  const counts = thresholds(rows).map((t) => t.n);
+  const [none, ...counts] = thresholds(rows).map((t) => t.n);
   // Two parameters need answers in at least three bands.
   if (counts.filter(Boolean).length < 3) return null;
   const cuts = [0.1, 0.25, 0.5, 0.75];
@@ -114,7 +115,13 @@ export function fitThresholds(rows) {
     else step /= 2;
   }
   const [mu, logScale] = best;
-  return { mu, scale: Math.exp(logScale), median: Math.exp(mu), f: curve(mu, Math.exp(logScale)) };
+  const scale = Math.exp(logScale);
+  const base = curve(mu, scale);
+  const zero = share(none, none + counts.reduce((sum, n) => sum + n, 0));
+  // Coverage at which half the group is in: none needed if half answered "none".
+  const half = (0.5 - zero) / (1 - zero);
+  const median = half > 0 ? Math.exp(mu + scale * Math.log(half / (1 - half))) : 0;
+  return { mu, scale, median, f: (c) => zero + (1 - zero) * base(c) };
 }
 
 // The critical mass model of the study: N = Npot × F((S + k·N) / M).

@@ -80,7 +80,7 @@ export function ThresholdHistogram({ data }) {
   const total = data.reduce((sum, d) => sum + d.n, 0);
   const most = Math.max(1, ...data.map((d) => d.n));
   const slot = INNER_W / data.length;
-  const width = Math.min(48, slot - 12);
+  const width = Math.min(44, slot - 12);
   return (
     <figure className="asv-chart">
       <figcaption>Histograma do limiar (P6)</figcaption>
@@ -104,7 +104,7 @@ export function ThresholdHistogram({ data }) {
               <text className="asv-chart__value" x={x + width / 2} y={top - 6} textAnchor="middle">
                 {d.n} ({pct(total ? d.n / total : 0)})
               </text>
-              <text x={x + width / 2} y={H - BOX.bottom + 16} textAnchor="middle">{d.c === 90 ? "90%+" : `${d.c}%`}</text>
+              <text x={x + width / 2} y={H - BOX.bottom + 16} textAnchor="middle">{d.c === 0 ? "Nenhum" : d.c === 90 ? "90%+" : `${d.c}%`}</text>
             </g>
           );
         })}
@@ -115,7 +115,7 @@ export function ThresholdHistogram({ data }) {
 }
 
 export function CumulativeChart({ observed, fit }) {
-  const dots = [0.1, 0.25, 0.5, 0.75, 0.9];
+  const dots = [0, 0.1, 0.25, 0.5, 0.75, 0.9];
   return (
     <figure className="asv-chart">
       <figcaption>Curva cumulativa F(C)</figcaption>

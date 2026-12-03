@@ -32,12 +32,21 @@ test("finds a tipping point when users bring many menus", () => {
 });
 
 test("fits a cumulative curve close to the observed shares", () => {
-  expect(thresholds(rows).map((t) => t.n)).toEqual([2, 4, 6, 5, 3]);
+  expect(thresholds(rows).map((t) => t.n)).toEqual([0, 2, 4, 6, 5, 3]);
   const fit = fitThresholds(rows);
   expect(fit.f(0)).toBe(0);
   [0.1, 0.25, 0.5, 0.75].forEach((c) => expect(Math.abs(fit.f(c) - reached(rows, c))).toBeLessThan(0.08));
   expect(fit.f(fit.median)).toBeCloseTo(0.5);
   expect(fitThresholds(rows.filter((r) => r.p6 <= 25))).toBeNull();
+});
+
+test("counts those who need no coverage at all", () => {
+  const none = Array.from({ length: 5 }, () => ({ ...rows[0], p6: 0 }));
+  const all = rows.concat(none);
+  expect(reached(all, 0)).toBeCloseTo(0.2);
+  const fit = fitThresholds(all);
+  expect(fit.f(0)).toBeCloseTo(0.2);
+  expect(fit.f(fit.median)).toBeCloseTo(0.5);
 });
 
 test("reports where the base rests after the tipping point", () => {
