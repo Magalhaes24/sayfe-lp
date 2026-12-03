@@ -6,7 +6,7 @@ service cloud.firestore {
     // (such as an e-mail address) lives in this public file.
     function isAdmin() {
       return request.auth != null
-        && request.auth.uid == "xrBbNGmup7fwwk1JhNRE03gOQW82";
+        && request.auth.uid == "R9IE0p8quSaINh0nVtWAl2eI9J93";
     }
 
     function isNonEmptyString(value, maxLen) {
@@ -84,7 +84,7 @@ service cloud.firestore {
             && d.keys().hasOnly(["v", "source", "lang", "p1", "createdAt"]))
           || (d.p1 in ["alergia", "intolerancia", "proximo"]
             && d.keys().hasOnly([
-              "v", "source", "lang", "p1", "p2", "p3", "p4", "p5", "p6", "p7", "createdAt"
+              "v", "source", "lang", "p1", "p2", "p3", "p5", "p6", "p7", "createdAt"
             ])
             && d.p2 in ["nunca", "1", "2-3", "4-8", "9+"]
             && d.p3 is list
@@ -94,14 +94,6 @@ service cloud.firestore {
             && d.p3.toSet().difference([
               "lisboa", "lisboa-arredores", "porto", "porto-arredores", "norte-centro", "sul", "ilhas"
             ].toSet()).size() == 0
-            && d.p4 is list
-            && d.p4.size() >= 1
-            && d.p4.size() <= 5
-            && d.p4.toSet().size() == d.p4.size()
-            && d.p4.toSet().difference([
-              "desistiu", "ninguem-soube", "prato-claro", "saiu", "alergenio-servido", "nenhuma"
-            ].toSet()).size() == 0
-            && (!("nenhuma" in d.p4) || d.p4.size() == 1)
             && d.p5 in ["decidir", "perguntar", "nao-usaria"]
             && d.p6 in [10, 25, 50, 75, 90]
             && d.p7 in ["sempre", "rapido", "recompensa", "nao"])

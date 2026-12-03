@@ -7,18 +7,18 @@ import "./SurveyInvite.css";
 
 const COPY = {
   pt: {
-    pill: "💬 Recomendado: 1 minuto",
+    pill: "💬 Recomendado: 3 minutos",
     titleA: "Comes fora com alergias?",
     titleB: "A tua experiência conta.",
-    lead: "São 7 perguntas anónimas. As respostas ajudam-nos a tornar o AllerCarte mais útil para quem vive com alergias e intolerâncias.",
+    lead: "São 6 perguntas anónimas. As respostas ajudam-nos a tornar o AllerCarte mais útil para quem vive com alergias e intolerâncias.",
     start: "Começa aqui: toca numa resposta.",
     open: "Abrir o questionário"
   },
   en: {
-    pill: "💬 Recommended: 1 minute",
+    pill: "💬 Recommended: 3 minutes",
     titleA: "Eating out with allergies?",
     titleB: "Tell us what it's like.",
-    lead: "7 anonymous questions. Your answers help us make AllerCarte more useful for people living with allergies and intolerances.",
+    lead: "6 anonymous questions. Your answers help us make AllerCarte more useful for people living with allergies and intolerances.",
     start: "Start here: tap an answer.",
     open: "Open the survey"
   }

@@ -62,12 +62,12 @@ XdVfqzunIJmD2zqE7Ihb5SqehLt+86cfKqTlLMHRgE26QUPHAn2ZoAaGse1F4PqC
 yQIDAQAB
 -----END PUBLIC KEY-----`;
 
-export async function encryptForAdmin(payload) {
+export async function encryptForAdmin(payload, publicKeyPem = ADMIN_PUBLIC_KEY_PEM) {
   if (!crypto?.subtle) {
     throw new Error("WebCrypto not available; cannot encrypt payload.");
   }
 
-  const publicKey = await importRsaPublicKey(ADMIN_PUBLIC_KEY_PEM);
+  const publicKey = await importRsaPublicKey(publicKeyPem);
   const aesKey = await crypto.subtle.generateKey(
     { name: "AES-GCM", length: 256 },
     true,
@@ -131,4 +131,15 @@ export async function decryptAdminPayload(docData, privateKeyPem) {
 
   const plaintext = textDecoder.decode(decryptedBuffer);
   return JSON.parse(plaintext);
+}
+
+// True when this private key opens what the site encrypts. Proven with a
+// throwaway message, so it works even while the inbox is empty.
+export async function isAdminPrivateKey(privateKeyPem, publicKeyPem = ADMIN_PUBLIC_KEY_PEM) {
+  try {
+    const probe = await encryptForAdmin({ probe: true }, publicKeyPem);
+    return (await decryptAdminPayload(probe, privateKeyPem)).probe === true;
+  } catch (error) {
+    return false;
+  }
 }

@@ -1,4 +1,5 @@
 // Customer survey (critical mass study): questions, answer codes and copy.
+// There is no p4: that question was dropped and the later codes kept their names.
 // The codes are what gets stored and what firestore.rules accepts, in both
 // languages. Change them here and in firestore.rules together.
 
@@ -27,12 +28,6 @@ export const QUESTIONS = [
     max: 2,
     options: ["lisboa", "lisboa-arredores", "porto", "porto-arredores", "norte-centro", "sul", "ilhas"]
   },
-  {
-    id: "p4",
-    type: "multi",
-    exclusive: "nenhuma",
-    options: ["desistiu", "ninguem-soube", "prato-claro", "saiu", "alergenio-servido", "nenhuma"]
-  },
   { id: "p5", type: "single", options: ["decidir", "perguntar", "nao-usaria"] },
   { id: "p6", type: "single", meter: true, options: [10, 25, 50, 75, 90] },
   // The last question waits for the send button, so a stray tap never submits.
@@ -43,9 +38,9 @@ export const QUESTIONS = [
 export const COPY = {
   pt: {
     seoTitle: "Questionário: comer fora com alergias",
-    seoDescription: "7 perguntas sobre comer fora com alergias ou intolerâncias. Respostas anónimas.",
+    seoDescription: "6 perguntas sobre comer fora com alergias ou intolerâncias. Respostas anónimas.",
     kicker: "Comer fora com alergias ou intolerâncias",
-    lead: "São 7 perguntas, cerca de um minuto. Não pedimos nome nem contacto.",
+    lead: "São 6 perguntas, cerca de 3 minutos. Não pedimos nome nem contacto.",
     privacy: "Como guardamos as respostas",
     progress: (n, total) => `Pergunta ${n} de ${total}`,
     back: "Voltar",
@@ -80,18 +75,6 @@ export const COPY = {
           "norte-centro": ["Outras cidades do Norte e Centro", "Braga, Guimarães, Coimbra, Aveiro, Leiria"],
           sul: ["Sul", "Algarve, Évora, Beja"],
           ilhas: ["Ilhas", "Madeira e Açores"]
-        }
-      },
-      p4: {
-        q: "Nos últimos 12 meses, aconteceu-lhe alguma destas situações por causa de alergénios?",
-        hint: "Escolha todas as que se aplicam.",
-        o: {
-          desistiu: "Desisti de ir a um restaurante por não saber o que tinham os pratos",
-          "ninguem-soube": "Já no restaurante, ninguém me soube dizer que alergénios tinha um prato",
-          "prato-claro": "Pedi um prato que não queria, só por ser o único com informação clara",
-          saiu: "Saí do restaurante ou fiquei sem comer",
-          "alergenio-servido": "Serviram-me um prato com um alergénio que eu tinha pedido para evitar",
-          nenhuma: "Nenhuma destas"
         }
       },
       p5: {
@@ -137,16 +120,16 @@ export const COPY = {
       map: "Ver o mapa",
       share: "Partilhar o questionário"
     },
-    shareText: "7 perguntas sobre comer fora com alergias ou intolerâncias.",
+    shareText: "6 perguntas sobre comer fora com alergias ou intolerâncias.",
     site: "Voltar ao site",
     copied: "Ligação copiada.",
     copyFailed: "Copie a ligação:"
   },
   en: {
     seoTitle: "Survey: eating out with food allergies",
-    seoDescription: "7 questions about eating out with food allergies or intolerances. Anonymous answers.",
+    seoDescription: "6 questions about eating out with food allergies or intolerances. Anonymous answers.",
     kicker: "Eating out with allergies or intolerances",
-    lead: "7 questions, about a minute. We don't ask for your name or contact details.",
+    lead: "6 questions, about 3 minutes. We don't ask for your name or contact details.",
     privacy: "How we store answers",
     progress: (n, total) => `Question ${n} of ${total}`,
     back: "Back",
@@ -181,18 +164,6 @@ export const COPY = {
           "norte-centro": ["Other northern and central cities", "Braga, Guimarães, Coimbra, Aveiro, Leiria"],
           sul: ["South", "Algarve, Évora, Beja"],
           ilhas: ["Islands", "Madeira and the Azores"]
-        }
-      },
-      p4: {
-        q: "In the last 12 months, has any of this happened to you because of allergens?",
-        hint: "Choose all that apply.",
-        o: {
-          desistiu: "I gave up on a restaurant because I couldn't tell what was in the dishes",
-          "ninguem-soube": "At the restaurant, nobody could tell me which allergens a dish had",
-          "prato-claro": "I ordered a dish I didn't want because it was the only one with clear information",
-          saiu: "I left the restaurant or went without eating",
-          "alergenio-servido": "I was served a dish with an allergen I had asked to avoid",
-          nenhuma: "None of these"
         }
       },
       p5: {
@@ -238,7 +209,7 @@ export const COPY = {
       map: "See the map",
       share: "Share the survey"
     },
-    shareText: "7 questions about eating out with food allergies or intolerances.",
+    shareText: "6 questions about eating out with food allergies or intolerances.",
     site: "Back to the site",
     copied: "Link copied.",
     copyFailed: "Copy the link:"

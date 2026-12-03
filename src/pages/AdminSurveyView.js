@@ -60,7 +60,7 @@ function Summary({ rows }) {
             <tr><th>Cobertura</th>{GROUPS.map((g) => <th key={g.id}>{g.label} ({people.filter(g.test).length})</th>)}</tr>
           </thead>
           <tbody>
-            {QUESTIONS[5].options.map((c) => (
+            {QUESTIONS.find((q) => q.id === "p6").options.map((c) => (
               <tr key={c}>
                 <td>{c}%</td>
                 {GROUPS.map((g) => {

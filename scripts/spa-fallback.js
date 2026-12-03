@@ -19,7 +19,7 @@ const ROUTES = ["about", "contact", "privacy", "survey"];
 const PREVIEWS = {
   survey: {
     title: "AllerCarte | Questionário: comer fora com alergias",
-    description: "7 perguntas sobre comer fora com alergias ou intolerâncias. Respostas anónimas."
+    description: "6 perguntas sobre comer fora com alergias ou intolerâncias. Respostas anónimas."
   }
 };
 

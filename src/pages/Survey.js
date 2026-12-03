@@ -235,10 +235,7 @@ export default function Survey() {
     if (!Object.keys(answers).length) trackEvent("survey_start", { from: "survey" });
     if (question.type === "multi") {
       const current = value || [];
-      let list;
-      if (current.includes(option)) list = current.filter((item) => item !== option);
-      else if (option === question.exclusive) list = [option];
-      else list = current.filter((item) => item !== question.exclusive).concat(option);
+      const list = current.includes(option) ? current.filter((item) => item !== option) : current.concat(option);
       update({ ...answers, [question.id]: list });
       return;
     }

@@ -3,13 +3,16 @@ import { auth, db } from "../firebaseConfig";
 import { collection, deleteDoc, doc, getDoc, getDocs, orderBy, query } from "firebase/firestore";
 import { useNavigate } from "react-router-dom";
 import { onAuthStateChanged, signOut } from "firebase/auth";
-import { decryptAdminPayload } from "../utils/secureCrypto";
+import { decryptAdminPayload, isAdminPrivateKey } from "../utils/secureCrypto";
 import { useTranslation } from "../contexts/LanguageContext";
 import Seo from "../components/Seo";
 import ConfirmDialog from "../components/ConfirmDialog";
 import "./Admin.css";
 
-const PRIVATE_KEY_DOC = { collection: "secure", doc: "adminPrivateKey" };
+// Where the private key used to live. It now comes from a file the admin keeps;
+// this is only read to offer a copy while the old document still exists.
+const OLD_KEY_DOC = { collection: "secure", doc: "adminPrivateKey" };
+const KEY_FILE_NAME = "allercarte-admin-key.pem";
 
 function AdminDashboard() {
   const navigate = useNavigate();
@@ -21,8 +24,10 @@ function AdminDashboard() {
   const [showAllMessages, setShowAllMessages] = useState(false);
   const [loading, setLoading] = useState(true);
   const [authError, setAuthError] = useState("");
-  const [keyNotice, setKeyNotice] = useState("");
+  const [keyError, setKeyError] = useState("");
+  // Held in memory only: closing or reloading the page forgets it.
   const [privateKey, setPrivateKey] = useState("");
+  const [oldKey, setOldKey] = useState("");
   const [busyId, setBusyId] = useState("");
   const [selectedMessages, setSelectedMessages] = useState([]);
   const [confirmAction, setConfirmAction] = useState(null);
@@ -137,17 +142,28 @@ function AdminDashboard() {
     };
   }, []);
 
-  const fetchPrivateKey = useCallback(async () => {
-    const snap = await getDoc(doc(db, PRIVATE_KEY_DOC.collection, PRIVATE_KEY_DOC.doc));
-    if (!snap.exists()) {
-      throw new Error("Admin private key document not found.");
+  const loadKeyFile = useCallback(async (event) => {
+    const input = event.target;
+    const file = input.files?.[0];
+    input.value = "";
+    if (!file) return;
+    const text = file.size < 20000 ? await file.text() : "";
+    if (!(await isAdminPrivateKey(text))) {
+      setKeyError("This file is not the private key that opens the contact messages.");
+      return;
     }
-    const value = snap.data()?.privateKey;
-    if (!value) {
-      throw new Error("Private key missing in secure/adminPrivateKey document.");
-    }
-    return value;
+    setKeyError("");
+    setPrivateKey(text);
   }, []);
+
+  const saveOldKey = useCallback(() => {
+    const url = URL.createObjectURL(new Blob([oldKey], { type: "application/x-pem-file" }));
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = KEY_FILE_NAME;
+    link.click();
+    URL.revokeObjectURL(url);
+  }, [oldKey]);
 
   const decryptRecord = useCallback(
     async (data, id, type) => {
@@ -185,28 +201,19 @@ function AdminDashboard() {
   const fetchData = useCallback(async () => {
     setLoading(true);
     try {
-      // Without the private key everything else still loads; only the contact
-      // messages stay locked.
-      let key = privateKey;
-      let notice = "";
-      if (!key) {
-        try {
-          key = await fetchPrivateKey();
-          setPrivateKey(key);
-        } catch (keyErr) {
-          if (!/private key/i.test((keyErr && keyErr.message) || "")) throw keyErr;
-          key = "";
-          notice =
-            "The private key (secure/adminPrivateKey) is missing in this Firebase project, so contact messages stay locked. Everything else below is loaded. Analytics is not affected.";
-        }
+      try {
+        const snap = await getDoc(doc(db, OLD_KEY_DOC.collection, OLD_KEY_DOC.doc));
+        setOldKey(snap.data()?.privateKey || "");
+      } catch (error) {
+        setOldKey("");
       }
 
       const contactSnap = await getDocs(query(collection(db, "contactMessages"), orderBy("createdAt", "desc")));
       const contactPromises = contactSnap.docs.map(async (docSnap) => {
         const createdAt = docSnap.data().createdAt?.toDate?.() || null;
-        const decrypted = key
+        const decrypted = privateKey
           ? await decryptRecord(docSnap.data(), docSnap.id, "contact")
-          : { name: "🔒 Locked", email: "🔒 Locked", message: "🔒 Locked: private key missing" };
+          : { name: "🔒 Locked", email: "🔒 Locked", message: "🔒 Locked: load the key file" };
         return {
           id: docSnap.id,
           name: decrypted.name || "(empty)",
@@ -221,21 +228,15 @@ function AdminDashboard() {
 
       setMessages(sortRows(decryptedMessages, contactSort));
       setSelectedMessages([]);
-      setKeyNotice(notice);
     } catch (err) {
       console.error("Error fetching messages or waitlist:", err);
-      // A missing key only blocks reading contact messages; say so instead of
-      // blaming the account, since Analytics works without it.
-      const keyMissing = /private key/i.test((err && err.message) || "");
       setAuthError(
-        keyMissing
-          ? "Contact messages cannot be decrypted: the private key (secure/adminPrivateKey) is missing in this Firebase project. Analytics is not affected."
-          : `Permission denied (${(err && (err.code || err.message)) || "unknown"}). Please sign in with a verified admin account.`
+        `Permission denied (${(err && (err.code || err.message)) || "unknown"}). Please sign in with a verified admin account.`
       );
     } finally {
       setLoading(false);
     }
-  }, [contactSort, decryptRecord, fetchPrivateKey, privateKey, sortRows]);
+  }, [contactSort, decryptRecord, privateKey, sortRows]);
 
   const executeDelete = useCallback(async () => {
     if (!confirmAction?.ids?.length) return;
@@ -354,7 +355,39 @@ function AdminDashboard() {
       </div>
 
       {authError && <p className="error-message">{authError}</p>}
-      {keyNotice && <p className="info-message">{keyNotice}</p>}
+
+      <section className="admin-section admin-key">
+        <h3>Contact key</h3>
+        <p>
+          {privateKey
+            ? "Key loaded. It stays in this tab only until you reload or leave the page."
+            : "Contact messages are locked. Choose your key file to read them."}
+        </p>
+        <div className="admin-key__actions">
+          {privateKey ? (
+            <button type="button" className="admin-refresh" onClick={() => setPrivateKey("")}>
+              Lock
+            </button>
+          ) : (
+            <label className="admin-refresh admin-key__file">
+              Load key file
+              <input type="file" accept=".pem,.key,.txt" onChange={loadKeyFile} />
+            </label>
+          )}
+          {oldKey && (
+            <button type="button" className="admin-export" onClick={saveOldKey}>
+              Save the copy still in Firebase
+            </button>
+          )}
+        </div>
+        {oldKey && (
+          <p>
+            A copy of the key is still in Firebase. Save it somewhere safe, load that file here to check it, then
+            delete the document secure/adminPrivateKey.
+          </p>
+        )}
+        {keyError && <p className="error-message" role="alert">{keyError}</p>}
+      </section>
 
       {loading ? (
         <p>Loading data...</p>
