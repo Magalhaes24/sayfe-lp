@@ -43,6 +43,10 @@ export function filterRows(rows, f) {
 // People who count for N_pot: everyone except "No" on question 1.
 export const eligible = (rows) => rows.filter((r) => r.p1 !== "nao");
 
+// Answers to the coverage question as it reads today; older wordings drop out.
+const THRESHOLDS = QUESTIONS.find((q) => q.id === "p6").options;
+export const rated = (rows) => eligible(rows).filter((r) => THRESHOLDS.includes(r.p6));
+
 export const countAnswer = (rows, id, code) => rows.filter((r) => [].concat(r[id] ?? []).includes(code)).length;
 
 // Who could have answered this question.
@@ -70,27 +74,27 @@ export function byDay(rows) {
 
 // F(C): share of people whose threshold is met at coverage C (0 to 1).
 export function reached(rows, coverage) {
-  const people = eligible(rows);
+  const people = rated(rows);
   return share(people.filter((r) => r.p6 / 100 <= coverage + 1e-9).length, people.length);
 }
 
 // How many people chose each P6 threshold.
 export function thresholds(rows) {
-  const people = eligible(rows);
-  return QUESTIONS.find((q) => q.id === "p6").options.map((c) => ({ c, n: people.filter((r) => r.p6 === c).length }));
+  const people = rated(rows);
+  return THRESHOLDS.map((c) => ({ c, n: people.filter((r) => r.p6 === c).length }));
 }
 
 const DIRECTIONS = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [-1, -1], [1, -1], [-1, 1]];
 
 // Cumulative regression. Those who answered "none" join at zero coverage, so F(0)
 // is their share; a log-logistic curve, fitted by maximum likelihood to the other
-// five bands, covers the rest. The last band ("90% or more") stays open, so only
-// the 10, 25, 50 and 75% cuts shape the curve.
+// five bands, covers the rest. The last band ("9 or 10") stays open, so only the
+// 20, 40, 60 and 80% cuts shape the curve.
 export function fitThresholds(rows) {
   const [none, ...counts] = thresholds(rows).map((t) => t.n);
   // Two parameters need answers in at least three bands.
   if (counts.filter(Boolean).length < 3) return null;
-  const cuts = [0.1, 0.25, 0.5, 0.75];
+  const cuts = [0.2, 0.4, 0.6, 0.8];
   const curve = (mu, scale) => (c) => (c > 0 ? 1 / (1 + Math.exp(-(Math.log(c) - mu) / scale)) : 0);
   const loss = (mu, logScale) => {
     const f = curve(mu, Math.exp(logScale));
@@ -127,7 +131,7 @@ export function fitThresholds(rows) {
 // The critical mass model of the study: N = Npot × F((S + k·N) / M).
 // F is the observed share unless a fitted curve is passed.
 export function simulate(rows, { m, npot, s, k }, f = (c) => reached(rows, c)) {
-  if (!(m > 0) || !(npot > 0) || s < 0 || k < 0 || !eligible(rows).length) return null;
+  if (!(m > 0) || !(npot > 0) || s < 0 || k < 0 || !rated(rows).length) return null;
   const coverage = (n, seeds) => Math.min((seeds + k * n) / m, 1);
   const next = (n, seeds) => Math.floor(npot * f(coverage(n, seeds)) + 1e-9);
 

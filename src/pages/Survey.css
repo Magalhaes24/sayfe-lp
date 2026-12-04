@@ -225,22 +225,136 @@
   color: var(--text-secondary);
 }
 
-.sv-meter {
+/* ---------- Map preview ---------- */
+
+.sv-legend {
+  margin: 0.25rem 0 0.9rem;
+  font-size: 0.95rem;
+  line-height: 1.45;
+  color: var(--text-secondary);
+}
+
+.sv-legend p {
+  margin: 0 0 0.4rem;
+}
+
+.sv-legend ul {
   display: grid;
+  gap: 0.3rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sv-legend li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.sv-legend svg {
   flex: none;
-  grid-template-columns: repeat(5, 6px);
-  gap: 3px;
 }
 
-.sv-meter span {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: rgba(31, 42, 34, 0.12);
+.sv-legend strong {
+  color: var(--lx-ink);
 }
 
-.sv-meter span.is-on {
-  background: var(--accent);
+.sv-q--map .sv-question {
+  font-size: clamp(1.2rem, 4.6vw, 1.6rem);
+}
+
+.sv-map {
+  margin: 0.9rem 0 0;
+  padding: 0.4rem 0 0.5rem;
+  background: var(--surface-muted);
+}
+
+.sv-map svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 26vh;
+}
+
+.sv-map figcaption {
+  min-height: 1.4em;
+  margin-top: 0.35rem;
+  font-size: 0.85rem;
+  text-align: center;
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.sv-map__street {
+  fill: #fff;
+}
+
+.sv-map__block {
+  fill: #eef0ee;
+}
+
+.sv-map__lot {
+  fill: #e3e6e4;
+}
+
+.sv-map__park {
+  fill: #dbe9de;
+}
+
+.sv-pin circle {
+  stroke: #fff;
+  stroke-width: 5;
+  transition: fill 0.25s, stroke 0.25s;
+}
+
+.sv-pin path {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.sv-pin--grey circle {
+  fill: #8793a2;
+}
+
+.sv-pin--green circle {
+  fill: var(--accent-ink);
+}
+
+.sv-pin--maybe circle {
+  fill: #fff;
+  stroke: var(--accent-ink);
+  stroke-dasharray: 12 8;
+}
+
+.sv-pin--maybe path {
+  stroke: var(--accent-ink);
+}
+
+/* One column: the map stays in view while the answers scroll under it. */
+@media (max-width: 959px) {
+  .sv-q--map .sv-head {
+    display: contents;
+  }
+
+  .sv-q--map .sv-map {
+    position: sticky;
+    top: 5rem;
+    z-index: 2;
+    transition: top 0.25s var(--lx-ease);
+  }
+
+  /* The navigation bar is taller with the notice, and leaves on scroll down. */
+  body:has(.lxh.has-notice) .sv-q--map .sv-map {
+    top: 6.625rem;
+  }
+
+  body:has(.lxh.is-hidden) .sv-q--map .sv-map {
+    top: 0;
+  }
 }
 
 /* ---------- Buttons ---------- */
@@ -404,16 +518,6 @@
     padding: 0.7rem 0.75rem;
     font-size: 0.94rem;
   }
-
-  .sv-meter {
-    grid-template-columns: repeat(5, 4px);
-    gap: 2px;
-  }
-
-  .sv-meter span {
-    width: 4px;
-    height: 4px;
-  }
 }
 
 /* Tablets and up: more air, and the button sits right under the answers. */
@@ -521,6 +625,28 @@
     font-size: 1.2rem;
   }
 
+  .sv-legend {
+    margin-bottom: 0.4rem;
+    font-size: 0.8rem;
+  }
+
+  .sv-q--map .sv-head {
+    display: block;
+    position: static;
+  }
+
+  .sv-q--map .sv-question {
+    font-size: 1.05rem;
+  }
+
+  .sv .sv-q--map .sv-map {
+    position: static;
+  }
+
+  .sv-map svg {
+    max-height: 38vh;
+  }
+
   .sv-options {
     gap: 0.45rem;
     margin-top: 0;
@@ -566,7 +692,9 @@
 
 @media (prefers-reduced-motion: reduce) {
   .sv-progress span,
-  .sv-option {
+  .sv-option,
+  .sv-pin circle,
+  .sv-q--map .sv-map {
     transition: none;
   }
 }

@@ -1,22 +1,22 @@
 import { filterRows, EMPTY_FILTERS, fitThresholds, reached, simulate, thresholds, toCsv } from "./surveyStats";
 
-// The worked example of the study: 10% / 20% / 30% / 25% / 15% across the P6 steps.
-const rows = [[10, 2], [25, 4], [50, 6], [75, 5], [90, 3]].flatMap(([p6, n]) =>
+// 10% / 20% / 30% / 25% / 15% across the five bands of P6 above "none".
+const rows = [[20, 2], [40, 4], [60, 6], [80, 5], [100, 3]].flatMap(([p6, n]) =>
   Array.from({ length: n }, () => ({ p1: "alergia", p3: ["sul"], p6, source: "a", lang: "pt", createdAt: "2026-12-02T10:00:00Z" }))
 );
 const zone = { m: 100, npot: 1000, k: 0.02 };
 
 test("F(C) accumulates the thresholds", () => {
-  expect(reached(rows, 0.3)).toBeCloseTo(0.3);
-  expect(reached(rows.concat({ p1: "nao" }), 0.5)).toBeCloseTo(0.6);
+  expect(reached(rows, 0.4)).toBeCloseTo(0.3);
+  expect(reached(rows.concat({ p1: "nao" }, { p1: "alergia", p6: 25 }), 0.6)).toBeCloseTo(0.6);
 });
 
-test("matches the study's example", () => {
+test("finds the resting point and the menus needed to leave it", () => {
   const result = simulate(rows, { ...zone, s: 30 });
-  expect(result.start).toBe(300);
-  expect(result.stable).toBe(300);
+  expect(result.start).toBe(100);
+  expect(result.stable).toBe(100);
   expect(result.critical).toBeNull();
-  expect(result.seeds).toBe(44);
+  expect(result.seeds).toBe(38);
 });
 
 test("never takes off without seeded menus", () => {
@@ -28,16 +28,16 @@ test("never takes off without seeded menus", () => {
 test("finds a tipping point when users bring many menus", () => {
   const result = simulate(rows, { m: 100, npot: 1000, s: 0, k: 0.2 });
   expect(result.stable).toBe(0);
-  expect(result.critical).toBe(50);
+  expect(result.critical).toBe(200);
 });
 
 test("fits a cumulative curve close to the observed shares", () => {
   expect(thresholds(rows).map((t) => t.n)).toEqual([0, 2, 4, 6, 5, 3]);
   const fit = fitThresholds(rows);
   expect(fit.f(0)).toBe(0);
-  [0.1, 0.25, 0.5, 0.75].forEach((c) => expect(Math.abs(fit.f(c) - reached(rows, c))).toBeLessThan(0.08));
+  [0.2, 0.4, 0.6, 0.8].forEach((c) => expect(Math.abs(fit.f(c) - reached(rows, c))).toBeLessThan(0.08));
   expect(fit.f(fit.median)).toBeCloseTo(0.5);
-  expect(fitThresholds(rows.filter((r) => r.p6 <= 25))).toBeNull();
+  expect(fitThresholds(rows.filter((r) => r.p6 <= 40))).toBeNull();
 });
 
 test("counts those who need no coverage at all", () => {

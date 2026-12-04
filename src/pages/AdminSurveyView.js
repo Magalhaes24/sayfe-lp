@@ -4,7 +4,7 @@ import React, { useMemo, useState } from "react";
 import { QUESTIONS, COPY, SITE_LINK, SURVEY_URL } from "../survey/surveyData";
 import {
   EMPTY_FILTERS, GROUPS, baseFor, byDay, bySource, countAnswer, eligible, filterRows,
-  fitThresholds, labelOf, percent, reached, share, simulate, thresholds, toCsv, toJson
+  fitThresholds, labelOf, percent, rated, reached, share, simulate, thresholds, toCsv, toJson
 } from "../survey/surveyStats";
 import { CumulativeChart, MassChart, ThresholdHistogram, count } from "./SurveyCharts";
 import ConfirmDialog from "../components/ConfirmDialog";
@@ -58,7 +58,7 @@ function Summary({ rows }) {
         <h2>Curva F(C): parte das pessoas com o limiar atingido</h2>
         <table>
           <thead>
-            <tr><th>Cobertura</th>{GROUPS.map((g) => <th key={g.id}>{g.label} ({people.filter(g.test).length})</th>)}</tr>
+            <tr><th>Cobertura</th>{GROUPS.map((g) => <th key={g.id}>{g.label} ({rated(rows).filter(g.test).length})</th>)}</tr>
           </thead>
           <tbody>
             {QUESTIONS.find((q) => q.id === "p6").options.map((c) => (
@@ -152,7 +152,7 @@ function Responses({ rows, onDelete }) {
                 }}
               />
             </th>
-            <th>Data</th><th>Origem</th><th>Perfil</th><th>Zonas</th><th>Limiar</th><th />
+            <th>Data</th><th>Origem</th><th>Perfil</th><th>Zonas</th><th>Verdes em 10</th><th />
           </tr>
         </thead>
         <tbody>
@@ -164,7 +164,7 @@ function Responses({ rows, onDelete }) {
                 <td>{r.source}</td>
                 <td>{labelOf("p1", r.p1)}</td>
                 <td>{(r.p3 || []).map((z) => [].concat(text.p3.o[z])[0]).join(", ")}</td>
-                <td>{r.p6 !== undefined ? `${r.p6}%` : ""}</td>
+                <td>{r.p6 === undefined ? "" : [].concat(text.p6.o[r.p6] || `${r.p6}% (versão antiga)`)[0]}</td>
                 <td>
                   <button className="asv-link" aria-expanded={open === r.id} onClick={() => setOpen(open === r.id ? "" : r.id)}>
                     {open === r.id ? "Fechar" : "Ver"}
@@ -223,7 +223,7 @@ const OUTCOMES = [
 function Mass({ rows }) {
   const [group, setGroup] = useState("decidir");
   const [form, setForm] = useState({ m: "", npot: "", s: "", k: "" });
-  const people = eligible(rows).filter(GROUPS.find((g) => g.id === group).test);
+  const people = rated(rows).filter(GROUPS.find((g) => g.id === group).test);
   const complete = Object.values(form).every((v) => v !== "");
   const values = Object.fromEntries(Object.entries(form).map(([key, v]) => [key, Number(String(v).replace(",", "."))]));
   const fit = fitThresholds(people);

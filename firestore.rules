@@ -95,7 +95,7 @@ service cloud.firestore {
               "lisboa", "lisboa-arredores", "porto", "porto-arredores", "norte-centro", "sul", "ilhas"
             ].toSet()).size() == 0
             && d.p5 in ["decidir", "perguntar", "nao-usaria"]
-            && d.p6 in [0, 10, 25, 50, 75, 90]
+            && d.p6 in [0, 20, 40, 60, 80, 100]
             && d.p7 in ["sempre", "rapido", "recompensa", "nao"])
         );
     }

@@ -54,10 +54,15 @@ Com `npm start`, entrar em `/admin` e abrir `/admin/questionario`:
 - filtros por data, origem, perfil, zona e língua, aplicados a tudo, exportações incluídas
 - resumo por pergunta, curva F(C) e respostas por dia
 - lista das respostas, com detalhe e apagamento (definitivo)
-- massa crítica: histograma do limiar (P6), curva F(C) observada com regressão cumulativa
+- massa crítica: histograma dos restaurantes a verde necessários (P6), curva F(C) observada com regressão cumulativa
   log-logística e, com M, N_pot, S e k, o gráfico dos pontos onde a base estabiliza ou arranca
 - criação de ligações por comunidade
 - exportação em CSV para Excel (textos), CSV com códigos e JSON
+
+A P6 pergunta quantos de 10 restaurantes teriam de estar a verde. Guarda o topo de
+cada intervalo em percentagem (`40` é «3 ou 4»), e é esse o limiar usado nos
+cálculos. Respostas à redação anterior (`10`, `25`, `50`, `75`, `90`) ficam fora
+dos gráficos e aparecem na lista como «versão antiga».
 
 ## Estatísticas do site
 

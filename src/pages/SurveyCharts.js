@@ -76,6 +76,9 @@ function Plot({ label, readout, children, ...axes }) {
 const path = (points) => points.map(([x, y], i) => `${i ? "L" : "M"}${px(x).toFixed(1)} ${py(y).toFixed(1)}`).join(" ");
 const sample = (f, steps = 480) => Array.from({ length: steps + 1 }, (_, i) => [i / steps, f(i / steps)]);
 
+// 40 is the answer "3 or 4" of ten restaurants.
+const band = (c) => (c === 0 ? "Nenhum" : `${c / 10 - 1}-${c / 10}`);
+
 export function ThresholdHistogram({ data }) {
   const total = data.reduce((sum, d) => sum + d.n, 0);
   const most = Math.max(1, ...data.map((d) => d.n));
@@ -83,8 +86,8 @@ export function ThresholdHistogram({ data }) {
   const width = Math.min(44, slot - 12);
   return (
     <figure className="asv-chart">
-      <figcaption>Histograma do limiar (P6)</figcaption>
-      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Respostas por limiar: ${data.map((d) => `${d.c}%: ${d.n}`).join(", ")}`}>
+      <figcaption>Histograma: restaurantes a verde necessários (P6)</figcaption>
+      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Respostas por limiar: ${data.map((d) => `${band(d.c)}: ${d.n}`).join(", ")}`}>
         <line x1={BOX.left} x2={W - BOX.right} y1={py(0)} y2={py(0)} stroke={REFERENCE} />
         {data.map((d, i) => {
           const x = BOX.left + slot * i + (slot - width) / 2;
@@ -93,7 +96,7 @@ export function ThresholdHistogram({ data }) {
           const r = Math.min(4, height);
           return (
             <g key={d.c}>
-              <title>{`${d.c}%: ${d.n} de ${total}`}</title>
+              <title>{`${band(d.c)}: ${d.n} de ${total}`}</title>
               <rect x={BOX.left + slot * i} y={BOX.top} width={slot} height={INNER_H} fill="transparent" />
               {d.n > 0 && (
                 <path
@@ -104,18 +107,18 @@ export function ThresholdHistogram({ data }) {
               <text className="asv-chart__value" x={x + width / 2} y={top - 6} textAnchor="middle">
                 {d.n} ({pct(total ? d.n / total : 0)})
               </text>
-              <text x={x + width / 2} y={H - BOX.bottom + 16} textAnchor="middle">{d.c === 0 ? "Nenhum" : d.c === 90 ? "90%+" : `${d.c}%`}</text>
+              <text x={x + width / 2} y={H - BOX.bottom + 16} textAnchor="middle">{band(d.c)}</text>
             </g>
           );
         })}
-        <text x={BOX.left + INNER_W / 2} y={H - 6} textAnchor="middle">Cobertura necessária para começar a usar</text>
+        <text x={BOX.left + INNER_W / 2} y={H - 6} textAnchor="middle">Restaurantes a verde, em 10</text>
       </svg>
     </figure>
   );
 }
 
 export function CumulativeChart({ observed, fit }) {
-  const dots = [0, 0.1, 0.25, 0.5, 0.75, 0.9];
+  const dots = [0, 0.2, 0.4, 0.6, 0.8, 1];
   return (
     <figure className="asv-chart">
       <figcaption>Curva cumulativa F(C)</figcaption>

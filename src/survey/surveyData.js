@@ -33,7 +33,9 @@ export const QUESTIONS = [
     options: ["lisboa", "lisboa-arredores", "porto", "porto-arredores", "norte-centro", "sul", "ilhas"]
   },
   { id: "p5", type: "single", options: ["decidir", "perguntar", "nao-usaria"] },
-  { id: "p6", type: "single", meter: true, options: [0, 10, 25, 50, 75, 90] },
+  // Green restaurants out of ten, stored as the top of each range in percent
+  // (40 is "3 or 4"). It waits for the button so answers can be tried on the map.
+  { id: "p6", type: "single", map: true, manual: true, options: [0, 20, 40, 60, 80, 100] },
   // The last question waits for the send button, so a stray tap never submits.
   { id: "p7", type: "single", manual: true, options: ["sempre", "rapido", "recompensa", "nao"] }
 ];
@@ -90,14 +92,21 @@ export const COPY = {
         }
       },
       p6: {
-        q: "Para começar a usar a app, que parte dos restaurantes onde costuma comer teria de lá estar com informação prato a prato?",
+        intro: "Imagine um mapa de restaurantes em que cada um tem uma cor:",
+        legend: { green: ["Verde", "já tem informação sobre alergénios"], grey: ["Cinzento", "ainda não tem"] },
+        q: "Imagine que, na zona onde costuma comer fora, vê 10 restaurantes nesse mapa. Quantos teriam de estar a verde para o usar?",
+        map: {
+          start: "Toque numa resposta para a ver no mapa.",
+          none: "Nenhum restaurante a verde.",
+          some: (a, b) => `${a} ou ${b} em 10 a verde. O tracejado é o ${b}.º.`
+        },
         o: {
-          0: ["Nenhum", "Experimentaria na mesma usar o scanner"],
-          10: ["Poucos", "cerca de 10%"],
-          25: ["Alguns", "25%"],
-          50: ["Metade", "50%"],
-          75: ["A maioria", "75%"],
-          90: ["Quase todos", "90% ou mais"]
+          0: ["Nenhum", "Experimentava na mesma, tirando uma fotografia à ementa para obter automaticamente os possíveis alergénios"],
+          20: "1 ou 2",
+          40: "3 ou 4",
+          60: "5 ou 6",
+          80: "7 ou 8",
+          100: "9 ou 10"
         }
       },
       p7: {
@@ -180,14 +189,21 @@ export const COPY = {
         }
       },
       p6: {
-        q: "To start using the app, how many of the restaurants you go to would need to be on it with dish-by-dish information?",
+        intro: "Imagine a map of restaurants where each one has a colour:",
+        legend: { green: ["Green", "already has allergen information"], grey: ["Grey", "doesn't have it yet"] },
+        q: "Imagine that, in the area where you usually eat out, you see 10 restaurants on that map. How many would have to be green for you to use it?",
+        map: {
+          start: "Tap an answer to see it on the map.",
+          none: "No restaurants in green.",
+          some: (a, b) => `${a} or ${b} out of 10 in green. The dashed one is number ${b}.`
+        },
         o: {
-          0: ["None", "I'd try the scanner anyway"],
-          10: ["A few", "about 10%"],
-          25: ["Some", "25%"],
-          50: ["Half", "50%"],
-          75: ["Most", "75%"],
-          90: ["Nearly all", "90% or more"]
+          0: ["None", "I'd try it anyway, taking a photo of the menu to get the possible allergens automatically"],
+          20: "1 or 2",
+          40: "3 or 4",
+          60: "5 or 6",
+          80: "7 or 8",
+          100: "9 or 10"
         }
       },
       p7: {

@@ -7,6 +7,7 @@ import Seo from "../components/Seo";
 import { COPY, MAP_URL, QUESTIONS, SHARE_URL, STORE_KEY, SURVEY_PUBLIC } from "../survey/surveyData";
 import { newResponseId, submitSurvey } from "../survey/submitSurvey";
 import { hasAnswered, markAnswered } from "../survey/answered";
+import SurveyMap, { Pin } from "../survey/SurveyMap";
 import "./HomeLab.css";
 import "./Survey.css";
 
@@ -38,7 +39,8 @@ function saveAnswers(answers) {
 
 const isAnswered = (question, answers) => {
   const value = answers[question.id];
-  return question.type === "multi" ? Boolean(value && value.length) : value !== undefined;
+  // A saved answer that is no longer on offer counts as unanswered.
+  return question.type === "multi" ? Boolean(value && value.length) : question.options.includes(value);
 };
 
 function buildResponse(answers, source, language) {
@@ -58,19 +60,7 @@ function Check() {
   );
 }
 
-// Twenty restaurants, as many filled as the threshold asks for.
-function Meter({ value }) {
-  const filled = value / 5;
-  return (
-    <span className="sv-meter" aria-hidden="true">
-      {Array.from({ length: 20 }, (_, i) => (
-        <span key={i} className={i < filled ? "is-on" : ""} />
-      ))}
-    </span>
-  );
-}
-
-function Option({ multi, selected, disabled, label, meter, onClick }) {
+function Option({ multi, selected, disabled, label, onClick }) {
   const [main, detail] = Array.isArray(label) ? label : [label];
   return (
     <button
@@ -87,7 +77,6 @@ function Option({ multi, selected, disabled, label, meter, onClick }) {
         <span>{main}</span>
         {detail && <small>{detail}</small>}
       </span>
-      {meter !== undefined && <Meter value={meter} />}
     </button>
   );
 }
@@ -336,7 +325,7 @@ export default function Survey() {
             {result ? (
               <Thanks copy={copy} result={result} headingRef={headingRef} />
             ) : (
-              <div className="sv-q">
+              <div className={`sv-q${question.map ? " sv-q--map" : ""}`}>
                 <div className="sv-head">
                   {step === 0 && (
                     <div className="sv-intro">
@@ -359,12 +348,29 @@ export default function Survey() {
                     <span className="sv-count">{copy.progress(step + 1, QUESTIONS.length)}</span>
                   </div>
 
+                  {text.legend && (
+                    <div className="sv-legend">
+                      <p>{text.intro}</p>
+                      <ul>
+                        {Object.entries(text.legend).map(([state, [name, meaning]]) => (
+                          <li key={state}>
+                            <svg viewBox="-32 -32 64 64" width="20" height="20" aria-hidden="true">
+                              <Pin x={0} y={0} state={state} />
+                            </svg>
+                            <span><strong>{name}</strong>: {meaning}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+
                   <h1 id="sv-question" ref={headingRef} tabIndex={-1} className="sv-question">
                     {text.q}
                   </h1>
                   {text.hint && (
                     <p className="sv-hint" aria-live="polite">{full ? text.full : text.hint}</p>
                   )}
+                  {question.map && <SurveyMap value={value} copy={text.map} />}
 
                 </div>
 
@@ -381,7 +387,6 @@ export default function Survey() {
                           selected={selected}
                           disabled={Boolean(full) && !selected}
                           label={text.o[option]}
-                          meter={question.meter ? option : undefined}
                           onClick={() => choose(option)}
                         />
                       );
