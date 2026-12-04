@@ -6,9 +6,9 @@ Página: `https://landing.allercarte.com/survey/`
 
 Em `src/survey/surveyData.js`, `SURVEY_PUBLIC` decide:
 
-- `false` (fase de testes, valor atual): `/survey` só abre com a ligação direta, não é
+- `false` (para testes): `/survey` só abre com a ligação direta, não é
   indexado e não aparece no menu, no rodapé, na página inicial nem no sitemap.
-- `true`: aparece em todos esses sítios.
+- `true` (valor atual): aparece em todos esses sítios.
 
 Depois de mudar, é preciso publicar o site (push para a `main`).
 
@@ -32,9 +32,7 @@ Ou colar `firestore.rules` na consola do Firebase, em Firestore > Rules.
 
 ## Uma resposta por navegador
 
-**Desligado temporariamente, para testes** (`LIMIT_ONE_ANSWER = false` em
-`src/survey/surveyData.js`). Voltar a `true` antes de expor o questionário. Com o limite
-ligado:
+Ligado. Para testes, `LIMIT_ONE_ANSWER = false` em `src/survey/surveyData.js` desliga-o.
 
 Depois de um envio, o navegador fica com a marca `ac_survey_done` (localStorage): quem
 volta vê o agradecimento em vez das perguntas, e o convite da página inicial deixa de

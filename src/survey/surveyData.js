@@ -3,15 +3,15 @@
 // The codes are what gets stored and what firestore.rules accepts, in both
 // languages. Change them here and in firestore.rules together.
 
-// The one switch for the survey while it is being tested. false: /survey only opens
+// The one switch for showing the survey on the site. false: /survey only opens
 // with the direct link, stays out of search and nothing on the site points to it.
 // true: menu, footer, home page section, search engines and sitemap.
 // scripts/spa-fallback.js reads this line at build time.
-export const SURVEY_PUBLIC = false;
+export const SURVEY_PUBLIC = true;
 
-// One answer per browser (see answered.js). Off for the time being, for testing:
-// set back to true before exposing the survey.
-export const LIMIT_ONE_ANSWER = false;
+// One answer per browser (see answered.js). false lets the same browser answer
+// again, for testing.
+export const LIMIT_ONE_ANSWER = true;
 
 export const SURVEY_PATH = "/survey";
 export const SURVEY_URL = "https://landing.allercarte.com/survey/";
