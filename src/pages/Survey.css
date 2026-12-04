@@ -324,16 +324,6 @@
   fill: var(--accent-ink);
 }
 
-.sv-pin--maybe circle {
-  fill: #fff;
-  stroke: var(--accent-ink);
-  stroke-dasharray: 12 8;
-}
-
-.sv-pin--maybe path {
-  stroke: var(--accent-ink);
-}
-
 /* One column: the map stays in view while the answers scroll under it. */
 @media (max-width: 959px) {
   .sv-q--map .sv-head {

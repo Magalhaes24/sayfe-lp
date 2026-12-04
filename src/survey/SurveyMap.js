@@ -15,13 +15,6 @@ const PLACES = [
   [95, 251], [331, 80], [717, 246], [110, 421], [717, 70]
 ];
 
-// An answer is a percentage: 40 stands for "3 or 4" of the ten.
-export const greenRange = (value) => {
-  if (value === undefined || value === null) return null;
-  const most = value / 10;
-  return { sure: Math.max(0, most - 1), most };
-};
-
 export function Pin({ x, y, state }) {
   return (
     <g className={`sv-pin sv-pin--${state}`} transform={`translate(${x} ${y})`}>
@@ -32,13 +25,10 @@ export function Pin({ x, y, state }) {
 }
 
 export default function SurveyMap({ value, copy }) {
-  const range = greenRange(value);
-  const stateOf = (index) => {
-    if (range && index < range.sure) return "green";
-    if (range && index < range.most) return "maybe";
-    return "grey";
-  };
-  const caption = !range ? copy.start : range.most === 0 ? copy.none : copy.some(range.most - 1, range.most);
+  // An answer is a percentage: 40 stands for "3 or 4" of the ten, and the map
+  // shows the top of the range, which is also what the calculations count.
+  const green = value === undefined ? null : value / 10;
+  const caption = green === null ? copy.start : green === 0 ? copy.none : copy.some(green);
 
   return (
     <figure className="sv-map">
@@ -50,7 +40,7 @@ export default function SurveyMap({ value, copy }) {
             <rect className={i === PARK ? "sv-map__park" : "sv-map__lot"} x={x + 30} y={y + 24} width={w - 60} height={h - 48} rx="8" />
           </g>
         ))}
-        {PLACES.map(([x, y], i) => <Pin key={`${x}-${y}`} x={x} y={y} state={stateOf(i)} />)}
+        {PLACES.map(([x, y], i) => <Pin key={`${x}-${y}`} x={x} y={y} state={i < green ? "green" : "grey"} />)}
       </svg>
       <figcaption aria-live="polite">{caption}</figcaption>
     </figure>

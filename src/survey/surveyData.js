@@ -98,7 +98,7 @@ export const COPY = {
         map: {
           start: "Toque numa resposta para a ver no mapa.",
           none: "Nenhum restaurante a verde.",
-          some: (a, b) => `${a} ou ${b} em 10 a verde. O tracejado é o ${b}.º.`
+          some: (n) => `No mapa: ${n} em 10 a verde.`
         },
         o: {
           0: ["Nenhum", "Experimentava na mesma, tirando uma fotografia à ementa para obter automaticamente os possíveis alergénios"],
@@ -195,7 +195,7 @@ export const COPY = {
         map: {
           start: "Tap an answer to see it on the map.",
           none: "No restaurants in green.",
-          some: (a, b) => `${a} or ${b} out of 10 in green. The dashed one is number ${b}.`
+          some: (n) => `On the map: ${n} out of 10 in green.`
         },
         o: {
           0: ["None", "I'd try it anyway, taking a photo of the menu to get the possible allergens automatically"],
