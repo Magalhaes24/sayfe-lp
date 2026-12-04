@@ -8,7 +8,7 @@ import "./LabHeader.css";
 const APP_URL = "https://www.allercarte.com/mapa";
 
 const COPY = {
-  pt: { announce: "🎉 O besayfe agora chama-se AllerCarte. A app é a mesma, só mudou o nome.", announceShort: "🎉 O besayfe agora é AllerCarte", closeNotice: "Fechar aviso", survey: "Questionário", main: "Principal", menu: "Menu", close: "Fechar menu", open: "Abrir menu" },
+  pt: { announce: "🎉 O besayfe agora chama-se AllerCarte. A mesma app, com um novo nome.", announceShort: "🎉 O besayfe agora é AllerCarte", closeNotice: "Fechar aviso", survey: "Questionário", main: "Principal", menu: "Menu", close: "Fechar menu", open: "Abrir menu" },
   en: { announce: "🎉 besayfe is now called AllerCarte. Same app, new name.", announceShort: "🎉 besayfe is now AllerCarte", closeNotice: "Close notice", survey: "Survey", main: "Main", menu: "Menu", close: "Close menu", open: "Open menu" }
 };
 

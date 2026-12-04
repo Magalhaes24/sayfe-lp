@@ -176,7 +176,7 @@ export const COPY = {
         o: {
           decidir: "To decide where to eat",
           perguntar: "Only to choose where to go and ask",
-          "nao-usaria": "I wouldn't use it, I only trust information confirmed by the restaurant"
+          "nao-usaria": "I wouldn't use it, I only trust in information confirmed by the restaurant"
         }
       },
       p6: {
