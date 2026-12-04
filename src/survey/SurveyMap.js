@@ -15,6 +15,9 @@ const PLACES = [
   [95, 251], [331, 80], [717, 246], [110, 421], [717, 70]
 ];
 
+// Shown before any answer, so the map already reads as green against grey.
+const EXAMPLE = 3;
+
 export function Pin({ x, y, state }) {
   return (
     <g className={`sv-pin sv-pin--${state}`} transform={`translate(${x} ${y})`}>
@@ -27,8 +30,9 @@ export function Pin({ x, y, state }) {
 export default function SurveyMap({ value, copy }) {
   // An answer is a percentage: 40 stands for "3 or 4" of the ten, and the map
   // shows the top of the range, which is also what the calculations count.
-  const green = value === undefined ? null : value / 10;
-  const caption = green === null ? copy.start : green === 0 ? copy.none : copy.some(green);
+  const chosen = value !== undefined;
+  const green = chosen ? value / 10 : EXAMPLE;
+  const caption = !chosen ? copy.example(EXAMPLE) : green === 0 ? copy.none : copy.some(green);
 
   return (
     <figure className="sv-map">

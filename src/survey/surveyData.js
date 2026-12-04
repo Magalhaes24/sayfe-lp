@@ -96,7 +96,7 @@ export const COPY = {
         legend: { green: ["Verde", "já tem informação sobre alergénios"], grey: ["Cinzento", "ainda não tem"] },
         q: "Imagine que, na zona onde costuma comer fora, vê 10 restaurantes nesse mapa. Quantos teriam de estar a verde para o usar?",
         map: {
-          start: "Toque numa resposta para a ver no mapa.",
+          example: (n) => `Exemplo: ${n} em 10 a verde. Toque numa resposta para mudar o mapa.`,
           none: "Nenhum restaurante a verde.",
           some: (n) => `No mapa: ${n} em 10 a verde.`
         },
@@ -193,7 +193,7 @@ export const COPY = {
         legend: { green: ["Green", "already has allergen information"], grey: ["Grey", "doesn't have it yet"] },
         q: "Imagine that, in the area where you usually eat out, you see 10 restaurants on that map. How many would have to be green for you to use it?",
         map: {
-          start: "Tap an answer to see it on the map.",
+          example: (n) => `Example: ${n} out of 10 in green. Tap an answer to change the map.`,
           none: "No restaurants in green.",
           some: (n) => `On the map: ${n} out of 10 in green.`
         },
