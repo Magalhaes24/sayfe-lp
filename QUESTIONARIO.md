@@ -55,7 +55,8 @@ Com `npm start`, entrar em `/admin` e abrir `/admin/questionario`:
 - massa crítica: histograma dos restaurantes a verde necessários (P6), curva F(C) observada com regressão cumulativa
   log-logística e, com M, N_pot, S e k, o gráfico dos pontos onde a base estabiliza ou arranca
 - criação de ligações por comunidade
-- exportação em CSV para Excel (textos), CSV com códigos e JSON
+- exportação em Excel (.xlsx: uma resposta por linha, P1 a P6, origem, língua e data e
+  hora no fim), CSV com códigos e JSON
 
 A P6 pergunta quantos de 10 restaurantes teriam de estar a verde. Guarda o topo de
 cada intervalo em percentagem (`40` é «3 ou 4»), e é esse o limiar usado nos

@@ -4,8 +4,9 @@ import React, { useMemo, useState } from "react";
 import { QUESTIONS, COPY, SITE_LINK, SURVEY_URL } from "../survey/surveyData";
 import {
   EMPTY_FILTERS, GROUPS, baseFor, byDay, bySource, countAnswer, eligible, filterRows,
-  fitThresholds, labelOf, percent, rated, reached, share, simulate, thresholds, toCsv, toJson
+  fitThresholds, labelOf, percent, rated, reached, share, simulate, thresholds, toCsv, toJson, toSheet
 } from "../survey/surveyStats";
+import { toXlsx } from "../survey/xlsx";
 import { CumulativeChart, MassChart, ThresholdHistogram, count } from "./SurveyCharts";
 import ConfirmDialog from "../components/ConfirmDialog";
 import "./AdminSurvey.css";
@@ -389,7 +390,7 @@ export default function AdminSurveyView({ rows, status, onReload, onDelete, onBa
         <span>{shown.length} de {rows.length} respostas</span>
         {filtered && <button className="asv-link" onClick={() => setFilters(EMPTY_FILTERS)}>Limpar filtros</button>}
         <span className="asv-spacer" />
-        <button className="admin-refresh" disabled={!shown.length} onClick={() => csv({ labels: true, separator: ";" }, "-excel")}>CSV para Excel</button>
+        <button className="admin-refresh" disabled={!shown.length} onClick={() => save(toXlsx(toSheet(shown), { widths: [22, 18, 30, 26, 12, 40, 12, 8, 20] }), `${name}.xlsx`, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")}>Excel</button>
         <button className="admin-refresh" disabled={!shown.length} onClick={() => csv({}, "")}>CSV com códigos</button>
         <button className="admin-refresh" disabled={!shown.length} onClick={() => save(toJson(shown, filters), `${name}.json`, "application/json")}>JSON</button>
       </div>

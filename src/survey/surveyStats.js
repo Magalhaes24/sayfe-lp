@@ -201,6 +201,24 @@ export function toCsv(rows, { labels = false, separator = "," } = {}) {
   return [head.map(cell).join(separator), ...lines].join("\r\n");
 }
 
+// The sheet for Excel: one response per line, P1 to P6 as numbered on screen,
+// then where the link came from, the language and the date and time.
+export function toSheet(rows) {
+  const two = (n) => String(n).padStart(2, "0");
+  const stampOf = (iso) => {
+    if (!iso) return "";
+    const d = new Date(iso);
+    return `${dayOf(iso)} ${two(d.getHours())}:${two(d.getMinutes())}:${two(d.getSeconds())}`;
+  };
+  // Only the main label: "Arredores de Lisboa", without the list of places.
+  const answer = (row, id) =>
+    [].concat(row[id] ?? []).map((code) => (text[id].o[code] === undefined ? String(code) : [].concat(text[id].o[code])[0])).join(" | ");
+  return [
+    [...QUESTIONS.map((_, i) => `P${i + 1}`), "Origem", "Língua", "Data e hora"],
+    ...rows.map((row) => [...QUESTIONS.map((q) => answer(row, q.id)), row.source ?? "", row.lang ?? "", stampOf(row.createdAt)])
+  ];
+}
+
 export function toJson(rows, filters) {
   return JSON.stringify(
     {
