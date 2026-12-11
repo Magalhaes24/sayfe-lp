@@ -115,7 +115,7 @@ const translations = {
       "heroCta": "Open the map",
       "heroSecondaryCta": "See how it works",
       "heroTrust": [
-        "525 restaurants with a menu",
+        "740 restaurants with a menu",
         "14 EU allergens",
         "No install, no account",
         "In Portuguese and English"
@@ -253,11 +253,11 @@ const translations = {
         "🐚 Molluscs"
       ],
       "citiesEyebrow": "Already on the map",
-      "citiesTitle": "525 restaurants, from Viana do Castelo to the Algarve",
-      "citiesIntro": "They are spread over more than 50 towns, Madeira and the Azores included. Every menu has been checked against the 14 EU allergens, so you can look it up before you leave home.",
+      "citiesTitle": "740 restaurants, from Viana do Castelo to the Algarve",
+      "citiesIntro": "They are spread over more than 50 towns, Madeira and the Azores included, and the first ones abroad are already in Los Angeles and Turkey. Every menu has been checked against the 14 EU allergens, so you can look it up before you leave home.",
       "citiesStats": [
         {
-          "value": "525",
+          "value": "740",
           "label": "restaurants with a menu"
         },
         {
@@ -692,8 +692,8 @@ const translations = {
           },
           {
             "label": "Today",
-            "title": "525 restaurants in more than 50 towns.",
-            "text": "From Viana do Castelo to the Algarve, Madeira and the Azores included. Every menu has been checked against the 14 EU allergens, and anyone who finds a restaurant with no data can photograph the menu to put it on the map."
+            "title": "740 restaurants in more than 50 towns.",
+            "text": "From Viana do Castelo to the Algarve, Madeira and the Azores included, plus the first ones in Los Angeles and Turkey. Every menu has been checked against the 14 EU allergens, and anyone who finds a restaurant with no data can photograph the menu to put it on the map."
           },
           {
             "label": "A new name",
@@ -846,7 +846,7 @@ const translations = {
       "heroCta": "Abrir o mapa",
       "heroSecondaryCta": "Ver como funciona",
       "heroTrust": [
-        "525 restaurantes com menu",
+        "740 restaurantes com menu",
         "14 alergénios da UE",
         "Sem instalar nem criar conta",
         "Em português e inglês"
@@ -984,11 +984,11 @@ const translations = {
         "🐚 Moluscos"
       ],
       "citiesEyebrow": "Já no mapa",
-      "citiesTitle": "525 restaurantes, de Viana do Castelo ao Algarve",
-      "citiesIntro": "Estão em mais de 50 localidades, incluindo a Madeira e os Açores. Todos os menus foram cruzados com os 14 alergénios da UE, para os poderes consultar antes de saíres de casa.",
+      "citiesTitle": "740 restaurantes, de Viana do Castelo ao Algarve",
+      "citiesIntro": "Estão em mais de 50 localidades, incluindo a Madeira e os Açores, e os primeiros lá fora já estão em Los Angeles e na Turquia. Todos os menus foram cruzados com os 14 alergénios da UE, para os poderes consultar antes de saíres de casa.",
       "citiesStats": [
         {
-          "value": "525",
+          "value": "740",
           "label": "restaurantes com menu"
         },
         {
@@ -1423,8 +1423,8 @@ const translations = {
           },
           {
             "label": "Hoje",
-            "title": "525 restaurantes em mais de 50 localidades.",
-            "text": "De Viana do Castelo ao Algarve, com a Madeira e os Açores incluídos. Todos os menus foram cruzados com os 14 alergénios da UE, e quem encontra um restaurante sem dados pode fotografar o menu para o deixar no mapa."
+            "title": "740 restaurantes em mais de 50 localidades.",
+            "text": "De Viana do Castelo ao Algarve, com a Madeira e os Açores incluídos, e os primeiros em Los Angeles e na Turquia. Todos os menus foram cruzados com os 14 alergénios da UE, e quem encontra um restaurante sem dados pode fotografar o menu para o deixar no mapa."
           },
           {
             "label": "Um nome novo",
