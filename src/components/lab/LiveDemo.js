@@ -295,6 +295,7 @@ function LiveDemo({ t, language, reduceMotion }) {
                 key={key}
                 type="button"
                 className={`demo-chip${on ? " is-on" : ""}`}
+                data-allergen={key}
                 aria-pressed={on}
                 onClick={() => toggle(key)}
               >
