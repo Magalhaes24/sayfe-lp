@@ -15,13 +15,21 @@
   contain-intrinsic-size: auto 900px;
 }
 
-/* The back phone leans out 6.5rem above the card. content-visibility clips
-   whatever leaves the section's box, so the section reserves that room itself
-   (padding) and the negative margin keeps the layout where it was. */
+/* content-visibility clips whatever leaves the section's box, so the section
+   keeps room above the card for the back phone and pulls itself up by the same
+   amount. Never pull up further than --section-space: that is the FAQ's bottom
+   padding, and going past it covers the last question and swallows its clicks. */
 .mx-section.mx-final-wrap {
-  padding-top: 8rem;
-  margin-top: -8rem;
+  padding-top: var(--section-space);
+  margin-top: calc(var(--section-space) * -1);
   padding-bottom: 8rem;
+}
+
+/* From here up the back phone leans 6.5rem above the card. */
+@media (min-width: 820px) {
+  .mx-section.mx-final-wrap {
+    padding-top: max(7rem, var(--section-space));
+  }
 }
 
 .mx-rise {
