@@ -5,6 +5,7 @@ import { useTranslation } from "../contexts/LanguageContext";
 import Seo from "../components/Seo";
 import LiveDemo from "../components/lab/LiveDemo";
 import SurveyInvite from "../components/lab/SurveyInvite";
+import Icon from "../components/Icon";
 import { SURVEY_PUBLIC } from "../survey/surveyData";
 import shotAllergens from "../assets/app/app-allergens.jpg";
 import shotMap from "../assets/app/app-map.jpg";
@@ -24,13 +25,9 @@ const STACK_SHOTS = [shotAllergens, shotMap, shotContribution];
 
 const MIX = {
   pt: {
-    noteA: "Experimenta: toca numa alergia 👆",
-    noteB: "E depois num pin do mapa 📍",
     how: "Ver como funciona"
   },
   en: {
-    noteA: "Try it: tap an allergy 👆",
-    noteB: "Then a pin on the map 📍",
     how: "See how it works"
   }
 };
@@ -70,9 +67,6 @@ function HomeMix() {
       {/* === Hero: one message, one button, then the product itself === */}
       <section className="mx-hero">
         <div className="st-shell mx-hero__copy">
-          <p className="st-pill mx-rise" style={{ "--d": "0ms" }}>
-            ✨ {plain(t("home.heroEyebrow"))}
-          </p>
           <h1 className="mx-hero__title mx-rise" style={{ "--d": "80ms" }}>
             {c.titleA} <mark>{c.titleB}</mark>
           </h1>
@@ -83,11 +77,11 @@ function HomeMix() {
           />
           <div className="mx-hero__actions mx-rise" style={{ "--d": "280ms" }}>
             <a href={APP_URL} className="st-btn st-btn--big" data-track="hero_open_app">
-              <span aria-hidden="true">🗺️</span>
+              <Icon name="map" size={20} strokeWidth={2} />
               {c.open}
             </a>
             <a href="#st-how" className="st-link mx-hero__how">
-              {m.how} ↓
+              {m.how}
             </a>
           </div>
         </div>
@@ -95,8 +89,6 @@ function HomeMix() {
         {/* The demo lies back a little and stands up as it scrolls in. */}
         <div className="st-shell mx-stage" ref={demoTilt} data-depth-p>
           <div className="mx-stage__tilt">
-            <span className="mx-float mx-float--a" aria-hidden="true">{m.noteA}</span>
-            <span className="mx-float mx-float--b" aria-hidden="true">{m.noteB}</span>
             <div className="demo-wrap mx-stage__demo">
               <LiveDemo t={t} language={language} reduceMotion={reduceMotion} />
             </div>
@@ -131,7 +123,6 @@ function HomeMix() {
       <section className="st-section mx-section d3-stack" id="st-how">
         <div className="st-shell">
           <header className="mx-head mx-head--center st-reveal">
-            <p className="st-pill">⚙️ {plain(t("home.solutionEyebrow"))}</p>
             <h2 className="st-h2 st-center">{c.stepsTitle}</h2>
           </header>
           <ol className="d3-stack__list">
@@ -192,10 +183,6 @@ function HomeMix() {
 
       {/* === Why it matters, on dark, with depth === */}
       <section className="st-section mx-section st-dark d3-why" data-depth-p>
-        <span className="d3-float d3-float--a" aria-hidden="true">🌾</span>
-        <span className="d3-float d3-float--b" aria-hidden="true">🥜</span>
-        <span className="d3-float d3-float--c" aria-hidden="true">🥛</span>
-        <span className="d3-float d3-float--d" aria-hidden="true">🦐</span>
         <div className="st-shell">
           <h2 className="st-h2 st-center st-reveal">
             {c.whyTitleA} <mark>{c.whyTitleB}</mark>
@@ -239,7 +226,6 @@ function HomeMix() {
               <div className="mx-final__copy">
                 {stats[0] && (
                   <p className="mx-final__pill">
-                    <span className="mx-final__dot" aria-hidden="true" />
                     {stats[0].value} {stats[0].label}
                   </p>
                 )}
@@ -250,7 +236,6 @@ function HomeMix() {
                 <div className="mx-final__actions">
                   <a href={APP_URL} className="st-btn st-btn--big st-btn--light">
                     {c.open}
-                    <span aria-hidden="true">→</span>
                   </a>
                   <Link to="/contact" className="mx-final__link">
                     {c.suggest}

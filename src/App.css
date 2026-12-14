@@ -1,4 +1,28 @@
-﻿:root {
+/* AllerCarte design system: type, depth and page rhythm. */
+@font-face {
+  font-family: "Wix Madefor Display";
+  src: url("./assets/fonts/wix-madefor-display.woff2") format("woff2");
+  font-weight: 400 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Wix Madefor Text";
+  src: url("./assets/fonts/wix-madefor-text.woff2") format("woff2");
+  font-weight: 400 800;
+  font-display: swap;
+}
+
+:root {
+  --font-sans: "Wix Madefor Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-display: "Wix Madefor Display", "Wix Madefor Text", system-ui, sans-serif;
+  --page-gutter: clamp(20px, 5vw, 64px);
+  --section-space: clamp(64px, 9vw, 128px);
+  --ac-raise: 0 0 0 1px rgba(20, 35, 26, 0.05), 0 1px 2px rgba(20, 35, 26, 0.07), 0 8px 24px -8px rgba(20, 35, 26, 0.14);
+  --ac-green: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 1px 2px rgba(18, 52, 32, 0.28), 0 10px 22px -8px rgba(61, 122, 82, 0.55);
+}
+
+:root {
   /* Brand */
   --accent:       #73ac84;
   --accent-glow:  rgba(115, 172, 132, 0.22);
@@ -58,7 +82,7 @@
 
 body {
   margin: 0;
-  font-family: "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-family: var(--font-sans);
   background-color: var(--surface);
   color: var(--text-primary);
   line-height: 1.6;

@@ -1,13 +1,13 @@
 /* Contact test page (/lab/contact). Builds on the .lx base in HomeLab.css. */
 
 .lx-contact__section {
-  padding: clamp(3.5rem, 9vw, 7rem) 0 var(--lx-space);
+  padding: clamp(4rem, 9vw, 8rem) 0 var(--lx-space);
   background: linear-gradient(#f5f8f6, #fff 75%);
 }
 
 .lx-contact__grid {
   display: grid;
-  gap: clamp(3rem, 7vw, 5rem);
+  gap: clamp(3rem, 7vw, 6rem);
 }
 
 .lx-contact__title {
@@ -15,14 +15,14 @@
   max-width: 10ch;
   font-size: clamp(2.7rem, 7vw, 5.25rem);
   line-height: 1.02;
-  letter-spacing: -0.045em;
+  letter-spacing: -0.03em;
   font-weight: 700;
 }
 
 .lx-contact__direct {
   display: grid;
   gap: 0.25rem;
-  margin-top: 2.5rem;
+  margin-top: 3rem;
   padding-top: 1.5rem;
   border-top: 1px solid var(--lx-line);
   font-size: 0.95rem;
@@ -53,7 +53,7 @@
 .lx-contact__card {
   position: relative;
   display: grid;
-  padding: clamp(1.25rem, 4vw, 2.5rem);
+  padding: clamp(1.5rem, 4vw, 3rem);
   border-radius: 28px;
   background: #fff;
   border: 1px solid var(--lx-line);
@@ -90,7 +90,7 @@
   display: block;
   width: 100%;
   min-height: 60px;
-  padding: 1.55rem 1rem 0.55rem;
+  padding: 1.5rem 1rem 0.5rem;
   border: 1px solid transparent;
   border-radius: 14px;
   background: var(--lx-soft);
@@ -152,20 +152,20 @@
 
 .lx-field__error {
   min-height: 1.4rem;
-  margin: 0.3rem 0 0.35rem 0.25rem;
+  margin: 0.25rem 0 0.25rem 0.25rem;
   font-size: 0.82rem;
   color: #c42f2f;
 }
 
 .lx-form__count {
-  margin: -1.4rem 0.25rem 0.5rem auto;
+  margin: -1.5rem 0.25rem 0.5rem auto;
   font-size: 0.78rem;
   color: var(--lx-gray);
   font-variant-numeric: tabular-nums;
 }
 
 .lx-form__submit {
-  gap: 0.6rem;
+  gap: 0.5rem;
   width: 100%;
   margin-top: 0.5rem;
   border: 0;

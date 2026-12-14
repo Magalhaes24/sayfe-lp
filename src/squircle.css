@@ -1,0 +1,42 @@
+/* Squircle corners (design system). Browsers without corner-shape keep the
+   ordinary rounded corner set in each component. */
+@supports (corner-shape: squircle) {
+  body :is(.lxh--pill .lxh__bar, .lxh--pill .lxh__links, .lxh--pill .lxh__links a, .lxh-lang,
+    .lxh-lang button, .lxh__cta, .st-btn, .mx-hero__how, .demo, .demo-chip__tile, .demo-map,
+    .demo-select__button, .demo-select__list, .demo-seg, .demo-seg__pill, .demo-dish__row,
+    .demo-dish__tile, .demo-map__hint, .demo-pin__name, .st-stat, .d3-stack__card, .d3-flip__face,
+    .st-why__card, .st-faq__item, .st-msg, .mx-final, .lx-btn, .lxf__social a) {
+    corner-shape: squircle;
+  }
+
+  /* Tint and glare layers follow the card they sit on */
+  body .mx .d3-stack__card::after,
+  body .mx .mx-final::before,
+  body .mx .d3-final__glare {
+    corner-shape: inherit;
+  }
+
+  body .lxh--pill .lxh__bar { border-radius: 26px; }
+  body .lxh--pill .lxh__links { border-radius: 18px; }
+  body .lxh--pill .lxh__links a { border-radius: 15px; }
+  body .lxh--pill .lxh__cta { border-radius: 19px; }
+  body .st-btn,
+  body .st .mx-hero__how,
+  body .lx .lx-btn { border-radius: 24px; }
+  body .demo { border-radius: 44px; }
+  body .lxf .lxf__social a { border-radius: 19px; }
+  body .demo-chip__tile { border-radius: 26px; }
+  body .demo-map,
+  body .demo-select__button,
+  body .demo-seg { border-radius: 24px; }
+  body .demo-seg__pill,
+  body .demo-seg button { border-radius: 18px; }
+  body .demo-dishes .demo-dish__row { border-radius: 26px; }
+  body .demo-dish__tile { border-radius: 17px; }
+  body .st .st-stat { border-radius: 38px; }
+  body .mx .d3-stack__card,
+  body .mx .mx-final { border-radius: 48px; }
+  body .mx .d3-flip__face,
+  body .st .st-why__card,
+  body .st .st-faq__item { border-radius: 32px; }
+}

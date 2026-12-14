@@ -8,7 +8,7 @@ import "./SurveyInvite.css";
 
 const COPY = {
   pt: {
-    pill: "💬 Recomendado: 3 minutos",
+    pill: "Recomendado: 3 minutos",
     titleA: "Comes fora com alergias?",
     titleB: "A tua experiência conta.",
     lead: "São 6 perguntas anónimas. As respostas ajudam-nos a tornar o AllerCarte mais útil para quem vive com alergias e intolerâncias.",
@@ -16,7 +16,7 @@ const COPY = {
     open: "Abrir o questionário"
   },
   en: {
-    pill: "💬 Recommended: 3 minutes",
+    pill: "Recommended: 3 minutes",
     titleA: "Eating out with allergies?",
     titleB: "Tell us what it's like.",
     lead: "6 anonymous questions. Your answers help us make AllerCarte more useful for people living with allergies and intolerances.",
@@ -67,7 +67,7 @@ export default function SurveyInvite() {
             </h2>
             <p className="svi__lead">{copy.lead}</p>
             <button type="button" className="st-link svi__open" onClick={() => begin()} data-track="home_survey_open">
-              {copy.open} →
+              {copy.open}
             </button>
           </div>
 
