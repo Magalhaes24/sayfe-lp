@@ -9,6 +9,7 @@ import {
   dishState,
   restaurantTone
 } from "./demoData";
+import Icon from "../Icon";
 import "./LiveDemo.css";
 
 // Until someone touches the demo it plays itself through these picks.
@@ -297,10 +298,10 @@ function LiveDemo({ t, language, reduceMotion }) {
                 aria-pressed={on}
                 onClick={() => toggle(key)}
               >
-                <span className="demo-chip__check">
-                  <Check />
+                <span className="demo-chip__tile">
+                  <Icon name={key} />
                 </span>
-                {label(key)}
+                <span className="demo-chip__cap">{name(key)}</span>
               </button>
             );
           })}
@@ -313,7 +314,12 @@ function LiveDemo({ t, language, reduceMotion }) {
               setShowAll((s) => !s);
             }}
           >
-            {showAll ? copy.less : copy.more(ALLERGEN_KEYS.length - QUICK_ALLERGENS.length)}
+            <span className="demo-chip__tile">
+              <Icon name={showAll ? "less" : "more"} />
+            </span>
+            <span className="demo-chip__cap">
+              {showAll ? copy.less : copy.more(ALLERGEN_KEYS.length - QUICK_ALLERGENS.length)}
+            </span>
           </button>
         </div>
       </div>

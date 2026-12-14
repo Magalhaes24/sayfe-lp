@@ -151,7 +151,7 @@ export function FlipCard({ item, hint, hintHover }) {
             <strong>{item.title}</strong>
             <small>
               <span className="d3-touch">{hint}</span>
-              <span className="d3-mouse">{hintHover}</span> ↻
+              <span className="d3-mouse">{hintHover}</span>
             </small>
           </span>
           <span className="d3-flip__face d3-flip__back">

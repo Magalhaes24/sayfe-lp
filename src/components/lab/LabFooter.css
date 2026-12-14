@@ -10,13 +10,13 @@
 .lxf__shell {
   width: min(1120px, 100% - 2.5rem);
   margin-inline: auto;
-  padding: 3.5rem 0 calc(2rem + env(safe-area-inset-bottom, 0px));
+  padding: 4rem 0 calc(2rem + env(safe-area-inset-bottom, 0px));
 }
 
 .lxf__top {
   display: grid;
   gap: 0.75rem;
-  padding-bottom: 2.5rem;
+  padding-bottom: 3rem;
 }
 
 .lxf__ph {

@@ -2,7 +2,7 @@
   padding: 120px 20px 72px;
   background: #fbf8f1;
   color: #14231a;
-  font-family: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-family: var(--font-sans);
 }
 
 .prv__shell {
@@ -43,7 +43,7 @@
 }
 
 .prv ul {
-  padding-left: 1.2rem;
+  padding-left: 1rem;
   margin: 0;
 }
 

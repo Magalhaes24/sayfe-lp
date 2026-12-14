@@ -26,35 +26,35 @@ export const COPY = {
       "Abre logo no navegador do telemóvel"
     ],
     startHere: "Começa aqui",
-    micro: ["📸 Sem menu? Fotografa-o", "🌍 Em português e inglês"],
-    bubbles: ["✅ 3 pratos sem as tuas alergias", "⚠️ Possível contacto · Glúten", "📍 Tasca do Largo · Lisboa"],
+    micro: ["Sem menu? Fotografa-o", "Em português e inglês"],
+    bubbles: ["3 pratos sem as tuas alergias", "Possível contacto · Glúten", "Tasca do Largo · Lisboa"],
     statsTitleA: "Portugal inteiro,",
     statsTitleB: "prato a prato",
-    statsNote: "* De Viana do Castelo ao Algarve, com a Madeira e os Açores incluídos 🏝️",
-    stepsTitle: "Três passos e já estás à mesa 🍽️",
-    stepEmoji: ["✋", "🗺️", "📸"],
+    statsNote: "* De Viana do Castelo ao Algarve, com a Madeira e os Açores incluídos",
+    stepsTitle: "Três passos e já estás à mesa",
+    stepEmoji: ["", "", ""],
     step: "Passo",
     askTitle: "E se estás a pensar…",
     chat: [
       {
-        q: "E se o restaurante onde vou não estiver no mapa? 🤔",
+        q: "E se o restaurante onde vou não estiver no mapa?",
         a: "Tira uma fotografia ao menu. O AllerCarte lê-o e estima os alergénios de cada prato na hora."
       },
       {
-        q: "E se eu tiver mais do que uma alergia? 🙋",
+        q: "E se eu tiver mais do que uma alergia?",
         a: "Marca todas as que evitas. Cada prato é comparado com todas ao mesmo tempo."
       },
       {
-        q: "E se a estimativa estiver errada? 😬",
+        q: "E se a estimativa estiver errada?",
         a: "Só aparece a verde o que o restaurante confirma. Se vires um erro, reportas a partir do próprio menu."
       }
     ],
     whyTitleA: "Porque é que",
-    whyTitleB: "isto importa 💚",
+    whyTitleB: "isto importa",
     finalA: "Pronto para comer fora",
     finalB: "com mais calma?",
     finalText: "Escolher as tuas alergias demora menos de um minuto.",
-    finalNote: "Experimenta já 👇",
+    finalNote: "Experimenta já",
     suggest: "Sugerir um restaurante",
     open: "Abrir o mapa"
   },
@@ -67,35 +67,35 @@ export const COPY = {
       "Opens straight in your phone's browser"
     ],
     startHere: "Start here",
-    micro: ["📸 No menu? Photograph it", "🌍 In Portuguese and English"],
-    bubbles: ["✅ 3 dishes free of your allergens", "⚠️ Possible cross-contact · Gluten", "📍 Tasca do Largo · Lisbon"],
+    micro: ["No menu? Photograph it", "In Portuguese and English"],
+    bubbles: ["3 dishes free of your allergens", "Possible cross-contact · Gluten", "Tasca do Largo · Lisbon"],
     statsTitleA: "All of Portugal,",
     statsTitleB: "dish by dish",
-    statsNote: "* From Viana do Castelo to the Algarve, Madeira and the Azores included 🏝️",
-    stepsTitle: "Three steps and you're at the table 🍽️",
-    stepEmoji: ["✋", "🗺️", "📸"],
+    statsNote: "* From Viana do Castelo to the Algarve, Madeira and the Azores included",
+    stepsTitle: "Three steps and you're at the table",
+    stepEmoji: ["", "", ""],
     step: "Step",
     askTitle: "And if you're wondering…",
     chat: [
       {
-        q: "What if the restaurant I'm going to isn't on the map? 🤔",
+        q: "What if the restaurant I'm going to isn't on the map?",
         a: "Take a photo of the menu. AllerCarte reads it and estimates the allergens in each dish on the spot."
       },
       {
-        q: "What if I have more than one allergy? 🙋",
+        q: "What if I have more than one allergy?",
         a: "Tick every one you avoid. Each dish is checked against all of them at once."
       },
       {
-        q: "What if the estimate is wrong? 😬",
+        q: "What if the estimate is wrong?",
         a: "Only what the restaurant confirms shows up green. If you spot a mistake, you can report it from the menu itself."
       }
     ],
     whyTitleA: "Why this",
-    whyTitleB: "matters 💚",
+    whyTitleB: "matters",
     finalA: "Ready to eat out",
     finalB: "with less worry?",
     finalText: "Picking your allergies takes less than a minute.",
-    finalNote: "Try it now 👇",
+    finalNote: "Try it now",
     suggest: "Suggest a restaurant",
     open: "Open the map"
   }

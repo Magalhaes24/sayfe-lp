@@ -22,7 +22,7 @@
   align-items: center;
   gap: 1.5rem;
   height: 100%;
-  padding: 0 max(1.25rem, calc((100vw - 1120px) / 2));
+  padding: 0 max(1.5rem, calc((100vw - 1120px) / 2));
   background: rgba(255, 255, 255, 0.72);
   backdrop-filter: saturate(180%) blur(20px);
   -webkit-backdrop-filter: saturate(180%) blur(20px);
@@ -56,7 +56,7 @@
 /* ™ / ® ao lado do logótipo (ver src/brand.js) */
 .lx-mark {
   align-self: flex-start;
-  margin: 0.55rem 0 0 -0.35rem;
+  margin: 0.5rem 0 0 -0.25rem;
   font-size: 0.6rem;
   line-height: 1;
   color: rgba(31, 42, 34, 0.55);
@@ -64,7 +64,7 @@
 }
 
 .lxh__test {
-  padding: 0.12rem 0.45rem;
+  padding: 0.12rem 0.5rem;
   border-radius: 999px;
   background: rgba(31, 42, 34, 0.07);
   color: #66756b;
@@ -88,7 +88,7 @@
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  padding: 0 0.85rem;
+  padding: 0 0.75rem;
   color: #66756b;
   font-size: 0.88rem;
   font-weight: 500;
@@ -126,7 +126,7 @@
   flex: none;
   width: 7px;
   height: 7px;
-  margin-left: 0.4rem;
+  margin-left: 0.5rem;
   border-radius: 50%;
   background: var(--accent);
   box-shadow: 0 0 0 3px var(--accent-glow);
@@ -175,7 +175,7 @@
 .lxh-lang {
   display: inline-flex;
   padding: 2px;
-  border-radius: 999px;
+  border-radius: 12px;
   background: rgba(31, 42, 34, 0.06);
 }
 
@@ -184,7 +184,7 @@
   min-height: 30px;
   padding: 0 0.5rem;
   border: 0;
-  border-radius: 999px;
+  border-radius: 9px;
   background: none;
   color: #536157;
   font: inherit;
@@ -302,7 +302,7 @@
 .lxh__sheet-foot {
   display: grid;
   justify-items: start;
-  gap: 1.25rem;
+  gap: 1.5rem;
 }
 
 .lxh__sheet-foot .lx-btn {
@@ -343,15 +343,15 @@
 
 .lxh--pill {
   --lxh-h: 72px;
-  font-family: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+  font-family: var(--font-sans);
 }
 
 .lxh--pill .lxh__bar {
   width: min(1160px, 100% - 1.5rem);
   height: 60px;
   margin: 6px auto 0;
-  padding: 0 0.6rem 0 1.25rem;
-  border-radius: 999px;
+  padding: 0 0.5rem 0 1.5rem;
+  border-radius: 18px;
   background: rgba(255, 255, 255, 0.82);
   box-shadow: 0 0 0 1px rgba(20, 35, 26, 0.06), 0 10px 30px -18px rgba(20, 35, 26, 0.35);
 }
@@ -362,21 +362,21 @@
 
 .lxh--pill .lxh__links {
   padding: 4px;
-  border-radius: 999px;
+  border-radius: 13px;
   background: rgba(20, 35, 26, 0.04);
 }
 
 .lxh--pill .lxh__links a {
   min-height: 36px;
   padding: 0 1rem;
-  border-radius: 999px;
+  border-radius: 10px;
   font-weight: 600;
   transition: color 0.2s, background-color 0.2s;
 }
 
 .lxh--pill .lxh__links a.active {
   background: #fff;
-  box-shadow: 0 1px 4px rgba(20, 35, 26, 0.12);
+  box-shadow: var(--ac-raise);
 }
 
 .lxh--pill .lxh__links a::after {
@@ -385,9 +385,11 @@
 
 .lxh--pill .lxh__cta {
   min-height: 44px;
-  padding: 0 1.25rem;
+  padding: 0 1.5rem;
   background: #3d7a52;
   font-weight: 700;
+  border-radius: 13px;
+  box-shadow: var(--ac-green);
 }
 
 @media (hover: hover) {
@@ -406,7 +408,7 @@
 }
 
 .lxh--pill .lxh__actions {
-  gap: 0.4rem;
+  gap: 0.5rem;
 }
 
 /* Announcement strip above the pill (startup test only) */
@@ -421,7 +423,7 @@
   align-items: center;
   justify-content: center;
   min-height: 40px;
-  padding: 0.35rem 3rem;
+  padding: 0.25rem 3rem;
   background: #14231a;
   color: #fff;
   font-size: 0.84rem;
@@ -494,7 +496,7 @@
 @media (max-width: 480px) {
   .lxh--pill .lxh__bar {
     gap: 0.5rem;
-    padding: 0 0.35rem 0 1rem;
+    padding: 0 0.25rem 0 1rem;
   }
 
   .lxh--pill .lxh__test {
@@ -503,7 +505,7 @@
 
   .lxh--pill .lxh__cta {
     min-height: 40px;
-    padding: 0 0.9rem;
+    padding: 0 1rem;
   }
 }
 
@@ -511,7 +513,7 @@
 @media (min-width: 820px) and (max-width: 999px) {
   .lxh--pill .lxh__bar {
     gap: 0.5rem;
-    padding-left: 0.9rem;
+    padding-left: 1rem;
   }
 
   .lxh--pill .lxh__logo img {
@@ -531,7 +533,18 @@
 
   .lxh--pill .lxh-lang button {
     min-width: 30px;
-    padding: 0 0.3rem;
+    padding: 0 0.25rem;
   }
 }
 
+
+/* Phones: the longer wordmark has to leave room for the button and the menu. */
+@media (max-width: 480px) {
+  .lxh--pill .lxh__logo img {
+    height: 22px;
+  }
+
+  .lxh--pill .lxh__cta {
+    padding: 0 0.75rem;
+  }
+}

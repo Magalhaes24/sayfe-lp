@@ -10,6 +10,7 @@ import ScrollToTop from "./components/ScrollToTop";
 import Analytics from "./analytics/Analytics";
 import ConsentBanner from "./components/ConsentBanner";
 import "./App.css";
+import "./squircle.css";
 
 // About and Contact load on demand; the home page ships in the main bundle.
 const About = lazy(() => import("./pages/AboutLab"));
