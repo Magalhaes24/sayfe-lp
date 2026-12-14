@@ -5,7 +5,7 @@
     .lxh-lang button, .lxh__cta, .st-btn, .mx-hero__how, .demo, .demo-chip__tile, .demo-map,
     .demo-select__button, .demo-select__list, .demo-seg, .demo-seg__pill, .demo-dish__row,
     .demo-dish__tile, .demo-map__hint, .demo-pin__name, .st-stat, .d3-stack__card, .d3-flip__face,
-    .st-why__card, .st-faq__item, .st-msg, .mx-final, .lx-btn) {
+    .st-why__card, .st-faq__item, .st-msg, .mx-final, .lx-btn, .lxf__social a) {
     corner-shape: squircle;
   }
 
@@ -24,6 +24,7 @@
   body .st .mx-hero__how,
   body .lx .lx-btn { border-radius: 24px; }
   body .demo { border-radius: 44px; }
+  body .lxf .lxf__social a { border-radius: 19px; }
   body .demo-chip__tile { border-radius: 26px; }
   body .demo-map,
   body .demo-select__button,

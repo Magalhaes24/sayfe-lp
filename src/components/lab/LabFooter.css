@@ -1,41 +1,37 @@
-/* Footer for the /lab pages. */
+/* Site footer: brand and social on the left, two link columns, fine print and
+   language along the bottom. */
 
 .lxf {
   background: #f5f8f6;
   border-top: 1px solid rgba(31, 42, 34, 0.08);
-  color: #66756b;
-  font-size: 0.86rem;
+  color: #4d6155;
+  font-size: 0.9375rem;
 }
 
 .lxf__shell {
-  width: min(1120px, 100% - 2.5rem);
+  width: min(1160px, 100% - var(--page-gutter) * 2);
   margin-inline: auto;
   padding: 4rem 0 calc(2rem + env(safe-area-inset-bottom, 0px));
 }
 
-.lxf__top {
+.lxf__main {
   display: grid;
-  gap: 0.75rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 3rem 1.5rem;
   padding-bottom: 3rem;
 }
 
-.lxf__ph {
-  display: inline-flex;
-  justify-self: start;
-  margin-top: 0.5rem;
-}
-
-.lxf__ph img {
-  display: block;
-  width: 250px;
-  height: 54px;
+.lxf__brand {
+  grid-column: 1 / -1;
+  display: grid;
+  justify-items: start;
+  gap: 1rem;
 }
 
 .lxf__logo {
   display: inline-flex;
-  justify-self: start;
-  min-height: 44px;
   align-items: center;
+  min-height: 44px;
 }
 
 .lxf__logo img {
@@ -46,41 +42,63 @@
 
 .lxf__tagline {
   margin: 0;
-  color: #66756b;
+  max-width: 32ch;
+  line-height: 1.55;
 }
 
-.lxf__cols {
+.lxf__social {
+  display: flex;
+  gap: 0.75rem;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lxf__social a {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 2rem 1.5rem;
-  padding: 2rem 0;
-  border-top: 1px solid rgba(31, 42, 34, 0.08);
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: #fff;
+  color: var(--accent-ink);
+  box-shadow: var(--ac-raise);
+  transition: background-color 0.15s, color 0.15s, transform 0.15s;
 }
 
-.lxf__cols nav,
-.lxf__cols > div {
+.lxf__social a:active {
+  transform: scale(0.97);
+}
+
+.lxf__ph img {
+  display: block;
+  width: 200px;
+  height: 43px;
+}
+
+.lxf__main nav {
   display: grid;
   align-content: start;
   justify-items: start;
-  gap: 0.1rem;
 }
 
 .lxf h2 {
   margin: 0 0 0.5rem;
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  color: #1d2620;
+  color: #14231a;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
 }
 
-.lxf__cols a,
+.lxf__main nav a,
 .lxf__link {
   display: inline-flex;
   align-items: center;
-  min-height: 36px;
-  color: #66756b;
+  min-height: 44px;
+  color: #4d6155;
+  text-align: left;
   text-decoration: none;
-  transition: color 0.2s;
+  transition: color 0.15s;
 }
 
 .lxf__link {
@@ -91,27 +109,34 @@
   cursor: pointer;
 }
 
-.lxf__cols a:hover,
-.lxf__link:hover {
-  color: #1d2620;
-  text-decoration: underline;
-  text-underline-offset: 3px;
+@media (hover: hover) {
+  .lxf__main nav a:hover,
+  .lxf__link:hover {
+    color: var(--accent-ink);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .lxf__social a:hover {
+    background: var(--accent-ink);
+    color: #fff;
+  }
 }
 
 .lxf a:focus-visible,
 .lxf__link:focus-visible {
   outline: 2px solid var(--accent-ink);
   outline-offset: 2px;
-  border-radius: 4px;
 }
 
 .lxf__bottom {
   display: grid;
-  gap: 0.5rem;
-  padding-top: 1.5rem;
+  justify-items: start;
+  gap: 0.75rem;
+  padding-top: 2rem;
   border-top: 1px solid rgba(31, 42, 34, 0.08);
-  font-size: 0.78rem;
-  line-height: 1.55;
+  font-size: 0.8rem;
+  line-height: 1.5;
 }
 
 .lxf__bottom p {
@@ -119,35 +144,30 @@
 }
 
 @media (min-width: 820px) {
-  /* Logo and tagline on the left, Product Hunt badge on the right. */
-  .lxf__top {
-    grid-template-columns: 1fr auto;
-    column-gap: 2rem;
-    align-items: center;
+  .lxf__main {
+    grid-template-columns: minmax(0, 2fr) repeat(2, minmax(0, 1fr));
+    column-gap: 3rem;
   }
 
-  .lxf__top .lxf__ph {
-    grid-column: 2;
-    grid-row: 1 / span 2;
-    justify-self: end;
-    margin-top: 0;
+  .lxf__brand {
+    grid-column: auto;
+    align-content: start;
   }
 
-  /* Product, Company and Social on the left, language on the right edge. */
-  .lxf__cols {
-    grid-template-columns: repeat(3, minmax(0, 220px)) 1fr;
-  }
-
-  .lxf__cols > div {
-    justify-items: end;
-  }
-
-  .lxf__cols > div h2 {
-    text-align: right;
-  }
-
+  /* Fine print stacked on the left, language on the right. */
   .lxf__bottom {
     grid-template-columns: 1fr auto;
-    gap: 2rem;
+    column-gap: 2rem;
+    row-gap: 0.25rem;
+  }
+
+  .lxf__bottom p {
+    grid-column: 1;
+  }
+
+  .lxf__bottom .lxh-lang {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    align-self: center;
   }
 }
