@@ -270,6 +270,7 @@
   background: var(--tone);
   box-shadow: 0 0 0 2px #fff;
   opacity: 0.7;
+  transition: background-color 0.3s ease;
 }
 
 .demo-pin {

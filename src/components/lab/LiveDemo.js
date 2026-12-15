@@ -346,7 +346,7 @@ function LiveDemo({ t, language, reduceMotion }) {
           {AMBIENT_PINS.map((p, i) => (
             <span
               key={i}
-              className={`demo-dotpin demo-tone--${p.tone}`}
+              className={`demo-dotpin demo-tone--${restaurantTone(p, picked)}`}
               style={{ left: `${p.left}%`, top: `${p.top}%` }}
               aria-hidden="true"
             />
