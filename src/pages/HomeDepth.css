@@ -513,7 +513,7 @@
 
 .d3-tone--safe { --tone: #73ac84; --tone-ink: #fff; --tone-soft: #e6f2ea; }
 .d3-tone--likely { --tone: #fff; --tone-ink: #3d7a52; --tone-soft: #f1f7f3; }
-.d3-tone--warn { --tone: var(--state-warn); --tone-ink: #14231a; --tone-soft: #fdf2df; }
+.d3-tone--warn { --tone: var(--state-warn); --tone-ink: #fff; --tone-soft: #fdf2df; }
 .d3-tone--danger { --tone: var(--state-danger); --tone-ink: #fff; --tone-soft: #fde8e8; }
 .d3-tone--nodata { --tone: var(--state-nodata); --tone-ink: #fff; --tone-soft: #eff2f6; }
 
@@ -832,9 +832,4 @@
     padding: 0.5rem 0.75rem;
     font-size: 0.74rem;
   }
-}
-
-/* White text is too faint on the brand green: use ink on the back of this card. */
-.d3-tone--safe .d3-flip__back {
-  color: #14231a;
 }

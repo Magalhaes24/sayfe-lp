@@ -33,7 +33,7 @@
    a hollow dashed green check when it is only an estimate. */
 .demo-tone--safe { --tone: #73ac84; --tone-ink: #fff; --tone-soft: #e6f2ea; }
 .demo-tone--likely { --tone: #fff; --tone-ink: #3d7a52; --tone-soft: #f3f8f4; --tone-dash: #73ac84; }
-.demo-tone--warn { --tone: var(--state-warn); --tone-ink: #1f2a22; --tone-soft: #fdf4e4; }
+.demo-tone--warn { --tone: var(--state-warn); --tone-ink: #fff; --tone-soft: #fdf4e4; }
 .demo-tone--danger { --tone: var(--state-danger); --tone-ink: #fff; --tone-soft: #fdeded; }
 .demo-tone--nodata { --tone: var(--state-nodata); --tone-ink: #fff; --tone-soft: #f1f3f6; }
 
