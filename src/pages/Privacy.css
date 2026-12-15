@@ -1,5 +1,5 @@
 .prv {
-  padding: 120px 20px 72px;
+  padding: 128px var(--page-gutter) 96px;
   background: #fbf8f1;
   color: #14231a;
   font-family: var(--font-sans);
@@ -17,22 +17,26 @@
 }
 
 .prv h1 {
-  margin: 0 0 12px;
+  margin: 0 0 16px;
+  font-family: var(--font-display);
+  font-weight: 700;
   font-size: clamp(2rem, 5vw, 2.8rem);
   letter-spacing: -0.03em;
   line-height: 1.1;
 }
 
 .prv__intro {
-  margin: 0 0 28px;
+  margin: 0 0 32px;
   font-size: 1.05rem;
   line-height: 1.6;
   color: #3b4a41;
 }
 
 .prv h2 {
-  margin: 28px 0 8px;
-  font-size: 1.1rem;
+  margin: 32px 0 8px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.15rem;
   letter-spacing: -0.01em;
 }
 
@@ -43,7 +47,7 @@
 }
 
 .prv ul {
-  padding-left: 1rem;
+  padding-left: 24px;
   margin: 0;
 }
 
@@ -51,9 +55,9 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 12px 20px;
-  margin: 36px 0 20px;
-  padding: 16px 18px;
+  gap: 16px 24px;
+  margin: 32px 0 24px;
+  padding: 16px 24px;
   border-radius: 16px;
   background: #e8f4ec;
 }
@@ -66,12 +70,13 @@
 
 .prv__choice button {
   min-height: 44px;
-  padding: 0 18px;
+  padding: 0 24px;
   border: 1.5px solid #3d7a52;
-  border-radius: 12px;
+  border-radius: 16px;
   background: #fff;
   color: #2f6a44;
   font: inherit;
+  font-family: var(--font-display);
   font-weight: 700;
   cursor: pointer;
 }
@@ -88,4 +93,14 @@
   color: #2f6a44;
   font-weight: 600;
   text-underline-offset: 3px;
+}
+
+@supports (corner-shape: squircle) {
+  .prv__choice,
+  .prv__choice button {
+    corner-shape: squircle;
+  }
+
+  .prv__choice { border-radius: 24px; }
+  .prv__choice button { border-radius: 24px; }
 }
