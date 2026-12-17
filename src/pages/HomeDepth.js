@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "../contexts/LanguageContext";
 import Seo from "../components/Seo";
@@ -135,15 +135,59 @@ export function usePointerTilt(max = 10) {
   return ref;
 }
 
+// A critically damped spring that keeps its velocity: tap again halfway and
+// the card turns back from the angle it is at, without restarting.
+function useSpringFlip(flipped) {
+  const ref = useRef(null);
+  const st = useRef({ a: 0, v: 0, raf: 0, last: 0 });
+  useLayoutEffect(() => {
+    const el = ref.current;
+    const s = st.current;
+    if (!el) return undefined;
+    const target = flipped ? 180 : 0;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const draw = () => {
+      el.style.transform = s.a === 0 ? "" : `rotateY(${s.a}deg)`;
+    };
+    cancelAnimationFrame(s.raf);
+    if (reduce) {
+      s.a = target;
+      s.v = 0;
+      draw();
+      return undefined;
+    }
+    const w = (2 * Math.PI) / 0.42;
+    const tick = (now) => {
+      const dt = Math.min(0.032, (now - s.last) / 1000 || 0.016);
+      s.last = now;
+      s.v += (w * w * (target - s.a) - 2 * w * s.v) * dt;
+      s.a += s.v * dt;
+      if (Math.abs(target - s.a) < 0.05 && Math.abs(s.v) < 0.5) {
+        s.a = target;
+        s.v = 0;
+        draw();
+        return;
+      }
+      draw();
+      s.raf = requestAnimationFrame(tick);
+    };
+    s.last = performance.now();
+    s.raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(s.raf);
+  }, [flipped]);
+  return ref;
+}
+
 export function FlipCard({ item, hint, hintHover }) {
   const [flipped, setFlipped] = useState(false);
+  const innerRef = useSpringFlip(flipped);
   return (
     // The <li> keeps a fixed className: the reveal adds .is-in to it from
     // outside React, and changing className on click would wipe that class
     // (the card faded out). The flip state lives on the inner element.
     <li className={`d3-flip d3-tone--${item.tone} st-reveal`}>
       <button type="button" aria-pressed={flipped} onClick={() => setFlipped((f) => !f)}>
-        <span className={`d3-flip__inner${flipped ? " is-flipped" : ""}`}>
+        <span ref={innerRef} className={`d3-flip__inner${flipped ? " is-flipped" : ""}`}>
           <span className="d3-flip__face d3-flip__front">
             <span className="d3-flip__pin">
               <SafetyIcon tone={item.tone} size={26} strokeWidth={2.4} />

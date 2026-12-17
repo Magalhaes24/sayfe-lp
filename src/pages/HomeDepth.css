@@ -544,22 +544,16 @@
   height: 100%;
   transform-style: preserve-3d;
   -webkit-transform-style: preserve-3d;
-  transition: transform 0.55s cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-
-.d3-flip__inner.is-flipped {
-  transform: rotateY(180deg);
+  /* The turn itself is a spring set from HomeDepth.js; only the hover lift
+     is a transition. */
+  transition: translate 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* Flips only on click or tap: flipping on hover made every card spin as the
    mouse crossed the row. Hover just lifts the card a little. */
 @media (hover: hover) and (pointer: fine) {
   .d3-flip button:hover .d3-flip__inner {
-    transform: translateY(-4px);
-  }
-
-  .d3-flip button:hover .d3-flip__inner.is-flipped {
-    transform: rotateY(180deg) translateY(-4px);
+    translate: 0 -4px;
   }
 }
 

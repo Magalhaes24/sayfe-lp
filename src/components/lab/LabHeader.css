@@ -3,6 +3,9 @@
 .lxh {
   --lxh-h: 56px;
   --lxh-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  /* Where the menu sheet grows from: the centre of the menu button. */
+  --lxh-ox: calc(100% - 2.1rem);
+  --lxh-oy: calc(var(--lxh-h) / 2);
   position: sticky;
   top: 0;
   z-index: 1500;
@@ -262,15 +265,17 @@
   justify-content: space-between;
   padding: 1.5rem 1.5rem calc(2rem + env(safe-area-inset-bottom, 0px));
   background: #fff;
-  opacity: 0;
+  /* The sheet grows out of the menu button and shrinks back into it. It is a
+     state transition, so tapping again halfway reverses from where it is. */
+  clip-path: circle(0 at var(--lxh-ox) var(--lxh-oy));
   visibility: hidden;
-  transition: opacity 0.3s, visibility 0s 0.3s;
+  transition: clip-path 0.55s var(--lxh-ease), visibility 0s 0.55s;
 }
 
 .lxh.is-open .lxh__sheet {
-  opacity: 1;
+  clip-path: circle(150% at var(--lxh-ox) var(--lxh-oy));
   visibility: visible;
-  transition: opacity 0.3s, visibility 0s;
+  transition: clip-path 0.6s var(--lxh-ease), visibility 0s;
 }
 
 .lxh__sheet nav {
@@ -351,6 +356,7 @@
 
 .lxh--pill {
   --lxh-h: 72px;
+  --lxh-oy: calc(var(--lxh-h) - 36px);
   font-family: var(--font-sans);
 }
 
@@ -360,8 +366,33 @@
   margin: 6px auto 0;
   padding: 0 0.5rem 0 1.5rem;
   border-radius: 18px;
-  background: rgba(255, 255, 255, 0.82);
-  box-shadow: 0 0 0 1px rgba(20, 35, 26, 0.06), 0 10px 30px -18px rgba(20, 35, 26, 0.35);
+  background: rgba(255, 255, 255, 0.78);
+  /* A bright top edge, as if light were catching the glass. */
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.75),
+    0 0 0 1px rgba(20, 35, 26, 0.06),
+    0 10px 30px -18px rgba(20, 35, 26, 0.35);
+}
+
+/* Instead of a hard line, the page softens and blurs where it meets the bar. */
+.lxh::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: calc(var(--lxh-h) + 28px);
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(rgba(250, 248, 242, 0.7), rgba(250, 248, 242, 0));
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  -webkit-mask-image: linear-gradient(#000 45%, transparent);
+  mask-image: linear-gradient(#000 45%, transparent);
+  transition: opacity 0.3s var(--lxh-ease);
+}
+
+.lxh.is-scrolled::before {
+  opacity: 1;
 }
 
 .lxh--pill.is-scrolled .lxh__bar {

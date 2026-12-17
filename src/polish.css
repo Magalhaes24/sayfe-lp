@@ -1,0 +1,91 @@
+/* Small touches that follow Apple's fluid-interface rules.
+   1. Press feedback on touch-down, for controls that had none.
+   2. Solid fallbacks for people who ask the system for less transparency or
+      more contrast. */
+
+/* ---------- 1. Press feedback ----------
+   Uses the individual `scale` property so it never fights a `transform`
+   that a component already sets (the flip card, the map pins). Zero
+   specificity: a component that defines its own transition wins. */
+@media (prefers-reduced-motion: no-preference) {
+  :where(
+    .d3-flip button,
+    button.demo-pin,
+    .demo-cats button,
+    .demo-select__button,
+    .demo-clear,
+    .demo-nomenu__btn,
+    .mx-hero__how,
+    .lxh__toggle,
+    .lxh__sheet nav a,
+    .lxh__lang button,
+    .lxh__lang-desktop button,
+    .language-switcher button,
+    .lxf a,
+    .st-faq__item button
+  ) {
+    transition: scale 0.38s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  :where(
+    .d3-flip button,
+    button.demo-pin,
+    .demo-cats button,
+    .demo-select__button,
+    .demo-clear,
+    .demo-nomenu__btn,
+    .mx-hero__how,
+    .lxh__toggle,
+    .lxh__lang button,
+    .lxh__lang-desktop button,
+    .language-switcher button,
+    .lxf a
+  ):active {
+    scale: 0.97;
+    transition-duration: 90ms;
+    transition-timing-function: ease-out;
+  }
+
+  /* Wide rows and the sheet links shrink less, or they look like they sink. */
+  :where(.lxh__sheet nav a, .st-faq__item button, .demo-select__button):active {
+    scale: 0.985;
+  }
+}
+
+/* ---------- 2. Less transparency, more contrast ---------- */
+@media (prefers-reduced-transparency: reduce) {
+  body .lxh__bar,
+  body .lxh--pill .lxh__bar,
+  body .acb,
+  body .language-switcher,
+  body .navbar,
+  body .hamburger-menu__toggle,
+  body .hamburger-menu__tray {
+    background: #fff;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  body .lxh::before {
+    display: none;
+  }
+}
+
+@media (prefers-contrast: more) {
+  body .lxh__bar,
+  body .lxh--pill .lxh__bar,
+  body .acb,
+  body .language-switcher,
+  body .navbar,
+  body .hamburger-menu__toggle,
+  body .hamburger-menu__tray {
+    background: #fff;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    box-shadow: 0 0 0 2px #14231a;
+  }
+
+  body .lxh::before {
+    display: none;
+  }
+}
