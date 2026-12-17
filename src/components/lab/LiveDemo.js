@@ -1,8 +1,7 @@
-import React, { useEffect, useId, useMemo, useRef, useState } from "react";
+import React, { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from "react";
 import SafetyIcon from "../SafetyIcon";
 import {
   ALLERGEN_KEYS,
-  AMBIENT_PINS,
   DEMO_COPY,
   QUICK_ALLERGENS,
   RESTAURANTS,
@@ -14,20 +13,20 @@ import "./LiveDemo.css";
 
 // Until someone touches the demo it plays itself through these picks.
 const AUTOPLAY = [
-  { picked: [], at: "tasca" },
   { picked: ["gluten"], at: "tasca" },
   { picked: ["gluten", "milk"], at: "tasca" },
   { picked: ["gluten", "milk"], at: "central" },
   { picked: ["molluscs"], at: "ribeira" },
-  { picked: ["molluscs"], at: "tasca" }
+  { picked: ["molluscs"], at: "tasca" },
+  { picked: [], at: "tasca" }
 ];
-const AUTOPLAY_MS = 3200;
+const AUTOPLAY_MS = 4200;
 
 const isFree = (tone) => tone === "safe" || tone === "likely";
 
 function Check() {
   return (
-    <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <path d="M20 6 9 17l-5-5" />
     </svg>
   );
@@ -35,7 +34,7 @@ function Check() {
 
 function Chevron() {
   return (
-    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <path d="m6 9 6 6 6-6" />
     </svg>
   );
@@ -98,10 +97,11 @@ function RestaurantSelect({ value, onChange, picked, copy }) {
         }}
         onKeyDown={onKey}
       >
-        <span className={`demo-dot demo-tone--${restaurantTone(current, picked)}`} />
         <span className="demo-select__value">
           <strong>{current.name}</strong>
-          <small>{current.town}</small>
+          <small>
+            {current.address}, {current.town}
+          </small>
         </span>
         <span className="demo-select__chev">
           <Chevron />
@@ -131,31 +131,28 @@ function RestaurantSelect({ value, onChange, picked, copy }) {
   );
 }
 
-// Segmented control; the white pill slides to the active option.
-// The options share the width equally, so the pill is placed with CSS alone.
-// Measuring offsetLeft here forced the first layout of the whole page inside
-// React's commit and was the longest task on load.
-function Segmented({ items, value, onChange }) {
+// Menu categories are selectors, so they are capsules (design system).
+function Categories({ items, value, onChange }) {
   return (
-    <div className="demo-seg" role="tablist">
+    <div className="demo-cats" role="group">
       {items.map((label, i) => (
-        <button
-          key={label}
-          type="button"
-          role="tab"
-          aria-selected={i === value}
-          onClick={() => onChange(i)}
-        >
+        <button key={label} type="button" aria-pressed={i === value} onClick={() => onChange(i)}>
           {label}
         </button>
       ))}
-      <span
-        className="demo-seg__pill"
-        style={{ "--n": items.length, transform: `translateX(${value * 100}%)` }}
-        aria-hidden="true"
-      />
     </div>
   );
+}
+
+function PinGlyph({ tone, size }) {
+  if (tone === "nodata") {
+    return (
+      <svg viewBox="0 0 24 24" width={size} height={size} fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" aria-hidden="true">
+        <path d="M5 12h14M12 5v14" />
+      </svg>
+    );
+  }
+  return <SafetyIcon tone={tone} size={size} strokeWidth={2.6} />;
 }
 
 function LiveDemo({ t, language, reduceMotion }) {
@@ -174,13 +171,13 @@ function LiveDemo({ t, language, reduceMotion }) {
   const [showAll, setShowAll] = useState(false);
   const [touched, setTouched] = useState(Boolean(reduceMotion));
   const root = useRef(null);
+  const sheet = useRef(null);
 
   const [paused, setPaused] = useState(false);
-  const [autoStep, setAutoStep] = useState(0);
   const stepRef = useRef(0);
 
-  // Plays itself while on screen, until someone uses it. The pill in the top
-  // bar pauses it (content that changes on its own needs a pause control).
+  // Plays itself while on screen, until someone uses it. The round button
+  // pauses it (content that changes on its own needs a pause control).
   useEffect(() => {
     if (touched || paused) return;
     const el = root.current;
@@ -195,7 +192,6 @@ function LiveDemo({ t, language, reduceMotion }) {
       if (!visible || document.hidden) return;
       const next = (stepRef.current + 1) % AUTOPLAY.length;
       stepRef.current = next;
-      setAutoStep(next);
       setPicked(AUTOPLAY[next].picked);
       setRestaurantId(AUTOPLAY[next].at);
       setTab(0);
@@ -216,11 +212,13 @@ function LiveDemo({ t, language, reduceMotion }) {
     [restaurant, picked]
   );
   const okCount = states.filter((s) => isFree(s.tone)).length;
-  const toneCounts = ["safe", "likely", "warn", "danger"].map(
-    (tone) => states.filter((s) => s.tone === tone).length
-  );
   const inTab = states.filter((s) => s.dish.cat === tab);
-  const shown = inTab.filter((s) => !onlySafe || isFree(s.tone));
+
+  const groups = [
+    { key: "free", title: copy.groups.free, rows: inTab.filter((s) => isFree(s.tone)) },
+    { key: "warn", title: copy.groups.warn, rows: inTab.filter((s) => s.tone === "warn") },
+    { key: "danger", title: copy.groups.danger, rows: inTab.filter((s) => s.tone === "danger") }
+  ].filter((g) => g.rows.length && (!onlySafe || g.key === "free"));
 
   const price = (v) =>
     new Intl.NumberFormat(copy.locale, { style: "currency", currency: "EUR" }).format(v);
@@ -231,6 +229,34 @@ function LiveDemo({ t, language, reduceMotion }) {
     if (s.tone === "warn") return copy.state.warn(list);
     return copy.state[s.tone];
   };
+
+  // Rows travel to their new group: remember where each one was, and slide it
+  // from there. A different restaurant or category is a new list, not a move.
+  const places = useRef({ key: "", rects: {} });
+  useLayoutEffect(() => {
+    const host = sheet.current;
+    if (!host) return;
+    const base = host.getBoundingClientRect().top;
+    const next = {};
+    host.querySelectorAll("[data-dish]").forEach((el) => {
+      next[el.dataset.dish] = el.getBoundingClientRect().top - base;
+    });
+    const key = `${restaurantId}-${tab}`;
+    const prev = places.current;
+    if (!reduceMotion && prev.key === key && host.animate) {
+      host.querySelectorAll("[data-dish]").forEach((el) => {
+        const from = prev.rects[el.dataset.dish];
+        if (from === undefined) return;
+        const dy = from - next[el.dataset.dish];
+        if (Math.abs(dy) < 1) return;
+        el.animate([{ transform: `translateY(${dy}px)` }, { transform: "none" }], {
+          duration: 520,
+          easing: "cubic-bezier(0.34, 1.3, 0.64, 1)"
+        });
+      });
+    }
+    places.current = { key, rects: next };
+  });
 
   const toggle = (key) => {
     stop();
@@ -249,45 +275,38 @@ function LiveDemo({ t, language, reduceMotion }) {
     <div className="demo" ref={root}>
       <div className="demo-top">
         <div className="demo-top__head">
-          <span className="demo-tag">{copy.tag}</span>
-          {!touched && (
+          <h3 className="demo-top__title">{copy.pick}</h3>
+          <div className="demo-top__tools">
             <button
               type="button"
-              className={`demo-auto${paused ? " is-paused" : ""}`}
-              aria-pressed={paused}
-              aria-label={`${paused ? copy.paused : copy.playing}. ${paused ? copy.resume : copy.pause}`}
-              onClick={() => setPaused((v) => !v)}
+              className={`demo-clear${picked.length ? " is-shown" : ""}`}
+              onClick={() => {
+                stop();
+                setPicked([]);
+              }}
+              tabIndex={picked.length ? undefined : -1}
+              aria-hidden={!picked.length}
             >
-              <span className="demo-auto__icon" aria-hidden="true">
-                {paused ? (
-                  <svg viewBox="0 0 24 24" width="10" height="10" fill="currentColor"><path d="M7 4.5v15l12-7.5z" /></svg>
-                ) : (
-                  <svg viewBox="0 0 24 24" width="10" height="10" fill="currentColor"><path d="M6 4h4v16H6zM14 4h4v16h-4z" /></svg>
-                )}
-              </span>
-              {paused ? copy.paused : copy.playing}
-              <span
-                className="demo-auto__bar"
-                key={autoStep}
-                style={{ "--ms": `${AUTOPLAY_MS}ms` }}
-                aria-hidden="true"
-              />
+              {copy.clear}
             </button>
-          )}
-          <button
-            type="button"
-            className={`demo-clear${picked.length ? " is-shown" : ""}`}
-            onClick={() => {
-              stop();
-              setPicked([]);
-            }}
-            tabIndex={picked.length ? undefined : -1}
-            aria-hidden={!picked.length}
-          >
-            {copy.clear}
-          </button>
+            {!touched && (
+              <button
+                type="button"
+                className="demo-auto"
+                aria-pressed={paused}
+                aria-label={paused ? copy.resume : copy.pause}
+                onClick={() => setPaused((v) => !v)}
+              >
+                {paused ? (
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10-6.5a1 1 0 0 0 0-1.72l-10-6.5A1 1 0 0 0 8 5.5z" /></svg>
+                ) : (
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.2" /><rect x="14" y="5" width="4" height="14" rx="1.2" /></svg>
+                )}
+              </button>
+            )}
+          </div>
         </div>
-        <div className="demo-chips" role="group" aria-label={copy.pick}>
+        <div className={`demo-chips${showAll ? " is-all" : ""}`} role="group" aria-label={copy.pick}>
           {chips.map((key) => {
             const on = picked.includes(key);
             return (
@@ -301,6 +320,9 @@ function LiveDemo({ t, language, reduceMotion }) {
               >
                 <span className="demo-chip__tile">
                   <Icon name={key} />
+                  <svg className="demo-chip__tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="M20 6 9 17l-5-5" />
+                  </svg>
                 </span>
                 <span className="demo-chip__cap">{name(key)}</span>
               </button>
@@ -327,30 +349,23 @@ function LiveDemo({ t, language, reduceMotion }) {
 
       <div className="demo-body">
         <div className="demo-map">
-          <svg className="demo-map__art" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-            <rect width="400" height="300" fill="var(--demo-land)" />
-            <path d="M318 -10 C 300 60, 344 110, 330 170 S 360 260, 352 320 L 420 320 L 420 -10 Z" fill="var(--demo-water)" />
-            <path d="M-10 214 C 70 200, 130 228, 200 212 S 280 182, 326 190" fill="none" stroke="var(--demo-water)" strokeWidth="12" strokeLinecap="round" />
-            <ellipse cx="92" cy="92" rx="44" ry="28" fill="var(--demo-park)" />
-            <rect x="200" y="238" width="68" height="40" rx="14" fill="var(--demo-park)" />
-            <g stroke="var(--demo-road)" strokeLinecap="round" fill="none">
-              <path d="M-10 136 L 410 112" strokeWidth="6" />
-              <path d="M156 -10 L 200 310" strokeWidth="5" />
-              <path d="M-10 262 C 80 252, 160 276, 300 256" strokeWidth="4" />
-              <path d="M44 -10 L 72 310" strokeWidth="2.5" />
-              <path d="M262 -10 L 248 310" strokeWidth="2.5" />
-              <path d="M-10 58 L 310 40" strokeWidth="2.5" />
+          <svg className="demo-map__art" viewBox="0 0 600 620" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <rect width="600" height="620" fill="var(--demo-land)" />
+            <path d="M430 -10 C 470 120 500 200 470 300 C 440 410 520 520 560 640 L 640 640 L 640 -10 Z" fill="var(--demo-water)" />
+            <rect x="60" y="70" width="120" height="90" rx="40" fill="var(--demo-park)" />
+            <rect x="250" y="440" width="140" height="90" rx="40" fill="var(--demo-park)" />
+            <g stroke="var(--demo-road)" fill="none" strokeLinecap="round">
+              <path d="M-10 250 L 640 215" strokeWidth="12" />
+              <path d="M-10 470 C 150 440 300 500 450 470" strokeWidth="8" />
+              <path d="M150 -10 L 175 640" strokeWidth="10" />
+              <path d="M330 -10 L 300 640" strokeWidth="12" />
+              <path d="M-10 120 L 440 95" strokeWidth="6" />
+              <path d="M-10 560 L 440 580" strokeWidth="6" />
+              <path d="M230 -10 L 250 250" strokeWidth="5" />
+              <path d="M400 250 L 420 640" strokeWidth="5" />
+              <path d="M60 250 L 40 640" strokeWidth="5" />
             </g>
           </svg>
-
-          {AMBIENT_PINS.map((p, i) => (
-            <span
-              key={i}
-              className={`demo-dotpin demo-tone--${restaurantTone(p, picked)}`}
-              style={{ left: `${p.left}%`, top: `${p.top}%` }}
-              aria-hidden="true"
-            />
-          ))}
 
           {RESTAURANTS.map((r) => {
             const tone = restaurantTone(r, picked);
@@ -365,42 +380,22 @@ function LiveDemo({ t, language, reduceMotion }) {
                 aria-pressed={active}
                 onClick={() => openRestaurant(r.id)}
               >
-                <span className="demo-pin__head">
-                  <SafetyIcon tone={tone} size={14} strokeWidth={2.6} />
-                </span>
-                <span className="demo-pin__name">{r.name}</span>
+                <PinGlyph tone={tone} size={20} />
               </button>
             );
           })}
-          <p className="demo-map__hint">{copy.hint}</p>
         </div>
 
-        <div className="demo-menu">
+        <div className="demo-menu" ref={sheet}>
           <RestaurantSelect value={restaurantId} picked={picked} copy={copy} onChange={openRestaurant} />
 
           {restaurant.dishes.length ? (
             <>
-              <div className="demo-summary">
-                <p aria-live="polite">{copy.summary(okCount, states.length)}</p>
-                <div className="demo-summary__bar" aria-hidden="true">
-                  {toneCounts.map((n, i) => (
-                    <span
-                      key={i}
-                      className={`demo-tone--${["safe", "likely", "warn", "danger"][i]}`}
-                      style={{ flexGrow: n }}
-                    />
-                  ))}
-                </div>
-              </div>
-
-              <Segmented
-                items={categories}
-                value={tab}
-                onChange={(i) => {
-                  stop();
-                  setTab(i);
-                }}
-              />
+              <p className="demo-answer" aria-live="polite">
+                <span className="demo-answer__n">{okCount}</span>
+                <span className="demo-answer__t">{copy.answer(okCount)}</span>
+              </p>
+              <p className="demo-answer__sub">{copy.outOf(states.length)}</p>
 
               <button
                 type="button"
@@ -418,42 +413,45 @@ function LiveDemo({ t, language, reduceMotion }) {
                 </span>
               </button>
 
-              {/* Keyed by restaurant and tab so a new list fades in; the
-                  filter collapses rows in place instead of re-mounting. */}
-              <ul className="demo-dishes" key={`${restaurant.id}-${tab}`}>
-                {inTab.map((s, i) => {
-                  const hidden = onlySafe && !isFree(s.tone);
-                  return (
-                    <li
-                      key={s.dish.name}
-                      className={`demo-dish demo-tone--${s.tone}${hidden ? " is-hidden" : ""}`}
-                      style={{ "--i": i }}
-                      aria-hidden={hidden}
-                    >
-                      <div className="demo-dish__row">
-                        <span className="demo-dish__tile">
-                          <SafetyIcon tone={s.tone} size={15} />
-                        </span>
-                        <span className="demo-dish__body">
-                          <span className="demo-dish__top">
-                            <strong>{s.dish.name}</strong>
-                            <span>{price(s.dish.price)}</span>
+              <Categories
+                items={categories}
+                value={tab}
+                onChange={(i) => {
+                  stop();
+                  setTab(i);
+                }}
+              />
+
+              {groups.length ? (
+                groups.map((g) => (
+                  <section className="demo-group" key={g.key}>
+                    <h4>
+                      {g.title} <span>{g.rows.length}</span>
+                    </h4>
+                    <ul>
+                      {g.rows.map((s) => (
+                        <li key={s.dish.name} data-dish={s.dish.name} className={`demo-dish demo-tone--${s.tone}`}>
+                          <span className="demo-dish__tile">
+                            <SafetyIcon tone={s.tone} size={20} strokeWidth={2.4} />
                           </span>
-                          <span className="demo-dish__status">{statusText(s)}</span>
-                        </span>
-                      </div>
-                    </li>
-                  );
-                })}
-                <li className={`demo-dishes__empty${shown.length ? "" : " is-shown"}`}>
-                  {copy.none}
-                </li>
-              </ul>
+                          <span className="demo-dish__body">
+                            <strong>{s.dish.name}</strong>
+                            <span className="demo-dish__status">{statusText(s)}</span>
+                          </span>
+                          <span className="demo-dish__price">{price(s.dish.price)}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </section>
+                ))
+              ) : (
+                <p className="demo-empty">{copy.none}</p>
+              )}
             </>
           ) : (
             <div className="demo-nomenu">
               <span className="demo-dish__tile demo-tone--nodata">
-                <SafetyIcon tone="nodata" size={18} />
+                <PinGlyph tone="nodata" size={20} />
               </span>
               <p>{copy.noMenu}</p>
               <a href="https://www.allercarte.com/mapa" className="demo-nomenu__btn">
