@@ -404,7 +404,7 @@
    Size it only through --w; bezel and corner radii follow from it. */
 .d3-mini-phone,
 .mx-final__phone {
-  --w: 190px;
+  --w: 230px;
   width: var(--w);
   aspect-ratio: 71.9 / 150;
   padding: calc(var(--w) * 0.03);
@@ -472,7 +472,7 @@
   }
 
   .d3-mini-phone {
-    --w: 190px;
+    --w: 250px;
   }
 }
 
