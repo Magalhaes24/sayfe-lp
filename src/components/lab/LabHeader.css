@@ -15,6 +15,14 @@
   transform: translateY(-100%);
 }
 
+/* While the menu is open the header is fixed to the screen (see LabHeader.js). */
+.lxh.is-pinned {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 0;
+}
+
 .lxh__bar {
   position: relative;
   z-index: 2;
@@ -399,7 +407,9 @@
 }
 
 .lxh--pill .lxh__sheet {
-  top: var(--lxh-h);
+  /* Runs from the top of the screen, under the bar, so no strip of page shows between them. */
+  top: 0;
+  padding-top: calc(var(--lxh-h) + 1.5rem);
 }
 
 /* Inside the pill the menu button keeps clear of the rounded edge. */

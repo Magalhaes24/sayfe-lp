@@ -87,7 +87,16 @@ function LabHeader() {
     if (!open) return;
     const { body } = document;
     const prev = body.style.overflow;
+    const scrollY = window.scrollY;
     body.style.overflow = "hidden";
+    // Locking the body turns it into its own scroller, so a sticky header would
+    // stay where the page started and leave the sheet under the content. Pin
+    // the header to the screen instead, and keep its place in the flow.
+    const bar = document.querySelector(".lxh");
+    const wrap = bar && bar.parentElement;
+    const prevWrapHeight = wrap ? wrap.style.height : "";
+    if (wrap) wrap.style.height = `${bar.offsetHeight}px`;
+    if (bar) bar.classList.add("is-pinned");
     const first = sheetRef.current && sheetRef.current.querySelector("a, button");
     if (first) first.focus();
     const onKey = (e) => {
@@ -99,6 +108,9 @@ function LabHeader() {
     document.addEventListener("keydown", onKey);
     return () => {
       body.style.overflow = prev;
+      if (wrap) wrap.style.height = prevWrapHeight;
+      if (bar) bar.classList.remove("is-pinned");
+      window.scrollTo(0, scrollY);
       document.removeEventListener("keydown", onKey);
     };
   }, [open]);
